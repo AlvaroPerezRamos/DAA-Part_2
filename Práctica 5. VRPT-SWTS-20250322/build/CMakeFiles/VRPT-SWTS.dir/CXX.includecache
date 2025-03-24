@@ -1,0 +1,64 @@
+#IncludeRegexLine: ^[ 	]*[#%][ 	]*(include|import)[ 	]*[<"]([^">]+)([">])
+
+#IncludeRegexScan: ^.*$
+
+#IncludeRegexComplain: ^$
+
+#IncludeRegexTransform: 
+
+../includes/file_reader.h
+fstream
+-
+vector
+-
+parameters.h
+../includes/parameters.h
+zone.h
+../includes/zone.h
+vehicle.h
+../includes/vehicle.h
+
+../includes/map_generator.h
+vector
+-
+parameters.h
+../includes/parameters.h
+zone.h
+../includes/zone.h
+
+../includes/parameters.h
+vehicle.h
+../includes/vehicle.h
+zone.h
+../includes/zone.h
+position.h
+../includes/position.h
+
+../includes/position.h
+utility
+-
+
+../includes/vehicle.h
+
+../includes/zone.h
+position.h
+../includes/position.h
+
+/home/alvaro/Escritorio/DAA-Practicas/Práctica 5. VRPT-SWTS-20250322/src/main.cc
+filesystem
+-
+fstream
+-
+iostream
+-
+string
+-
+file_reader.h
+/home/alvaro/Escritorio/DAA-Practicas/Práctica 5. VRPT-SWTS-20250322/src/file_reader.h
+map_generator.h
+/home/alvaro/Escritorio/DAA-Practicas/Práctica 5. VRPT-SWTS-20250322/src/map_generator.h
+parameters.h
+/home/alvaro/Escritorio/DAA-Practicas/Práctica 5. VRPT-SWTS-20250322/src/parameters.h
+zone.h
+/home/alvaro/Escritorio/DAA-Practicas/Práctica 5. VRPT-SWTS-20250322/src/zone.h
+

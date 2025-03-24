@@ -1,0 +1,24 @@
+10 10 Depot
+0 0 IF
+20 0 IF1
+10 60 Dumpsite
+9 1 zone 1
+14 10 zone 2
+1 10 zone 3
+3 1 zone 4
+13 7 zone 5
+3 1 zone 6
+8 13 zone 7
+18 16 zone 8
+12 1 zone 9
+5 16 zone 10
+13 12 zone 11
+2 18 zone 12
+7 0 zone 13
+9 7 zone 14
+19 10 zone 15
+1 16 zone 16
+3 4 zone 17
+11 7 zone 18
+17 1 zone 19
+14 2 zone 20
