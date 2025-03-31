@@ -3,21 +3,24 @@
 #ifndef PARAMETERS_H
 #define PARAMETERS_H
 
+#include <memory>
 #include "vehicle.h"
 #include "zone.h"
 #include "position.h"
 
-struct Parameters {
-  CollectionVehicles collectionVehicles;
-  TransportVehicles transportVehicles;
-  int maxVehicles{0};
-  int maxCollectionZones{0};
-  int areaWidth{0}, areaHeight{0};
-  int speed{0};
-  Position depotLocation;
-  Position firstTransferStationLocation;
-  Position secondTransferStationLocation;
-  Position landfillLocation;
+/**
+ * @brief Problem parameters and locations
+ */
+struct ProblemParameters {
+  CollectionVehicle collection_vehicle;
+  TransportVehicle transport_vehicle;
+  int max_vehicles{0};
+  int max_zones{0};
+  int area_width{0}, area_height{0};
+  Position depot;
+  Position transfer_station1;
+  Position transfer_station2;
+  Position landfill;
 };
 
 // Estructura para almacenar las tolerancias
