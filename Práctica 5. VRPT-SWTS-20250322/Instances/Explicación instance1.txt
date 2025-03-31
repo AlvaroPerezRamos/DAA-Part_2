@@ -13,7 +13,7 @@ IF1 20 0 //Ubicación de la segunda estación de transferencia
 Dumpsite 10 60  //Ubicación del vertedero
 epsilon 20  //Ignorar
 offset 240  //Ignorar
-k 6   //Ignorar
+k 6         //Ignorar
 1 2.0 18.0 105.0 368.0 //#Zona Coord_X Coord_Y D1 D2. LA DEMANDA DE CADA ZONA SE CALCULA COMO (D2 - D1). 
 2 16.0 4.0 89.0 387.0
 3 9.0 9.0 100.0 395.0
