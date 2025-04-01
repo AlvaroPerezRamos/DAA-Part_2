@@ -165,7 +165,7 @@ void CollectionRouteBuilder::print_report(
   std::cout << "  Zones: " << zones.size() << "\n";
   std::cout << "  Collection Vehicles: " << params.max_vehicles << "\n";
   std::cout << "  Vehicle Capacity: " << params.collection_vehicle.capacity()
-            << " units\n";
+            << " kg\n";
   std::cout << "  Max Route Duration: "
             << params.collection_vehicle.maxDuration() / 60.0 << " hours\n";
   std::cout << "  Vehicle Speed: " << params.collection_vehicle.speed()
@@ -215,7 +215,7 @@ void CollectionRouteBuilder::print_report(
   std::cout << "\nSummary:\n";
   std::cout << "  Total routes: " << routes.size() << "\n";
   std::cout << "  Total distance: " << total_distance << " km\n";
-  std::cout << "  Total demand collected: " << total_demand << " units\n";
+  std::cout << "  Total demand collected: " << total_demand << " kg\n";
   std::cout << "  Total time: " << format_time(total_time) << "\n";
   std::cout << "  Total subroutes: " << total_subroutes << "\n";
 }

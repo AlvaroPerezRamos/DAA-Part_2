@@ -235,7 +235,7 @@ void TransportRouteBuilder::print_report(
   std::cout << "Configuration:\n";
   std::cout << "  Transport Vehicles: " << params.max_vehicles << "\n";
   std::cout << "  Vehicle Capacity: " << params.transport_vehicle.capacity()
-            << " units\n";
+            << " kg\n";
   std::cout << "  Max Route Duration: "
             << params.transport_vehicle.maxDuration() / 60.0 << " hours\n";
   std::cout << "  Vehicle Speed: " << params.transport_vehicle.speed()
@@ -286,7 +286,7 @@ void TransportRouteBuilder::print_report(
   std::cout << "\nSummary:\n";
   std::cout << "  Total routes: " << routes.size() << "\n";
   std::cout << "  Total distance: " << total_distance << " km\n";
-  std::cout << "  Total waste transported: " << total_waste << " units\n";
+  std::cout << "  Total waste transported: " << total_waste << " kg\n";
   std::cout << "  Total time: " << format_time(total_time) << "\n";
   std::cout << "  Total SWTS visits: " << total_swts_visits << "\n";
 }

@@ -50,16 +50,27 @@ void print_demand_report(const std::vector<CollectionZone>& zones,
                          double capacity_vehicle) {
   double summary_demand = 0;
   std::cout << "\n=== Demand Report ===\n";
-  std::cout << "Max capacity: " << capacity_vehicle << " units\n";
+  std::cout << "Max capacity: " << capacity_vehicle << " kg\n";
   std::cout << "Demand per zone:\n";
 
-  for (const auto& zone : zones) {
-    std::cout << "Zone " << zone.getId() << ": " << zone.getDemand()
-              << " units\n";
-    summary_demand += zone.getDemand();
+  // imprimir de a 4 las zonas
+  for (size_t i = 0; i < zones.size(); ++i) {
+    if (i< 9 ) {
+      std::cout  << "Zone 0" << zones[i].getId() << ": "
+                << zones[i].getDemand() << " kg";
+    } else {
+      std::cout << "Zone " << zones[i].getId() << ": "
+                << zones[i].getDemand() << " kg";
+    }
+    if ((i + 1) % 4 == 0) {
+      std::cout << "\n";
+    } else {
+      std::cout << " | ";
+    }
+    summary_demand += zones[i].getDemand();
   }
   std::cout << "========================================\n";
-  std::cout << "Total demand: " << summary_demand << " units\n";
+  std::cout << "Total demand: " << summary_demand << " kg\n";
   std::cout << "Total number of zones: " << zones.size() << "\n";
   std::cout << "Total number of Subroutes expected: "
             << std::ceil(summary_demand / capacity_vehicle) << "\n";
@@ -116,9 +127,9 @@ int main(int argc, char* argv[]) {
         std::cout << "\n========================================\n";
         std::cout << "\nProcessing file: " << filename << "\n";
         std::cout << "========================================\n";
-        // print_demand_report(
-        //     instance.CollectionZones(),
-        //     instance.parameters().collection_vehicle.capacity());
+        print_demand_report(
+            instance.CollectionZones(),
+            instance.parameters().collection_vehicle.capacity());
 
         int instance_num = extract_instance_number(filename);
         std::string prefix = "map_data" + std::to_string(instance_num);
