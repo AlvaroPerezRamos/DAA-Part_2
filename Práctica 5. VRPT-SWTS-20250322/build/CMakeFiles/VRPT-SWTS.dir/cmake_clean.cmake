@@ -1,9 +1,10 @@
 file(REMOVE_RECURSE
-  "CMakeFiles/VRPT-SWTS.dir/src/file_reader.cc.o"
-  "CMakeFiles/VRPT-SWTS.dir/src/greedy_route_strategy.cc.o"
+  "CMakeFiles/VRPT-SWTS.dir/src/collectionRouteBuilder.cc.o"
+  "CMakeFiles/VRPT-SWTS.dir/src/dataVisualizer.cc.o"
   "CMakeFiles/VRPT-SWTS.dir/src/main.cc.o"
-  "CMakeFiles/VRPT-SWTS.dir/src/map_generator.cc.o"
-  "CMakeFiles/VRPT-SWTS.dir/src/transport_route_strategy.cc.o"
+  "CMakeFiles/VRPT-SWTS.dir/src/problemInstance.cc.o"
+  "CMakeFiles/VRPT-SWTS.dir/src/problemReader.cc.o"
+  "CMakeFiles/VRPT-SWTS.dir/src/transportRouteBuilder.cc.o"
   "VRPT-SWTS"
   "VRPT-SWTS.pdb"
 )

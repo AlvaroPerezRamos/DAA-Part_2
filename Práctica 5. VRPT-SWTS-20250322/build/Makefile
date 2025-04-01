@@ -48,10 +48,10 @@ RM = /usr/bin/cmake -E remove -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = "/home/alvaro/Escritorio/DAA-Practicas/Práctica 5. VRPT-SWTS-20250322"
+CMAKE_SOURCE_DIR = "/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322"
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = "/home/alvaro/Escritorio/DAA-Practicas/Práctica 5. VRPT-SWTS-20250322/build"
+CMAKE_BINARY_DIR = "/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/build"
 
 #=============================================================================
 # Targets provided globally by CMake.
@@ -80,9 +80,9 @@ edit_cache/fast: edit_cache
 
 # The main all target
 all: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start "/home/alvaro/Escritorio/DAA-Practicas/Práctica 5. VRPT-SWTS-20250322/build/CMakeFiles" "/home/alvaro/Escritorio/DAA-Practicas/Práctica 5. VRPT-SWTS-20250322/build/CMakeFiles/progress.marks"
+	$(CMAKE_COMMAND) -E cmake_progress_start "/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/build/CMakeFiles" "/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/build/CMakeFiles/progress.marks"
 	$(MAKE) -f CMakeFiles/Makefile2 all
-	$(CMAKE_COMMAND) -E cmake_progress_start "/home/alvaro/Escritorio/DAA-Practicas/Práctica 5. VRPT-SWTS-20250322/build/CMakeFiles" 0
+	$(CMAKE_COMMAND) -E cmake_progress_start "/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/build/CMakeFiles" 0
 .PHONY : all
 
 # The main clean target
@@ -123,59 +123,59 @@ VRPT-SWTS/fast:
 	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/build
 .PHONY : VRPT-SWTS/fast
 
-src/file_reader.o: src/file_reader.cc.o
+src/collectionRouteBuilder.o: src/collectionRouteBuilder.cc.o
 
-.PHONY : src/file_reader.o
-
-# target to build an object file
-src/file_reader.cc.o:
-	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/file_reader.cc.o
-.PHONY : src/file_reader.cc.o
-
-src/file_reader.i: src/file_reader.cc.i
-
-.PHONY : src/file_reader.i
-
-# target to preprocess a source file
-src/file_reader.cc.i:
-	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/file_reader.cc.i
-.PHONY : src/file_reader.cc.i
-
-src/file_reader.s: src/file_reader.cc.s
-
-.PHONY : src/file_reader.s
-
-# target to generate assembly for a file
-src/file_reader.cc.s:
-	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/file_reader.cc.s
-.PHONY : src/file_reader.cc.s
-
-src/greedy_route_strategy.o: src/greedy_route_strategy.cc.o
-
-.PHONY : src/greedy_route_strategy.o
+.PHONY : src/collectionRouteBuilder.o
 
 # target to build an object file
-src/greedy_route_strategy.cc.o:
-	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/greedy_route_strategy.cc.o
-.PHONY : src/greedy_route_strategy.cc.o
+src/collectionRouteBuilder.cc.o:
+	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/collectionRouteBuilder.cc.o
+.PHONY : src/collectionRouteBuilder.cc.o
 
-src/greedy_route_strategy.i: src/greedy_route_strategy.cc.i
+src/collectionRouteBuilder.i: src/collectionRouteBuilder.cc.i
 
-.PHONY : src/greedy_route_strategy.i
+.PHONY : src/collectionRouteBuilder.i
 
 # target to preprocess a source file
-src/greedy_route_strategy.cc.i:
-	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/greedy_route_strategy.cc.i
-.PHONY : src/greedy_route_strategy.cc.i
+src/collectionRouteBuilder.cc.i:
+	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/collectionRouteBuilder.cc.i
+.PHONY : src/collectionRouteBuilder.cc.i
 
-src/greedy_route_strategy.s: src/greedy_route_strategy.cc.s
+src/collectionRouteBuilder.s: src/collectionRouteBuilder.cc.s
 
-.PHONY : src/greedy_route_strategy.s
+.PHONY : src/collectionRouteBuilder.s
 
 # target to generate assembly for a file
-src/greedy_route_strategy.cc.s:
-	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/greedy_route_strategy.cc.s
-.PHONY : src/greedy_route_strategy.cc.s
+src/collectionRouteBuilder.cc.s:
+	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/collectionRouteBuilder.cc.s
+.PHONY : src/collectionRouteBuilder.cc.s
+
+src/dataVisualizer.o: src/dataVisualizer.cc.o
+
+.PHONY : src/dataVisualizer.o
+
+# target to build an object file
+src/dataVisualizer.cc.o:
+	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/dataVisualizer.cc.o
+.PHONY : src/dataVisualizer.cc.o
+
+src/dataVisualizer.i: src/dataVisualizer.cc.i
+
+.PHONY : src/dataVisualizer.i
+
+# target to preprocess a source file
+src/dataVisualizer.cc.i:
+	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/dataVisualizer.cc.i
+.PHONY : src/dataVisualizer.cc.i
+
+src/dataVisualizer.s: src/dataVisualizer.cc.s
+
+.PHONY : src/dataVisualizer.s
+
+# target to generate assembly for a file
+src/dataVisualizer.cc.s:
+	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/dataVisualizer.cc.s
+.PHONY : src/dataVisualizer.cc.s
 
 src/main.o: src/main.cc.o
 
@@ -204,59 +204,86 @@ src/main.cc.s:
 	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/main.cc.s
 .PHONY : src/main.cc.s
 
-src/map_generator.o: src/map_generator.cc.o
+src/problemInstance.o: src/problemInstance.cc.o
 
-.PHONY : src/map_generator.o
-
-# target to build an object file
-src/map_generator.cc.o:
-	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/map_generator.cc.o
-.PHONY : src/map_generator.cc.o
-
-src/map_generator.i: src/map_generator.cc.i
-
-.PHONY : src/map_generator.i
-
-# target to preprocess a source file
-src/map_generator.cc.i:
-	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/map_generator.cc.i
-.PHONY : src/map_generator.cc.i
-
-src/map_generator.s: src/map_generator.cc.s
-
-.PHONY : src/map_generator.s
-
-# target to generate assembly for a file
-src/map_generator.cc.s:
-	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/map_generator.cc.s
-.PHONY : src/map_generator.cc.s
-
-src/transport_route_strategy.o: src/transport_route_strategy.cc.o
-
-.PHONY : src/transport_route_strategy.o
+.PHONY : src/problemInstance.o
 
 # target to build an object file
-src/transport_route_strategy.cc.o:
-	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/transport_route_strategy.cc.o
-.PHONY : src/transport_route_strategy.cc.o
+src/problemInstance.cc.o:
+	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/problemInstance.cc.o
+.PHONY : src/problemInstance.cc.o
 
-src/transport_route_strategy.i: src/transport_route_strategy.cc.i
+src/problemInstance.i: src/problemInstance.cc.i
 
-.PHONY : src/transport_route_strategy.i
+.PHONY : src/problemInstance.i
 
 # target to preprocess a source file
-src/transport_route_strategy.cc.i:
-	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/transport_route_strategy.cc.i
-.PHONY : src/transport_route_strategy.cc.i
+src/problemInstance.cc.i:
+	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/problemInstance.cc.i
+.PHONY : src/problemInstance.cc.i
 
-src/transport_route_strategy.s: src/transport_route_strategy.cc.s
+src/problemInstance.s: src/problemInstance.cc.s
 
-.PHONY : src/transport_route_strategy.s
+.PHONY : src/problemInstance.s
 
 # target to generate assembly for a file
-src/transport_route_strategy.cc.s:
-	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/transport_route_strategy.cc.s
-.PHONY : src/transport_route_strategy.cc.s
+src/problemInstance.cc.s:
+	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/problemInstance.cc.s
+.PHONY : src/problemInstance.cc.s
+
+src/problemReader.o: src/problemReader.cc.o
+
+.PHONY : src/problemReader.o
+
+# target to build an object file
+src/problemReader.cc.o:
+	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/problemReader.cc.o
+.PHONY : src/problemReader.cc.o
+
+src/problemReader.i: src/problemReader.cc.i
+
+.PHONY : src/problemReader.i
+
+# target to preprocess a source file
+src/problemReader.cc.i:
+	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/problemReader.cc.i
+.PHONY : src/problemReader.cc.i
+
+src/problemReader.s: src/problemReader.cc.s
+
+.PHONY : src/problemReader.s
+
+# target to generate assembly for a file
+src/problemReader.cc.s:
+	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/problemReader.cc.s
+.PHONY : src/problemReader.cc.s
+
+src/transportRouteBuilder.o: src/transportRouteBuilder.cc.o
+
+.PHONY : src/transportRouteBuilder.o
+
+# target to build an object file
+src/transportRouteBuilder.cc.o:
+	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/transportRouteBuilder.cc.o
+.PHONY : src/transportRouteBuilder.cc.o
+
+src/transportRouteBuilder.i: src/transportRouteBuilder.cc.i
+
+.PHONY : src/transportRouteBuilder.i
+
+# target to preprocess a source file
+src/transportRouteBuilder.cc.i:
+	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/transportRouteBuilder.cc.i
+.PHONY : src/transportRouteBuilder.cc.i
+
+src/transportRouteBuilder.s: src/transportRouteBuilder.cc.s
+
+.PHONY : src/transportRouteBuilder.s
+
+# target to generate assembly for a file
+src/transportRouteBuilder.cc.s:
+	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/transportRouteBuilder.cc.s
+.PHONY : src/transportRouteBuilder.cc.s
 
 # Help Target
 help:
@@ -267,21 +294,24 @@ help:
 	@echo "... rebuild_cache"
 	@echo "... edit_cache"
 	@echo "... VRPT-SWTS"
-	@echo "... src/file_reader.o"
-	@echo "... src/file_reader.i"
-	@echo "... src/file_reader.s"
-	@echo "... src/greedy_route_strategy.o"
-	@echo "... src/greedy_route_strategy.i"
-	@echo "... src/greedy_route_strategy.s"
+	@echo "... src/collectionRouteBuilder.o"
+	@echo "... src/collectionRouteBuilder.i"
+	@echo "... src/collectionRouteBuilder.s"
+	@echo "... src/dataVisualizer.o"
+	@echo "... src/dataVisualizer.i"
+	@echo "... src/dataVisualizer.s"
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"
-	@echo "... src/map_generator.o"
-	@echo "... src/map_generator.i"
-	@echo "... src/map_generator.s"
-	@echo "... src/transport_route_strategy.o"
-	@echo "... src/transport_route_strategy.i"
-	@echo "... src/transport_route_strategy.s"
+	@echo "... src/problemInstance.o"
+	@echo "... src/problemInstance.i"
+	@echo "... src/problemInstance.s"
+	@echo "... src/problemReader.o"
+	@echo "... src/problemReader.i"
+	@echo "... src/problemReader.s"
+	@echo "... src/transportRouteBuilder.o"
+	@echo "... src/transportRouteBuilder.i"
+	@echo "... src/transportRouteBuilder.s"
 .PHONY : help
 
 

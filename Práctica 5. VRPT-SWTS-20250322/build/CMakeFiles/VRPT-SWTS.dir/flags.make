@@ -6,5 +6,5 @@ CXX_FLAGS =  -Wall -Wextra   -std=gnu++17
 
 CXX_DEFINES = 
 
-CXX_INCLUDES = -I"/home/alvaro/Escritorio/DAA-Practicas/Práctica 5. VRPT-SWTS-20250322/includes" 
+CXX_INCLUDES = -I"/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes" 
 
