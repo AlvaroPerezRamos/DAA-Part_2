@@ -40,7 +40,7 @@ void DataVisualizer::generate_map_data(const ProblemInstance& instance,
   // Write key locations
   for (const auto& swts : params.transfer_stations) {
     out_file << swts.getPosition().first << " " << swts.getPosition().second
-             << " IF" << swts.getId() << "\n";
+             << " IF " << swts.getId() << "\n";
   }
   out_file << params.landfill.first << " " << params.landfill.second
            << " Dumpsite\n";
