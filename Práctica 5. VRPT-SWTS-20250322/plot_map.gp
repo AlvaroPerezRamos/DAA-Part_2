@@ -28,9 +28,6 @@ do for [i=1:ARGC] {
     set xrange [0:20]  # Ajusta según tus datos
     set yrange [0:60]  # Ajusta según tus datos
 
-    # Corregir formato de los IF para que se puedan leer dando eqeu son UF IF0 IF1 ... IFn n = 0,1,2,...,INF
-
-
     # Dibujar el mapa con el estilo correspondiente
     plot input_file using (strcol(3) eq "Depot" ? $1 : NaN):(strcol(3) eq "Depot" ? $2 : NaN) with points ls 1 title "Depot", \
          '' using (strcol(3) eq "IF" ? $1 : NaN):(strcol(3) eq "IF" ? $2 : NaN) with points ls 2 title "IF", \
