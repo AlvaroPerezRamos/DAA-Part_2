@@ -35,5 +35,5 @@ do for [i=1:ARGC] {
          '' using (strcol(3) eq "IF1" ? $1 : NaN):(strcol(3) eq "IF1" ? $2 : NaN) with points ls 3 title "IF1", \
          '' using (strcol(3) eq "Dumpsite" ? $1 : NaN):(strcol(3) eq "Dumpsite" ? $2 : NaN) with points ls 4 title "Dumpsite", \
          '' using (strstrt(strcol(3), "Zone") ? $1 : NaN):(strstrt(strcol(3), "Zone") ? $2 : NaN) with points ls 5 title "Zones", \
-         '' using (strstrt(strcol(3), "Zone") ? $1 : NaN):(strstrt(strcol(3), "Zone") ? $2 : NaN):3 with labels offset 0.5,0.5 notitle
+         '' using (strstrt(strcol(3), "Zone") ? $1 : NaN):(strstrt(strcol(3), "Zone") ? $2 : NaN):4 with labels offset 0.5,0.5 notitle
 }
