@@ -1,7 +1,7 @@
 
 ========================================
 
-Processing file: ../Instances/instance12.txt
+Processing file: Instances/instance12.txt
 ========================================
 
 === Demand Report ===
@@ -129,7 +129,7 @@ Summary:
 
 ========================================
 
-Processing file: ../Instances/instance123.txt
+Processing file: Instances/instance123.txt
 ========================================
 
 === Demand Report ===
@@ -258,7 +258,7 @@ Summary:
 
 ========================================
 
-Processing file: ../Instances/instance6.txt
+Processing file: Instances/instance6.txt
 ========================================
 
 === Demand Report ===
@@ -387,7 +387,7 @@ Summary:
 
 ========================================
 
-Processing file: ../Instances/instance5.txt
+Processing file: Instances/instance5.txt
 ========================================
 
 === Demand Report ===
@@ -517,7 +517,7 @@ Summary:
 
 ========================================
 
-Processing file: ../Instances/instance7.txt
+Processing file: Instances/instance7.txt
 ========================================
 
 === Demand Report ===
@@ -646,7 +646,7 @@ Summary:
 
 ========================================
 
-Processing file: ../Instances/instance19.txt
+Processing file: Instances/instance19.txt
 ========================================
 
 === Demand Report ===
@@ -776,7 +776,7 @@ Summary:
 
 ========================================
 
-Processing file: ../Instances/instance9.txt
+Processing file: Instances/instance9.txt
 ========================================
 
 === Demand Report ===
@@ -904,7 +904,7 @@ Summary:
 
 ========================================
 
-Processing file: ../Instances/instance8.txt
+Processing file: Instances/instance8.txt
 ========================================
 
 === Demand Report ===
@@ -1033,7 +1033,7 @@ Summary:
 
 ========================================
 
-Processing file: ../Instances/instance17.txt
+Processing file: Instances/instance17.txt
 ========================================
 
 === Demand Report ===
@@ -1161,7 +1161,7 @@ Summary:
 
 ========================================
 
-Processing file: ../Instances/instance10.txt
+Processing file: Instances/instance10.txt
 ========================================
 
 === Demand Report ===
@@ -1290,7 +1290,7 @@ Summary:
 
 ========================================
 
-Processing file: ../Instances/instance1.txt
+Processing file: Instances/instance1.txt
 ========================================
 
 === Demand Report ===
@@ -1419,7 +1419,7 @@ Summary:
 
 ========================================
 
-Processing file: ../Instances/instance3.txt
+Processing file: Instances/instance3.txt
 ========================================
 
 === Demand Report ===
@@ -1548,7 +1548,7 @@ Summary:
 
 ========================================
 
-Processing file: ../Instances/Explicación instance1.txt
+Processing file: Instances/Explicación instance1.txt
 ========================================
 
 === Demand Report ===
@@ -1677,7 +1677,7 @@ Summary:
 
 ========================================
 
-Processing file: ../Instances/instance2.txt
+Processing file: Instances/instance2.txt
 ========================================
 
 === Demand Report ===
@@ -1806,7 +1806,7 @@ Summary:
 
 ========================================
 
-Processing file: ../Instances/instance18.txt
+Processing file: Instances/instance18.txt
 ========================================
 
 === Demand Report ===
@@ -1936,7 +1936,7 @@ Summary:
 
 ========================================
 
-Processing file: ../Instances/instance20.txt
+Processing file: Instances/instance20.txt
 ========================================
 
 === Demand Report ===
@@ -2065,7 +2065,7 @@ Summary:
 
 ========================================
 
-Processing file: ../Instances/instance14.txt
+Processing file: Instances/instance14.txt
 ========================================
 
 === Demand Report ===
@@ -2194,7 +2194,7 @@ Summary:
 
 ========================================
 
-Processing file: ../Instances/instance16.txt
+Processing file: Instances/instance16.txt
 ========================================
 
 === Demand Report ===
@@ -2322,7 +2322,7 @@ Summary:
 
 ========================================
 
-Processing file: ../Instances/instance4.txt
+Processing file: Instances/instance4.txt
 ========================================
 
 === Demand Report ===
@@ -2451,7 +2451,7 @@ Summary:
 
 ========================================
 
-Processing file: ../Instances/instance13.txt
+Processing file: Instances/instance13.txt
 ========================================
 
 === Demand Report ===
@@ -2579,7 +2579,7 @@ Summary:
 
 ========================================
 
-Processing file: ../Instances/instance15.txt
+Processing file: Instances/instance15.txt
 ========================================
 
 === Demand Report ===
@@ -2708,7 +2708,7 @@ Summary:
 
 ========================================
 
-Processing file: ../Instances/instance11.txt
+Processing file: Instances/instance11.txt
 ========================================
 
 === Demand Report ===

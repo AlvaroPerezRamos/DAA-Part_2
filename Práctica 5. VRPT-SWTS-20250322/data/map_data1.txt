@@ -1,6 +1,5 @@
-10 10 Depot
-0 0 IF
-20 0 IF1
+0 0 IF 0
+20 0 IF 1
 10 60 Dumpsite
 2 18 Zone 1
 16 4 Zone 2
