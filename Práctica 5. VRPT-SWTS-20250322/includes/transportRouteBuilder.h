@@ -6,7 +6,7 @@
 #include <map>
 #include <vector>
 
-#include "buildRoute.h"
+#include "collectionRouteBuilder.h"
 #include "problemInstance.h"
 
 struct TransportTask {
@@ -32,7 +32,7 @@ class TransportRouteBuilder {
    * @return Vector of transport routes
    */
   static std::vector<TransportRoute> construct_transport_routes(
-      const std::vector<RouteBuilder::Route>& collection_routes,
+      const std::vector<CollectionRouteBuilder::Route>& collection_routes,
       const ProblemInstance& instance);
 
  private:
@@ -43,7 +43,7 @@ class TransportRouteBuilder {
    * @return Vector of transport tasks
    */
   static std::vector<TransportTask> extract_tasks(
-      const std::vector<RouteBuilder::Route>& collection_routes,
+      const std::vector<CollectionRouteBuilder::Route>& collection_routes,
       const ProblemInstance& instance);
 
   /**

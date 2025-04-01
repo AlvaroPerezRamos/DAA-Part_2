@@ -39,6 +39,11 @@ int TransportRouteBuilder::select_best_vehicle(
           params.transport_vehicle.speed() * 60;
       double total_route_time = vehicle.total_time + travel_time + return_time;
 
+      if (total_route_time > params.transport_vehicle.maxDuration()) {
+        throw std::runtime_error(
+            "Route exceeds maximum time limit. Adjust parameters.");
+      }
+      // Check if total route time is within vehicle's max duration
       if (total_route_time <= params.transport_vehicle.maxDuration()) {
         // Cost is simply the travel time (could be modified with other factors)
         double insertion_cost = travel_time;
@@ -54,10 +59,9 @@ int TransportRouteBuilder::select_best_vehicle(
   return best_vehicle;
 }
 
-
 std::vector<TransportRouteBuilder::TransportRoute>
 TransportRouteBuilder::construct_transport_routes(
-    const std::vector<RouteBuilder::Route>& collection_routes,
+    const std::vector<CollectionRouteBuilder::Route>& collection_routes,
     const ProblemInstance& instance) {
   const auto& params = instance.parameters();
   const auto& distances = instance.distances();
@@ -172,15 +176,14 @@ TransportRouteBuilder::construct_transport_routes(
 }
 
 std::vector<TransportTask> TransportRouteBuilder::extract_tasks(
-    const std::vector<RouteBuilder::Route>& collection_routes,
+    const std::vector<CollectionRouteBuilder::Route>& collection_routes,
     const ProblemInstance& instance) {
   std::vector<TransportTask> tasks;
   const auto& zones = instance.CollectionZones();
   const auto& distances = instance.distances();
   const size_t num_zones = zones.size();
   const double vehicle_speed = instance.parameters().collection_vehicle.speed();
-  
-  std::map<int, double> swts_demand;  // Mapa para almacenar la demanda de cada SWTS
+
   for (const auto& route : collection_routes) {
     double accumulated_time = 0.0;
     double current_demand = 0.0;
@@ -190,14 +193,13 @@ std::vector<TransportTask> TransportRouteBuilder::extract_tasks(
       int to = route.path[i];
 
       // Calcular distancia y tiempo entre paradas
-      double distance = (from == -1 || to == -1)
-                            ? 0.0
-                            : get_distance(from, to, distances, num_zones);
+      double distance = get_distance(from, to, distances, num_zones);
       double time = distance / vehicle_speed * 60;
       accumulated_time += time;
 
-      // Si llegamos a una SWTS, es una tarea de transporte
-      if (to == -2 || to == -3) {
+      // Si llegamos a una SWTS (cualquier ID negativo <= -2), es una tarea de
+      // transporte
+      if (to <= -2) {
         TransportTask task;
         task.swts_id = to;
         task.arrival_time = accumulated_time;
@@ -218,13 +220,18 @@ std::vector<TransportTask> TransportRouteBuilder::extract_tasks(
 double TransportRouteBuilder::get_distance(int from, int to,
                                            const DistanceMatrix& distances,
                                            size_t num_zones) {
+
   size_t from_idx = (from >= 0)    ? static_cast<size_t>(from)
                     : (from == -1) ? num_zones
-                    : (from == -2) ? num_zones + 1
-                                   : num_zones + 2;
+                                   :  // depot
+                        (from <= -2) ? num_zones + 1 + (-from - 2)
+                                     :  // SWTS: -2 -> idx 0, -3 -> idx 1, etc.
+                        num_zones;      // default to depot if invalid
+
   size_t to_idx = (to >= 0)    ? static_cast<size_t>(to)
                   : (to == -1) ? num_zones
-                  : (to == -2) ? num_zones + 1
-                               : num_zones + 2;
+                  : (to <= -2) ? num_zones + 1 + (-to - 2)
+                               : num_zones;
+
   return distances[from_idx][to_idx];
 }
