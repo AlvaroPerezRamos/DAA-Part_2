@@ -1,7 +1,13 @@
 #!/bin/bash
 
 # Directorio de entrada
-INPUT_DIR="data/"
+INPUT_DIR=$1
+
+# Verificar que se ha pasado un argumento
+if [ -z "$INPUT_DIR" ]; then
+    echo "Uso: $0 <directorio_de_entrada>"
+    exit 1
+fi
 
 # Verificar que el directorio existe
 if [ ! -d "$INPUT_DIR" ]; then
