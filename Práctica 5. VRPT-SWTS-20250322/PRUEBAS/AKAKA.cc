@@ -1651,6 +1651,7 @@ void SummaryReporter::calculate_averages(
 // main.cpp
 #include <iomanip>
 #include <iostream>
+#include <fstream>
 
 // #include "../includes/collectionRouteBuilder.h"
 // #include "../includes/dataVisualizer.h"
@@ -1659,18 +1660,46 @@ void SummaryReporter::calculate_averages(
 // #include "../includes/vehicle.h"
 
 /**
- * @brief Print help message
+ * @brief Print help message (actualizada)
  */
 void print_help() {
   std::cout
       << "Usage:\n"
-      << "  Single file processing: ./program <input_file> [-o output_prefix]\n"
-      << "  Batch processing:       ./program --batch <directory>\n"
+      << "  Single file processing: ./program <input_file> [-o output_file]\n"
+      << "  Batch processing:       ./program --batch <directory> [-o "
+         "output_prefix]\n"
       << "  Help:                   ./program --help\n\n"
       << "Options:\n"
-      << "  -o output_prefix  Specify prefix for output files\n"
-      << "  --batch           Process all files in directory\n"
-      << "  --help            Show this help message\n";
+      << "  -o, --output FILE   Specify output file for results\n"
+      << "  --batch             Process all files in directory\n"
+      << "  --help              Show this help message\n";
+}
+
+/**
+ * @brief Process output stream based on arguments
+ */
+std::pair<std::ostream*, std::unique_ptr<std::ofstream>> process_output_stream(
+    int argc, char* argv[]) {
+  std::ostream* output_stream = &std::cout;
+  std::unique_ptr<std::ofstream> file_stream;
+
+  for (int i = 1; i < argc; ++i) {
+    std::string arg = argv[i];
+    if (arg == "-o" || arg == "--output") {
+      if (i + 1 >= argc) {
+        throw std::runtime_error("Error: Missing filename after " + arg);
+      }
+      file_stream = std::make_unique<std::ofstream>(argv[i + 1]);
+      if (!file_stream->is_open()) {
+        throw std::runtime_error("Error: Could not open output file: " +
+                                 std::string(argv[i + 1]));
+      }
+      output_stream = file_stream.get();
+      break;
+    }
+  }
+
+  return {output_stream, std::move(file_stream)};
 }
 
 /**
@@ -1784,13 +1813,8 @@ int main(int argc, char* argv[]) {
 
       std::string filename = argv[1];
       int instance_num = extract_instance_number(filename);
-      std::string output_prefix;
-
-      if (argc > 3 && std::string(argv[2]) == "-o") {
-        output_prefix = argv[3];
-      } else {
-        output_prefix = "map_data" + std::to_string(instance_num);
-      }
+      std::string output_prefix = "map_data" + std::to_string(instance_num);
+      
       auto instance = ProblemReader::read_from_file(filename);
       // print_demand_report(instance.CollectionZones(),
       //                     instance.parameters().collection_vehicle.capacity());

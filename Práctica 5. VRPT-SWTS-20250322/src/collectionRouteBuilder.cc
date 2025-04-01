@@ -154,32 +154,32 @@ void CollectionRouteBuilder::build_routes(const ProblemInstance& instance) {
  * @param routes - Vector of routes
  * @param instance - Problem instance
  */
-void CollectionRouteBuilder::print_report(
-    const ProblemInstance& instance) const {
+void CollectionRouteBuilder::print_report(const ProblemInstance& instance,
+                                          std::ostream& os) const {
   const auto& zones = instance.CollectionZones();
   const auto& params = instance.parameters();
   const auto routes = get_routes();
 
-  std::cout << "\n=== Collection Vehicle Routes Report ===\n\n";
-  std::cout << "Configuration:\n";
-  std::cout << "  Zones: " << zones.size() << "\n";
-  std::cout << "  Collection Vehicles: " << params.max_vehicles << "\n";
-  std::cout << "  Vehicle Capacity: " << params.collection_vehicle.capacity()
+  os << "\n=== Collection Vehicle Routes Report ===\n\n";
+  os << "Configuration:\n";
+  os << "  Zones: " << zones.size() << "\n";
+  os << "  Collection Vehicles: " << params.max_vehicles << "\n";
+  os << "  Vehicle Capacity: " << params.collection_vehicle.capacity()
             << " kg\n";
-  std::cout << "  Max Route Duration: "
+  os << "  Max Route Duration: "
             << params.collection_vehicle.maxDuration() / 60.0 << " hours\n";
-  std::cout << "  Vehicle Speed: " << params.collection_vehicle.speed()
+  os << "  Vehicle Speed: " << params.collection_vehicle.speed()
             << " km/h\n\n";
 
-  std::cout << std::setw(6) << "Route" << std::setw(10) << "Zones"
+  os << std::setw(6) << "Route" << std::setw(10) << "Zones"
             << std::setw(12) << "Distance" << std::setw(10) << "Time"
             << std::setw(12) << "Demand" << std::setw(12) << "Subroutes"
             << "  Path\n";
-  std::cout << std::string(70, '-') << "\n";
+  os << std::string(70, '-') << "\n";
 
   for (size_t i = 0; i < routes.size(); ++i) {
     const auto& route = routes[i];
-    std::cout << std::setw(6) << i + 1 << std::setw(10)
+    os << std::setw(6) << i + 1 << std::setw(10)
               << route.path.size() - 2 -
                      route.subroutes  // exclude depot and SWTS
               << std::setw(12) << std::fixed << std::setprecision(2)
@@ -190,13 +190,13 @@ void CollectionRouteBuilder::print_report(
 
     for (int stop : route.path) {
       if (stop == -1)
-        std::cout << "D ";
+        os << "D ";
       else if (stop <= -2)  // Para todas las estaciones de transferencia
-        std::cout << "T" << (-stop - 1) << " ";  // T0, T1, T2, etc.
+        os << "T" << (-stop - 1) << " ";  // T0, T1, T2, etc.
       else
-        std::cout << stop + 1 << " ";  // +1 to match input file numbering
+        os << stop + 1 << " ";  // +1 to match input file numbering
     }
-    std::cout << "\n";
+    os << "\n";
   }
 
   // Calculate summary statistics
@@ -212,10 +212,10 @@ void CollectionRouteBuilder::print_report(
     total_subroutes += route.subroutes;
   }
 
-  std::cout << "\nSummary:\n";
-  std::cout << "  Total routes: " << routes.size() << "\n";
-  std::cout << "  Total distance: " << total_distance << " km\n";
-  std::cout << "  Total demand collected: " << total_demand << " kg\n";
-  std::cout << "  Total time: " << format_time(total_time) << "\n";
-  std::cout << "  Total subroutes: " << total_subroutes << "\n";
+  os << "\nSummary:\n";
+  os << "  Total routes: " << routes.size() << "\n";
+  os << "  Total distance: " << total_distance << " km\n";
+  os << "  Total demand collected: " << total_demand << " kg\n";
+  os << "  Total time: " << format_time(total_time) << "\n";
+  os << "  Total subroutes: " << total_subroutes << "\n";
 }

@@ -39,9 +39,10 @@ void SummaryReporter::record_instance(
   instances_stats_.push_back(stats);
 }
 
-void SummaryReporter::generate_summary_report() const {
+void SummaryReporter::generate_summary_report(
+    std::ostream& os) const {
   if (instances_stats_.empty()) {
-    std::cout << "\nNo instances processed to generate summary.\n";
+    os << "\nNo instances processed to generate summary.\n";
     return;
   }
 
@@ -57,42 +58,42 @@ void SummaryReporter::generate_summary_report() const {
                      avg_total_waste, avg_execution_time);
 
   // Print summary report
-  std::cout << "\n=============================================\n";
-  std::cout << "          RESUMEN GENERAL DE EJECUCIÓN\n";
-  std::cout << "=============================================\n\n";
+  os << "\n=============================================\n";
+  os << "          RESUMEN GENERAL DE EJECUCIÓN\n";
+  os << "=============================================\n\n";
 
-  std::cout << "Número total de instancias procesadas: "
+  os << "Número total de instancias procesadas: "
             << instances_stats_.size() << "\n\n";
 
-  std::cout << "FASE DE RECOLECCIÓN:\n";
-  std::cout << "---------------------------------------------\n";
-  std::cout << std::left << std::setw(35) << "Vehículos promedio:" << std::fixed
+  os << "FASE DE RECOLECCIÓN:\n";
+  os << "---------------------------------------------\n";
+  os << std::left << std::setw(35) << "Vehículos promedio:" << std::fixed
             << std::setprecision(2) << avg_collection_vehicles << "\n";
-  std::cout << std::left << std::setw(35)
+  os << std::left << std::setw(35)
             << "Tiempo promedio:" << format_time(avg_collection_time) << "\n";
-  std::cout << std::left << std::setw(35)
+  os << std::left << std::setw(35)
             << "Demanda promedio recolectada:" << avg_total_demand
             << " unidades\n";
-  std::cout << std::left << std::setw(35)
+  os << std::left << std::setw(35)
             << "Distancia promedio recorrida:" << avg_total_distance
             << " km\n\n";
 
-  std::cout << "FASE DE TRANSPORTE:\n";
-  std::cout << "---------------------------------------------\n";
-  std::cout << std::left << std::setw(35)
+  os << "FASE DE TRANSPORTE:\n";
+  os << "---------------------------------------------\n";
+  os << std::left << std::setw(35)
             << "Vehículos promedio:" << avg_transport_vehicles << "\n";
-  std::cout << std::left << std::setw(35)
+  os << std::left << std::setw(35)
             << "Tiempo promedio:" << format_time(avg_transport_time) << "\n";
-  std::cout << std::left << std::setw(35)
+  os << std::left << std::setw(35)
             << "Residuos promedio transportados:" << avg_total_waste
             << " unidades\n\n";
 
-  std::cout << "GLOBAL:\n";
-  std::cout << "---------------------------------------------\n";
-  std::cout << std::left << std::setw(35)
+  os << "GLOBAL:\n";
+  os << "---------------------------------------------\n";
+  os << std::left << std::setw(35)
             << "Tiempo promedio de ejecución:" << std::setprecision(4)
             << avg_execution_time << " segundos\n";
-  std::cout << "=============================================\n";
+  os << "=============================================\n";
 }
 
 std::string SummaryReporter::format_time(double minutes) {

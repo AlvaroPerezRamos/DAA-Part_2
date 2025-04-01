@@ -14,6 +14,14 @@ routeBuilder.h
 position.h
 /home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/position.h
 
+/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/dataVisualizer.h
+iostream
+-
+string
+-
+problemInstance.h
+/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/problemInstance.h
+
 /home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/distanceService.h
 vector
 -
@@ -48,6 +56,20 @@ parameters.h
 collectionZone.h
 /home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/collectionZone.h
 
+/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/problemReader.h
+fstream
+-
+iostream
+-
+string
+-
+vector
+-
+parameters.h
+/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/parameters.h
+problemInstance.h
+/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/problemInstance.h
+
 /home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/routeBuilder.h
 iomanip
 -
@@ -64,6 +86,24 @@ problemInstance.h
 position.h
 /home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/position.h
 
+/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/summaryReporter.h
+chrono
+-
+iomanip
+-
+map
+-
+string
+-
+vector
+-
+collectionRouteBuilder.h
+/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/collectionRouteBuilder.h
+problemInstance.h
+/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/problemInstance.h
+transportRouteBuilder.h
+/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/transportRouteBuilder.h
+
 /home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/transportRouteBuilder.h
 routeBuilder.h
 /home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/routeBuilder.h
@@ -74,21 +114,27 @@ collectionRouteBuilder.h
 string
 -
 
-/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/src/collectionRouteBuilder.cc
-algorithm
+/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/src/main.cc
+iomanip
 -
-limits
+iostream
+-
+chrono
+-
+cmath
+-
+stdexcept
 -
 ../includes/collectionRouteBuilder.h
 /home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/collectionRouteBuilder.h
-
-/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/src/transportRouteBuilder.cc
-algorithm
--
-map
--
-numeric
--
+../includes/dataVisualizer.h
+/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/dataVisualizer.h
+../includes/problemReader.h
+/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/problemReader.h
 ../includes/transportRouteBuilder.h
 /home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/transportRouteBuilder.h
+../includes/vehicle.h
+/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/vehicle.h
+../includes/summaryReporter.h
+/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/summaryReporter.h
 

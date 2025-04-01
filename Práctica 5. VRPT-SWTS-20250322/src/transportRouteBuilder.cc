@@ -226,25 +226,25 @@ TransportRouteBuilder::extract_tasks(
   return tasks;
 }
 
-void TransportRouteBuilder::print_report(
-    const ProblemInstance& instance) const {
+void TransportRouteBuilder::print_report(const ProblemInstance& instance,
+                                         std::ostream& os) const {
   const auto& routes = get_routes();
   const auto& params = instance.parameters();
 
-  std::cout << "\n=== Transport Vehicle Routes Report ===\n\n";
-  std::cout << "Configuration:\n";
-  std::cout << "  Transport Vehicles: " << params.max_vehicles << "\n";
-  std::cout << "  Vehicle Capacity: " << params.transport_vehicle.capacity()
+  os << "\n=== Transport Vehicle Routes Report ===\n\n";
+  os << "Configuration:\n";
+  os << "  Transport Vehicles: " << params.max_vehicles << "\n";
+  os << "  Vehicle Capacity: " << params.transport_vehicle.capacity()
             << " kg\n";
-  std::cout << "  Max Route Duration: "
+  os << "  Max Route Duration: "
             << params.transport_vehicle.maxDuration() / 60.0 << " hours\n";
-  std::cout << "  Vehicle Speed: " << params.transport_vehicle.speed()
+  os << "  Vehicle Speed: " << params.transport_vehicle.speed()
             << " km/h\n\n";
 
-  std::cout << std::setw(6) << "Route" << std::setw(10) << "SWTS Visits"
+  os << std::setw(6) << "Route" << std::setw(10) << "SWTS Visits"
             << std::setw(12) << "Distance" << std::setw(10) << "Time"
             << std::setw(12) << "Waste" << "  Path\n";
-  std::cout << std::string(60, '-') << "\n";
+  os << std::string(60, '-') << "\n";
 
   for (size_t i = 0; i < routes.size(); ++i) {
     const auto& route = routes[i];
@@ -253,7 +253,7 @@ void TransportRouteBuilder::print_report(
           return stop <= -2;
         });  // Modificado para contar todas las SWTS
 
-    std::cout << std::setw(6) << i + 1 << std::setw(10) << swts_visits
+    os << std::setw(6) << i + 1 << std::setw(10) << swts_visits
               << std::setw(12) << std::fixed << std::setprecision(2)
               << route.total_distance << std::setw(10)
               << format_time(route.total_time) << std::setw(12)
@@ -261,11 +261,11 @@ void TransportRouteBuilder::print_report(
 
     for (int stop : route.path) {
       if (stop == -1)
-        std::cout << "L ";
+        os << "L ";
       else if (stop <= -2)  // Para todas las estaciones de transferencia
-        std::cout << "T" << (-stop - 1) << " ";
+        os << "T" << (-stop - 1) << " ";
     }
-    std::cout << "\n";
+    os << "\n";
   }
 
   // Calculate summary statistics
@@ -283,10 +283,10 @@ void TransportRouteBuilder::print_report(
                       [](int stop) { return stop == -2 || stop == -3; });
   }
 
-  std::cout << "\nSummary:\n";
-  std::cout << "  Total routes: " << routes.size() << "\n";
-  std::cout << "  Total distance: " << total_distance << " km\n";
-  std::cout << "  Total waste transported: " << total_waste << " kg\n";
-  std::cout << "  Total time: " << format_time(total_time) << "\n";
-  std::cout << "  Total SWTS visits: " << total_swts_visits << "\n";
+  os << "\nSummary:\n";
+  os << "  Total routes: " << routes.size() << "\n";
+  os << "  Total distance: " << total_distance << " km\n";
+  os << "  Total waste transported: " << total_waste << " kg\n";
+  os << "  Total time: " << format_time(total_time) << "\n";
+  os << "  Total SWTS visits: " << total_swts_visits << "\n";
 }

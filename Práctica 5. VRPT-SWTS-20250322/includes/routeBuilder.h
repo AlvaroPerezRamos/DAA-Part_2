@@ -12,7 +12,8 @@ class RouteBuilder {
  public:
   virtual ~RouteBuilder() = default;
   virtual void build_routes(const ProblemInstance& instance) = 0;
-  virtual void print_report(const ProblemInstance& instance) const = 0;
+  virtual void print_report(const ProblemInstance& instance,
+                            std::ostream& os = std::cout) const = 0;
 
  protected:
   std::unique_ptr<DistanceService> distance_calculator_;

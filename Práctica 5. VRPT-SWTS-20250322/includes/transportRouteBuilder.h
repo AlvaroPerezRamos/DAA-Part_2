@@ -24,7 +24,8 @@ class TransportRouteBuilder : public RouteBuilder {
       : RouteBuilder(std::move(calculator)) {}
 
   void build_routes(const ProblemInstance& instance) override;
-  void print_report(const ProblemInstance& instance) const override;
+  void print_report(const ProblemInstance& instance,
+                    std::ostream& os = std::cout) const override;
 
   const std::vector<TransportRoute>& get_routes() const { return routes_; }
 

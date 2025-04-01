@@ -37,7 +37,7 @@ class SummaryReporter {
   /**
    * @brief Generate and print the summary report
    */
-  void generate_summary_report() const;
+  void generate_summary_report(std::ostream& os = std::cout) const;
 
  private:
   std::vector<InstanceStats> instances_stats_;
