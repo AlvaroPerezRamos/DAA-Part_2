@@ -1,3 +1,16 @@
+/**
+ * Universidad de La Laguna
+ * Escuela Superior de Ingeniería y Tecnología
+ * Grado en Ingeniería Informática
+ * Curso: 3º
+ * Diseño y Análisis de Algoritmos
+ * Práctica 5: VRPT-SWTS
+ *
+ * @file problemReader.h
+ * @brief Definition of the ProblemReader class
+ * @author Álvaro Pérez Ramos - alu0101574042@ull.edu.es
+ * @date 22/03/2025
+ */
 #ifndef __PROBLEM_READER_H__
 #define __PROBLEM_READER_H__
 

@@ -1,10 +1,24 @@
+/**
+ * Universidad de La Laguna
+ * Escuela Superior de Ingeniería y Tecnología
+ * Grado en Ingeniería Informática
+ * Curso: 3º
+ * Diseño y Análisis de Algoritmos
+ * Práctica 5: VRPT-SWTS
+ *
+ * @file problemInstance.h
+ * @brief Definition of the ProblemInstance class
+ * @author Álvaro Pérez Ramos - alu0101574042@ull.edu.es
+ * @date 22/03/2025
+ */
 #ifndef __PROBLEM_INSTANCE_H__
 #define __PROBLEM_INSTANCE_H__
 
 #include <iostream>
 #include <vector>
 #include "parameters.h"
-#include "zone.h"
+#include "collectionZone.h"
+
 /**
  * @brief Distance matrix type
  */

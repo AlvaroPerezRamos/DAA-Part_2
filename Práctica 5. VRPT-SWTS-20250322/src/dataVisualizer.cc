@@ -1,9 +1,21 @@
-#include "../includes/dataVisualizer.h"
-
+/**
+ * Universidad de La Laguna
+ * Escuela Superior de Ingeniería y Tecnología
+ * Grado en Ingeniería Informática
+ * Curso: 3º
+ * Diseño y Análisis de Algoritmos
+ * Práctica 5: VRPT-SWTS
+ *
+ * @file dataVisualizer.cc
+ * @brief Implementation of the DataVisualizer class
+ * @author Álvaro Pérez Ramos - alu0101574042@ull.edu.es
+ * @date 22/03/2025
+ */
 #include <filesystem>
 #include <fstream>
 
-#include "vehicle.h"
+#include "../includes/dataVisualizer.h"
+#include "../includes/vehicle.h"
 
 void DataVisualizer::generate_map_data(const ProblemInstance& instance,
                                        const std::string& filename_prefix) {
@@ -26,11 +38,10 @@ void DataVisualizer::generate_map_data(const ProblemInstance& instance,
   const auto& params = instance.parameters();
 
   // Write key locations
-  out_file << params.depot.first << " " << params.depot.second << " Depot\n";
-  out_file << params.transfer_station1.first << " "
-           << params.transfer_station1.second << " IF\n";
-  out_file << params.transfer_station2.first << " "
-           << params.transfer_station2.second << " IF1\n";
+  for (const auto& swts : params.transfer_stations) {
+    out_file << swts.getPosition().first << " " << swts.getPosition().second
+             << " IF" << swts.getId() << "\n";
+  }
   out_file << params.landfill.first << " " << params.landfill.second
            << " Dumpsite\n";
 

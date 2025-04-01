@@ -16,7 +16,7 @@
 #include <iomanip>
 #include <iostream>
 
-#include "../includes/buildRoute.h"
+#include "../includes/collectionRouteBuilder.h"
 #include "../includes/dataVisualizer.h"
 #include "../includes/problemReader.h"
 #include "../includes/transportRouteBuilder.h"
@@ -53,8 +53,9 @@ void print_help() {
  * @param routes - Vector of routes
  * @param instance - Problem instance
  */
-void print_route_report(const std::vector<RouteBuilder::Route>& routes,
-                        const ProblemInstance& instance) {
+void print_route_report(
+    const std::vector<CollectionRouteBuilder::Route>& routes,
+    const ProblemInstance& instance) {
   const auto& zones = instance.CollectionZones();
   const auto& params = instance.parameters();
 
@@ -89,10 +90,8 @@ void print_route_report(const std::vector<RouteBuilder::Route>& routes,
     for (int stop : route.path) {
       if (stop == -1)
         std::cout << "D ";
-      else if (stop == -2)
-        std::cout << "T1 ";
-      else if (stop == -3)
-        std::cout << "T2 ";
+      else if (stop <= -2)  // Para todas las estaciones de transferencia
+        std::cout << "T" << (-stop - 1) << " ";  // T0, T1, T2, etc.
       else
         std::cout << stop + 1 << " ";  // +1 to match input file numbering
     }
@@ -187,8 +186,9 @@ void print_transport_report(
   for (size_t i = 0; i < routes.size(); ++i) {
     const auto& route = routes[i];
     int swts_visits =
-        std::count_if(route.path.begin(), route.path.end(),
-                      [](int stop) { return stop == -2 || stop == -3; });
+        std::count_if(route.path.begin(), route.path.end(), [](int stop) {
+          return stop <= -2;
+        });  // Modificado para contar todas las SWTS
 
     std::cout << std::setw(6) << i + 1 << std::setw(10) << swts_visits
               << std::setw(12) << std::fixed << std::setprecision(2)
@@ -199,10 +199,8 @@ void print_transport_report(
     for (int stop : route.path) {
       if (stop == -1)
         std::cout << "L ";
-      else if (stop == -2)
-        std::cout << "T1 ";
-      else if (stop == -3)
-        std::cout << "T2 ";
+      else if (stop <= -2)  // Para todas las estaciones de transferencia
+        std::cout << "T" << (-stop - 1) << " ";
     }
     std::cout << "\n";
   }
@@ -268,7 +266,7 @@ int main(int argc, char* argv[]) {
         std::cout << "========================================\n";
         instance.print_distance_matrix();
 
-        auto routes = RouteBuilder::build_routes(instance);
+        auto routes = CollectionRouteBuilder::build_routes(instance);
         print_route_report(routes, instance);
 
         auto transport_routes =
@@ -300,7 +298,7 @@ int main(int argc, char* argv[]) {
       std::cout << "========================================\n";
       instance.print_distance_matrix();
 
-      auto routes = RouteBuilder::build_routes(instance);
+      auto routes = CollectionRouteBuilder::build_routes(instance);
       print_route_report(routes, instance);
 
       auto transport_routes =
