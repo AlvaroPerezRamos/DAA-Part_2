@@ -29,31 +29,42 @@ class CollectionZone {
    * @param position - Position of the zone
    * @param demand - Demand of the zone D2-D1
    */
-  CollectionZone(int id, Position position, double demand)
-      : id(id), position(position), demand(demand) {}
+  CollectionZone(int id, Position position, double collection_time,
+                 double demand)
+      : id_(id),
+        position_(position),
+        collection_time_(collection_time),
+        demand_(demand) {}
 
   /**
    * @brief Get the id of the zone
    * @return int - Id of the zone
    */
-  int getId() const { return id; }
+  int getId() const { return id_; }
 
   /**
    * @brief Get the position of the zone
    * @return Position - Position of the zone
    */
-  Position getPosition() const { return position; }
+  Position getPosition() const { return position_; }
+
+  /**
+   * @brief Get the time of recolection of the zone
+   * @return double - Time of recolection of the zone
+   */
+  double getTimeRecolection() const { return collection_time_; }
 
   /**
    * @brief Get the demand of the zone
    * @return double - Demand of the zone for the first type of waste
    */
-  double getDemand() const { return demand; }
+  double getDemand() const { return demand_; }
 
  private:
-  int id{0};
-  Position position = {0.0, 0.0};
-  double demand{0.0};
+  int id_{0};
+  Position position_ = {0.0, 0.0};
+  double collection_time_{0.0};  // Tiempo de recolección
+  double demand_{0.0};
 };
 
 #endif  // __COLLECTION_ZONE_H__

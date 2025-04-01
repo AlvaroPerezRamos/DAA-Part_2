@@ -11,17 +11,14 @@
  * @author Álvaro Pérez Ramos - alu0101574042@ull.edu.es
  * @date 22/03/2025
  */
-#include "../includes/problemInstance.h"
-
 #include <cmath>
 #include <iomanip>
 #include <iostream>
 #include <stdexcept>
 #include <utility>
 
-/**
- * @brief Calculate the distance matrix for the problem instance
- */
+#include "../includes/problemInstance.h"
+
 void ProblemInstance::calculate_distance_matrix() {
   const size_t num_zones = zones_.size();
   const size_t num_swts = params_.transfer_stations.size();
@@ -99,11 +96,6 @@ void ProblemInstance::calculate_distance_matrix() {
   }
 }
 
-/**
- * @brief Print the distance matrix
- * @param os - Output stream
- * @note This function prints the distance matrix to the output stream
- */
 void ProblemInstance::print_distance_matrix(std::ostream& os) const {
   const size_t numZones = zones_.size();
   const size_t num_swts = params_.transfer_stations.size();

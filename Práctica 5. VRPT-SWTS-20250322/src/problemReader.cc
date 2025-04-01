@@ -1,5 +1,3 @@
-#include "../includes/problemReader.h"
-
 #include <filesystem>
 #include <fstream>
 #include <functional>
@@ -8,21 +6,9 @@
 #include <unordered_map>
 #include <utility>
 
+#include "../includes/problemReader.h"
 #include "../includes/vehicle.h"
 
-namespace {
-const std::string DEPOT_KEY = "Depot";
-const std::string IF_KEY = "IF";
-const std::string IF1_KEY = "IF1";
-const std::string DUMPSITE_KEY = "Dumpsite";
-}  // namespace
-
-/**
- * @brief Read a problem instance from a file
- * @param filename - Name of the file to read
- * @return ProblemInstance - Problem instance read from the file
- * @throws std::runtime_error if the file cannot be opened or if the data
- */
 ProblemInstance ProblemReader::read_from_file(const std::string& filename) {
   std::ifstream file(filename);
   if (!file.is_open()) {
@@ -37,13 +23,6 @@ ProblemInstance ProblemReader::read_from_file(const std::string& filename) {
   return ProblemInstance(std::move(params), std::move(zones));
 }
 
-/**
- * @brief Read multiple problem instances from a directory
- * @param dir_path - Directory containing the problem files
- * @param filenames - Vector to store the names of the files read
- * @return std::vector<ProblemInstance> - Vector of problem instances read from the directory
- * @throws std::runtime_error if a file cannot be processed 
- */
 std::vector<ProblemInstance> ProblemReader::read_from_directory(
     const std::string& dir_path, std::vector<std::string>& filenames) {
   std::vector<ProblemInstance> instances;
@@ -63,12 +42,6 @@ std::vector<ProblemInstance> ProblemReader::read_from_directory(
   return instances;
 }
 
-/**
- * @brief Read parameters from a file
- * @param file - Input file stream
- * @return ProblemParameters - Problem parameters read from the file
- * @throws std::runtime_error if the data format is invalid
- */
 ProblemParameters ProblemReader::read_parameters(std::ifstream& file) {
   ProblemParameters parameters;
   int maxDurationCollection{0}, maxDurationTransport{0};
@@ -135,11 +108,6 @@ ProblemParameters ProblemReader::read_parameters(std::ifstream& file) {
   return parameters;
 }
 
-/**
- * @brief Read tolerances from a file
- * @param file - Input file stream
- * @return Tolerances - Tolerances read from the file
- */
 Tolerances ProblemReader::read_tolerances(std::ifstream& file) {
   Tolerances tolerances;
   std::string line;
@@ -163,12 +131,6 @@ Tolerances ProblemReader::read_tolerances(std::ifstream& file) {
   return tolerances;
 }
 
-/**
- * @brief Read collection zones from a file
- * @param file - Input file stream
- * @return std::vector<CollectionZone> - Vector of collection zones read from the file
- * @throws std::runtime_error if the data format is invalid
- */
 std::vector<CollectionZone> ProblemReader::read_zones(std::ifstream& file) {
   std::vector<CollectionZone> zones;
   std::string line;
@@ -182,13 +144,13 @@ std::vector<CollectionZone> ProblemReader::read_zones(std::ifstream& file) {
     std::istringstream iss(line);
     int id;
     Position pos;
-    double demand1, demand2;
+    double collection_time, demand;
 
-    if (!(iss >> id >> pos.first >> pos.second >> demand1 >> demand2)) {
+    if (!(iss >> id >> pos.first >> pos.second >> collection_time >> demand)) {
       throw std::runtime_error("Invalid zone data format");
     }
 
-    zones.emplace_back(id, pos, demand2 - demand1);
+    zones.emplace_back(id, pos, collection_time, demand);
   }
 
   return zones;

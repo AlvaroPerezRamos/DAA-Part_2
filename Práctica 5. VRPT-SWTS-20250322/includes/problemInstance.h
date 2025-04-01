@@ -16,9 +16,9 @@
 
 #include <iostream>
 #include <vector>
+
 #include "parameters.h"
 #include "collectionZone.h"
-
 /**
  * @brief Distance matrix type
  */
@@ -38,7 +38,8 @@ class ProblemInstance {
    * @param params - Problem parameters
    * @param CollectionZones - Collection zones
    */
-  ProblemInstance(ProblemParameters params, std::vector<CollectionZone> CollectionZones)
+  ProblemInstance(ProblemParameters params,
+                  std::vector<CollectionZone> CollectionZones)
       : params_(std::move(params)), zones_(std::move(CollectionZones)) {
     calculate_distance_matrix();
   }
@@ -49,14 +50,16 @@ class ProblemInstance {
    * @note This function returns a reference to the problem parameters
    */
   const ProblemParameters& parameters() const noexcept { return params_; }
-  
+
   /**
    * @brief Get the collection zones
    * @return const std::vector<CollectionZone>& - Collection zones
    * @note This function returns a reference to the collection zones
    */
-  const std::vector<CollectionZone>& CollectionZones() const noexcept { return zones_; }
-  
+  const std::vector<CollectionZone>& CollectionZones() const noexcept {
+    return zones_;
+  }
+
   /**
    * @brief Get the distance matrix
    * @return const DistanceMatrix& - Distance matrix
@@ -74,7 +77,8 @@ class ProblemInstance {
  private:
   /**
    * @brief Calculate the distance matrix
-   * @note This function calculates the distance matrix using the collection zones
+   * @note This function calculates the distance matrix using the collection
+   * zones
    */
   void calculate_distance_matrix();
 

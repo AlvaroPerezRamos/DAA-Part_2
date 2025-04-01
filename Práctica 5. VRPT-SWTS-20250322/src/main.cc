@@ -15,12 +15,15 @@
 
 #include <iomanip>
 #include <iostream>
+#include <stdexcept>
+#include <chrono>
 
 #include "../includes/collectionRouteBuilder.h"
 #include "../includes/dataVisualizer.h"
 #include "../includes/problemReader.h"
 #include "../includes/transportRouteBuilder.h"
 #include "../includes/vehicle.h"
+#include "../includes/summaryReporter.h"
 
 /**
  * @brief Convert minutes to "Xh Ymin" format
@@ -231,11 +234,17 @@ void print_transport_report(
 /**
  * @brief Main function
  */
+/**
+ * @brief Main function
+ */
 int main(int argc, char* argv[]) {
   if (argc < 2 || std::string(argv[1]) == "--help") {
     print_help();
     return 0;
   }
+
+  SummaryReporter reporter;
+  auto start_time = std::chrono::high_resolution_clock::now();
 
   try {
     if (std::string(argv[1]) == "--batch" || std::string(argv[1]) == "-b") {
@@ -248,23 +257,26 @@ int main(int argc, char* argv[]) {
       auto instances = ProblemReader::read_from_directory(argv[2], filenames);
 
       for (size_t i = 0; i < instances.size(); ++i) {
+        auto instance_start = std::chrono::high_resolution_clock::now();
+
         const auto& instance = instances[i];
         const auto& filename = filenames[i];
+
         std::cout << "\n========================================\n";
         std::cout << "\nProcessing file: " << filename << "\n";
         std::cout << "========================================\n";
-        print_demand_report(
-            instance.CollectionZones(),
-            instance.parameters().collection_vehicle.capacity());
+        // print_demand_report(
+        //     instance.CollectionZones(),
+        //     instance.parameters().collection_vehicle.capacity());
 
         int instance_num = extract_instance_number(filename);
         std::string prefix = "map_data" + std::to_string(instance_num);
 
         DataVisualizer::generate_map_data(instance, prefix);
 
-        std::cout << "\nDistance Matrix:\n";
-        std::cout << "========================================\n";
-        instance.print_distance_matrix();
+        // std::cout << "\nDistance Matrix:\n";
+        // std::cout << "========================================\n";
+        // instance.print_distance_matrix();
 
         auto routes = CollectionRouteBuilder::build_routes(instance);
         print_route_report(routes, instance);
@@ -273,9 +285,19 @@ int main(int argc, char* argv[]) {
             TransportRouteBuilder::construct_transport_routes(routes,
                                                               instances[i]);
         print_transport_report(transport_routes, instances[i]);
+
+        auto instance_end = std::chrono::high_resolution_clock::now();
+        double instance_time =
+            std::chrono::duration<double>(instance_end - instance_start)
+                .count();
+
+        reporter.record_instance(routes, transport_routes,
+                                 instance_time);
       }
     } else {
       // Single file processing
+      auto instance_start = std::chrono::high_resolution_clock::now();
+
       std::string filename = argv[1];
       int instance_num = extract_instance_number(filename);
       std::string output_prefix;
@@ -286,17 +308,17 @@ int main(int argc, char* argv[]) {
         output_prefix = "map_data" + std::to_string(instance_num);
       }
       auto instance = ProblemReader::read_from_file(filename);
-      print_demand_report(instance.CollectionZones(),
-                          instance.parameters().collection_vehicle.capacity());
+      // print_demand_report(instance.CollectionZones(),
+      //                     instance.parameters().collection_vehicle.capacity());
       std::cout << "\nProcessing file: " << filename;
 
       std::cout << "\n";
 
       DataVisualizer::generate_map_data(instance, output_prefix);
 
-      std::cout << "\nDistance Matrix:\n";
-      std::cout << "========================================\n";
-      instance.print_distance_matrix();
+      // std::cout << "\nDistance Matrix:\n";
+      // std::cout << "========================================\n";
+      // instance.print_distance_matrix();
 
       auto routes = CollectionRouteBuilder::build_routes(instance);
       print_route_report(routes, instance);
@@ -304,11 +326,25 @@ int main(int argc, char* argv[]) {
       auto transport_routes =
           TransportRouteBuilder::construct_transport_routes(routes, instance);
       print_transport_report(transport_routes, instance);
+
+      auto instance_end = std::chrono::high_resolution_clock::now();
+      double instance_time =
+          std::chrono::duration<double>(instance_end - instance_start).count();
+
+      reporter.record_instance(routes, transport_routes,
+                               instance_time);
     }
   } catch (const std::exception& e) {
     std::cerr << "Error: " << e.what() << "\n";
     return 1;
   }
+
+  auto end_time = std::chrono::high_resolution_clock::now();
+  double total_time =
+      std::chrono::duration<double>(end_time - start_time).count();
+
+  std::cout << "\nTiempo total de ejecución: " << total_time << " segundos\n";
+  reporter.generate_summary_report();
 
   return 0;
 }

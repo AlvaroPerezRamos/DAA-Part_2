@@ -11,8 +11,8 @@
  * @author Álvaro Pérez Ramos - alu0101574042@ull.edu.es
  * @date 22/03/2025
  */
-#ifndef __ROUTE_BUILDER_H__
-#define __ROUTE_BUILDER_H__
+#ifndef __COLLECTION_ROUTE_BUILDER_H__
+#define __COLLECTION_ROUTE_BUILDER_H__
 
 #include <algorithm>
 #include <cmath>
@@ -61,4 +61,4 @@ class CollectionRouteBuilder {
                               size_t num_zones);
 };
 
-#endif  // __ROUTE_BUILDER_H__
+#endif  // __COLLECTION_ROUTE_BUILDER_H__

@@ -1,0 +1,61 @@
+#ifndef __SUMMARY_REPORTER_H__
+#define __SUMMARY_REPORTER_H__
+
+#include <chrono>
+#include <iomanip>
+#include <map>
+#include <string>
+#include <vector>
+
+#include "collectionRouteBuilder.h"
+#include "problemInstance.h"
+#include "transportRouteBuilder.h"
+
+class SummaryReporter {
+ public:
+  struct InstanceStats {
+    int instance_number;
+    int collection_vehicles;
+    int transport_vehicles;
+    double collection_time;
+    double transport_time;
+    double total_distance;
+    double total_demand;
+    double total_waste;
+    double execution_time;  // in seconds
+  };
+
+  /**
+   * @brief Record statistics for a processed instance
+   */
+  void record_instance(
+      const std::vector<CollectionRouteBuilder::Route>& collection_routes,
+      const std::vector<TransportRouteBuilder::TransportRoute>&
+          transport_routes,
+      double execution_time);
+
+  /**
+   * @brief Generate and print the summary report
+   */
+  void generate_summary_report() const;
+
+ private:
+  std::vector<InstanceStats> instances_stats_;
+
+  /**
+   * @brief Helper function to format time
+   */
+  static std::string format_time(double minutes);
+
+  /**
+   * @brief Helper function to calculate averages
+   */
+  static void calculate_averages(
+      const std::vector<InstanceStats>& stats, double& avg_collection_vehicles,
+      double& avg_transport_vehicles, double& avg_collection_time,
+      double& avg_transport_time, double& avg_total_distance,
+      double& avg_total_demand, double& avg_total_waste,
+      double& avg_execution_time);
+};
+
+#endif  // __SUMMARY_REPORTER_H__

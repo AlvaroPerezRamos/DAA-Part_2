@@ -15,11 +15,12 @@
 #define __PARAMETERS_H__
 
 #include <memory>
+#include <vector>
 
 #include "collectionZone.h"
 #include "position.h"
-#include "soloidWasteTransferesStation.h"
 #include "vehicle.h"
+#include "soloidWasteTransferesStation.h"
 
 /**
  * @brief Problem parameters and locations
