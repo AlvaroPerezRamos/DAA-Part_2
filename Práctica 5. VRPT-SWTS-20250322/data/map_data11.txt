@@ -1,5 +1,5 @@
-0 0 IF 0
-20 0 IF 1
+0 0 IF0
+20 0 IF1
 10 60 Dumpsite
 9 1 Zone 1
 18 1 Zone 2

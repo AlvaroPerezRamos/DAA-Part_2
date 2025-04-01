@@ -14,51 +14,28 @@
 #ifndef __COLLECTION_ROUTE_BUILDER_H__
 #define __COLLECTION_ROUTE_BUILDER_H__
 
-#include <algorithm>
-#include <cmath>
-#include <limits>
-#include <vector>
+#include "routeBuilder.h"
 
-#include "problemInstance.h"
-
-class CollectionRouteBuilder {
+class CollectionRouteBuilder : public RouteBuilder {
  public:
-  /**
-   * @brief Structure to represent a route
-   */
   struct Route {
-    std::vector<int> path;  // -1: depot, -2: SWTS1, -3: SWTS2, >=0: zone IDs
+    std::vector<int> path;
     double total_distance;
     double total_demand;
     double total_time;
     int subroutes;
   };
 
-  /**
-   * @brief Build routes for the given problem instance
-   * @param instance - Problem instance to build routes for
-   * @return std::vector<Route> - Vector of routes built
-   */
-  static std::vector<Route> build_routes(const ProblemInstance& instance);
+  CollectionRouteBuilder(std::unique_ptr<DistanceService> calculator)
+      : RouteBuilder(std::move(calculator)) {}
+
+  void build_routes(const ProblemInstance& instance) override;
+  void print_report(const ProblemInstance& instance) const override;
+
+  const std::vector<Route>& get_routes() const { return routes_; }
 
  private:
-  /**
-   * @brief Calculate the distance matrix for the given problem instance
-   * @param instance - Problem instance to calculate distances for
-   * @return DistanceMatrix - Distance matrix calculated
-   */
-  static double get_distance(int from, int to, const DistanceMatrix& distances,
-                             size_t num_zones);
-
-  /**
-   * @brief Get the closest SWTS for a given zone
-   * @param from - Zone ID
-   * @param distances - Distance matrix
-   * @param num_zones - Number of zones
-   * @return int - ID of the closest SWTS
-   */
-  static int get_closest_swts(int from, const DistanceMatrix& distances,
-                              size_t num_zones);
+  std::vector<Route> routes_;
 };
 
 #endif  // __COLLECTION_ROUTE_BUILDER_H__

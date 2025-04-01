@@ -1,8 +1,8 @@
-#include "../includes/transportRouteBuilder.h"
-
 #include <algorithm>
 #include <map>
 #include <numeric>
+
+#include "../includes/transportRouteBuilder.h"
 
 int TransportRouteBuilder::select_best_vehicle(
     const std::vector<TransportRoute>& vehicles, const TransportTask& task,
@@ -22,9 +22,9 @@ int TransportRouteBuilder::select_best_vehicle(
     double last_arrival = vehicle.total_time;
 
     // Calculate insertion cost (time to reach SWTS from last stop)
-    double travel_time =
-        get_distance(last_stop, task.swts_id, distances, num_zones) /
-        params.transport_vehicle.speed() * 60;
+    double travel_time = distance_calculator_->get_distance(
+                             last_stop, task.swts_id, distances, num_zones) /
+                         params.transport_vehicle.speed() * 60;
 
     // Check conditions (a)-(c):
     // (a) Time window: vehicle can arrive before task's arrival time
@@ -34,9 +34,9 @@ int TransportRouteBuilder::select_best_vehicle(
         (vehicle.total_waste + task.waste_amount <=
          params.transport_vehicle.capacity())) {
       // Calculate return time to landfill for duration check
-      double return_time =
-          get_distance(task.swts_id, -1, distances, num_zones) /
-          params.transport_vehicle.speed() * 60;
+      double return_time = distance_calculator_->get_distance(
+                               task.swts_id, -1, distances, num_zones) /
+                           params.transport_vehicle.speed() * 60;
       double total_route_time = vehicle.total_time + travel_time + return_time;
 
       if (total_route_time > params.transport_vehicle.maxDuration()) {
@@ -59,10 +59,12 @@ int TransportRouteBuilder::select_best_vehicle(
   return best_vehicle;
 }
 
-std::vector<TransportRouteBuilder::TransportRoute>
-TransportRouteBuilder::construct_transport_routes(
-    const std::vector<CollectionRouteBuilder::Route>& collection_routes,
-    const ProblemInstance& instance) {
+void TransportRouteBuilder::build_routes(const ProblemInstance& instance) {
+  CollectionRouteBuilder collection_builder(
+      std::make_unique<EuclideanDistanceService>());
+  collection_builder.build_routes(instance);
+  const auto& collection_routes = collection_builder.get_routes();
+
   const auto& params = instance.parameters();
   const auto& distances = instance.distances();
   const size_t num_zones = instance.CollectionZones().size();
@@ -70,7 +72,8 @@ TransportRouteBuilder::construct_transport_routes(
   // 1. Extraer tareas y acumular residuos por SWTS
   auto tasks = extract_tasks(collection_routes, instance);
   if (tasks.empty()) {
-    return {};
+    throw std::runtime_error(
+        "No transport tasks found. Check the collection routes.");
   }
 
   // Calcular residuos totales por SWTS
@@ -113,7 +116,8 @@ TransportRouteBuilder::construct_transport_routes(
       } else {
         // Calcular tiempo de viaje (si no estamos ya en el SWTS)
         double travel_time =
-            get_distance(last_stop, task.swts_id, distances, num_zones) /
+            distance_calculator_->get_distance(last_stop, task.swts_id,
+                                               distances, num_zones) /
             params.transport_vehicle.speed() * 60;
 
         // Verificar restricciones
@@ -121,9 +125,9 @@ TransportRouteBuilder::construct_transport_routes(
             (route.total_waste + task.waste_amount <=
              params.transport_vehicle.capacity())) {
           route.path.push_back(task.swts_id);
-          route.total_distance +=
-              get_distance(route.path[route.path.size() - 2], task.swts_id,
-                           distances, num_zones);
+          route.total_distance += distance_calculator_->get_distance(
+              route.path[route.path.size() - 2], task.swts_id, distances,
+              num_zones);
           route.total_waste += task.waste_amount;
           route.total_time += travel_time;
           assigned = true;
@@ -133,7 +137,8 @@ TransportRouteBuilder::construct_transport_routes(
       // Verificar si necesita ir al vertedero
       if (assigned && route.total_waste >=
                           (params.transport_vehicle.capacity() - min_waste)) {
-        double dist = get_distance(route.path.back(), -1, distances, num_zones);
+        double dist = distance_calculator_->get_distance(route.path.back(), -1,
+                                                         distances, num_zones);
         route.path.push_back(-1);
         route.total_distance += dist;
         route.total_time += dist / params.transport_vehicle.speed() * 60;
@@ -148,8 +153,8 @@ TransportRouteBuilder::construct_transport_routes(
       // Solo mover si no estamos ya en el SWTS destino
       if (-1 != task.swts_id) {
         new_route.path.push_back(task.swts_id);
-        new_route.total_distance =
-            get_distance(-1, task.swts_id, distances, num_zones);
+        new_route.total_distance = distance_calculator_->get_distance(
+            -1, task.swts_id, distances, num_zones);
         new_route.total_time =
             new_route.total_distance / params.transport_vehicle.speed() * 60;
       }
@@ -164,7 +169,8 @@ TransportRouteBuilder::construct_transport_routes(
     if (route.path.back() != -1) {
       // Solo mover si no estamos ya en el vertedero
       if (route.path.back() != -1) {
-        double dist = get_distance(route.path.back(), -1, distances, num_zones);
+        double dist = distance_calculator_->get_distance(route.path.back(), -1,
+                                                         distances, num_zones);
         route.path.push_back(-1);
         route.total_distance += dist;
         route.total_time += dist / params.transport_vehicle.speed() * 60;
@@ -172,10 +178,12 @@ TransportRouteBuilder::construct_transport_routes(
     }
   }
 
-  return transport_routes;
+  // 6. Guardar rutas
+  routes_ = std::move(transport_routes);
 }
 
-std::vector<TransportTask> TransportRouteBuilder::extract_tasks(
+std::vector<TransportRouteBuilder::TransportTask>
+TransportRouteBuilder::extract_tasks(
     const std::vector<CollectionRouteBuilder::Route>& collection_routes,
     const ProblemInstance& instance) {
   std::vector<TransportTask> tasks;
@@ -193,7 +201,8 @@ std::vector<TransportTask> TransportRouteBuilder::extract_tasks(
       int to = route.path[i];
 
       // Calcular distancia y tiempo entre paradas
-      double distance = get_distance(from, to, distances, num_zones);
+      double distance =
+          distance_calculator_->get_distance(from, to, distances, num_zones);
       double time = distance / vehicle_speed * 60;
       accumulated_time += time;
 
@@ -217,21 +226,67 @@ std::vector<TransportTask> TransportRouteBuilder::extract_tasks(
   return tasks;
 }
 
-double TransportRouteBuilder::get_distance(int from, int to,
-                                           const DistanceMatrix& distances,
-                                           size_t num_zones) {
+void TransportRouteBuilder::print_report(
+    const ProblemInstance& instance) const {
+  const auto& routes = get_routes();
+  const auto& params = instance.parameters();
 
-  size_t from_idx = (from >= 0)    ? static_cast<size_t>(from)
-                    : (from == -1) ? num_zones
-                                   :  // depot
-                        (from <= -2) ? num_zones + 1 + (-from - 2)
-                                     :  // SWTS: -2 -> idx 0, -3 -> idx 1, etc.
-                        num_zones;      // default to depot if invalid
+  std::cout << "\n=== Transport Vehicle Routes Report ===\n\n";
+  std::cout << "Configuration:\n";
+  std::cout << "  Transport Vehicles: " << params.max_vehicles << "\n";
+  std::cout << "  Vehicle Capacity: " << params.transport_vehicle.capacity()
+            << " units\n";
+  std::cout << "  Max Route Duration: "
+            << params.transport_vehicle.maxDuration() / 60.0 << " hours\n";
+  std::cout << "  Vehicle Speed: " << params.transport_vehicle.speed()
+            << " km/h\n\n";
 
-  size_t to_idx = (to >= 0)    ? static_cast<size_t>(to)
-                  : (to == -1) ? num_zones
-                  : (to <= -2) ? num_zones + 1 + (-to - 2)
-                               : num_zones;
+  std::cout << std::setw(6) << "Route" << std::setw(10) << "SWTS Visits"
+            << std::setw(12) << "Distance" << std::setw(10) << "Time"
+            << std::setw(12) << "Waste" << "  Path\n";
+  std::cout << std::string(60, '-') << "\n";
 
-  return distances[from_idx][to_idx];
+  for (size_t i = 0; i < routes.size(); ++i) {
+    const auto& route = routes[i];
+    int swts_visits =
+        std::count_if(route.path.begin(), route.path.end(), [](int stop) {
+          return stop <= -2;
+        });  // Modificado para contar todas las SWTS
+
+    std::cout << std::setw(6) << i + 1 << std::setw(10) << swts_visits
+              << std::setw(12) << std::fixed << std::setprecision(2)
+              << route.total_distance << std::setw(10)
+              << format_time(route.total_time) << std::setw(12)
+              << std::setprecision(0) << route.total_waste << "  ";
+
+    for (int stop : route.path) {
+      if (stop == -1)
+        std::cout << "L ";
+      else if (stop <= -2)  // Para todas las estaciones de transferencia
+        std::cout << "T" << (-stop - 1) << " ";
+    }
+    std::cout << "\n";
+  }
+
+  // Calculate summary statistics
+  double total_distance = 0.0;
+  double total_waste = 0.0;
+  double total_time = 0.0;
+  int total_swts_visits = 0;
+
+  for (const auto& route : routes) {
+    total_distance += route.total_distance;
+    total_waste += route.total_waste;
+    total_time += route.total_time;
+    total_swts_visits +=
+        std::count_if(route.path.begin(), route.path.end(),
+                      [](int stop) { return stop == -2 || stop == -3; });
+  }
+
+  std::cout << "\nSummary:\n";
+  std::cout << "  Total routes: " << routes.size() << "\n";
+  std::cout << "  Total distance: " << total_distance << " km\n";
+  std::cout << "  Total waste transported: " << total_waste << " units\n";
+  std::cout << "  Total time: " << format_time(total_time) << "\n";
+  std::cout << "  Total SWTS visits: " << total_swts_visits << "\n";
 }

@@ -83,9 +83,22 @@ CMakeFiles/VRPT-SWTS.dir/src/dataVisualizer.cc.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/VRPT-SWTS.dir/src/dataVisualizer.cc.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/src/dataVisualizer.cc" -o CMakeFiles/VRPT-SWTS.dir/src/dataVisualizer.cc.s
 
+CMakeFiles/VRPT-SWTS.dir/src/distanceService.cc.o: CMakeFiles/VRPT-SWTS.dir/flags.make
+CMakeFiles/VRPT-SWTS.dir/src/distanceService.cc.o: ../src/distanceService.cc
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir="/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/VRPT-SWTS.dir/src/distanceService.cc.o"
+	/usr/bin/c++  $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/VRPT-SWTS.dir/src/distanceService.cc.o -c "/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/src/distanceService.cc"
+
+CMakeFiles/VRPT-SWTS.dir/src/distanceService.cc.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/VRPT-SWTS.dir/src/distanceService.cc.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/src/distanceService.cc" > CMakeFiles/VRPT-SWTS.dir/src/distanceService.cc.i
+
+CMakeFiles/VRPT-SWTS.dir/src/distanceService.cc.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/VRPT-SWTS.dir/src/distanceService.cc.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/src/distanceService.cc" -o CMakeFiles/VRPT-SWTS.dir/src/distanceService.cc.s
+
 CMakeFiles/VRPT-SWTS.dir/src/main.cc.o: CMakeFiles/VRPT-SWTS.dir/flags.make
 CMakeFiles/VRPT-SWTS.dir/src/main.cc.o: ../src/main.cc
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir="/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/VRPT-SWTS.dir/src/main.cc.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir="/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/VRPT-SWTS.dir/src/main.cc.o"
 	/usr/bin/c++  $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/VRPT-SWTS.dir/src/main.cc.o -c "/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/src/main.cc"
 
 CMakeFiles/VRPT-SWTS.dir/src/main.cc.i: cmake_force
@@ -98,7 +111,7 @@ CMakeFiles/VRPT-SWTS.dir/src/main.cc.s: cmake_force
 
 CMakeFiles/VRPT-SWTS.dir/src/problemInstance.cc.o: CMakeFiles/VRPT-SWTS.dir/flags.make
 CMakeFiles/VRPT-SWTS.dir/src/problemInstance.cc.o: ../src/problemInstance.cc
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir="/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/VRPT-SWTS.dir/src/problemInstance.cc.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir="/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/VRPT-SWTS.dir/src/problemInstance.cc.o"
 	/usr/bin/c++  $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/VRPT-SWTS.dir/src/problemInstance.cc.o -c "/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/src/problemInstance.cc"
 
 CMakeFiles/VRPT-SWTS.dir/src/problemInstance.cc.i: cmake_force
@@ -111,7 +124,7 @@ CMakeFiles/VRPT-SWTS.dir/src/problemInstance.cc.s: cmake_force
 
 CMakeFiles/VRPT-SWTS.dir/src/problemReader.cc.o: CMakeFiles/VRPT-SWTS.dir/flags.make
 CMakeFiles/VRPT-SWTS.dir/src/problemReader.cc.o: ../src/problemReader.cc
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir="/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/VRPT-SWTS.dir/src/problemReader.cc.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir="/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/VRPT-SWTS.dir/src/problemReader.cc.o"
 	/usr/bin/c++  $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/VRPT-SWTS.dir/src/problemReader.cc.o -c "/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/src/problemReader.cc"
 
 CMakeFiles/VRPT-SWTS.dir/src/problemReader.cc.i: cmake_force
@@ -122,9 +135,22 @@ CMakeFiles/VRPT-SWTS.dir/src/problemReader.cc.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/VRPT-SWTS.dir/src/problemReader.cc.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/src/problemReader.cc" -o CMakeFiles/VRPT-SWTS.dir/src/problemReader.cc.s
 
+CMakeFiles/VRPT-SWTS.dir/src/summaryReporter.cc.o: CMakeFiles/VRPT-SWTS.dir/flags.make
+CMakeFiles/VRPT-SWTS.dir/src/summaryReporter.cc.o: ../src/summaryReporter.cc
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir="/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/VRPT-SWTS.dir/src/summaryReporter.cc.o"
+	/usr/bin/c++  $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/VRPT-SWTS.dir/src/summaryReporter.cc.o -c "/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/src/summaryReporter.cc"
+
+CMakeFiles/VRPT-SWTS.dir/src/summaryReporter.cc.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/VRPT-SWTS.dir/src/summaryReporter.cc.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/src/summaryReporter.cc" > CMakeFiles/VRPT-SWTS.dir/src/summaryReporter.cc.i
+
+CMakeFiles/VRPT-SWTS.dir/src/summaryReporter.cc.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/VRPT-SWTS.dir/src/summaryReporter.cc.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/src/summaryReporter.cc" -o CMakeFiles/VRPT-SWTS.dir/src/summaryReporter.cc.s
+
 CMakeFiles/VRPT-SWTS.dir/src/transportRouteBuilder.cc.o: CMakeFiles/VRPT-SWTS.dir/flags.make
 CMakeFiles/VRPT-SWTS.dir/src/transportRouteBuilder.cc.o: ../src/transportRouteBuilder.cc
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir="/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/VRPT-SWTS.dir/src/transportRouteBuilder.cc.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir="/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/VRPT-SWTS.dir/src/transportRouteBuilder.cc.o"
 	/usr/bin/c++  $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/VRPT-SWTS.dir/src/transportRouteBuilder.cc.o -c "/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/src/transportRouteBuilder.cc"
 
 CMakeFiles/VRPT-SWTS.dir/src/transportRouteBuilder.cc.i: cmake_force
@@ -139,9 +165,11 @@ CMakeFiles/VRPT-SWTS.dir/src/transportRouteBuilder.cc.s: cmake_force
 VRPT__SWTS_OBJECTS = \
 "CMakeFiles/VRPT-SWTS.dir/src/collectionRouteBuilder.cc.o" \
 "CMakeFiles/VRPT-SWTS.dir/src/dataVisualizer.cc.o" \
+"CMakeFiles/VRPT-SWTS.dir/src/distanceService.cc.o" \
 "CMakeFiles/VRPT-SWTS.dir/src/main.cc.o" \
 "CMakeFiles/VRPT-SWTS.dir/src/problemInstance.cc.o" \
 "CMakeFiles/VRPT-SWTS.dir/src/problemReader.cc.o" \
+"CMakeFiles/VRPT-SWTS.dir/src/summaryReporter.cc.o" \
 "CMakeFiles/VRPT-SWTS.dir/src/transportRouteBuilder.cc.o"
 
 # External object files for target VRPT-SWTS
@@ -149,13 +177,15 @@ VRPT__SWTS_EXTERNAL_OBJECTS =
 
 VRPT-SWTS: CMakeFiles/VRPT-SWTS.dir/src/collectionRouteBuilder.cc.o
 VRPT-SWTS: CMakeFiles/VRPT-SWTS.dir/src/dataVisualizer.cc.o
+VRPT-SWTS: CMakeFiles/VRPT-SWTS.dir/src/distanceService.cc.o
 VRPT-SWTS: CMakeFiles/VRPT-SWTS.dir/src/main.cc.o
 VRPT-SWTS: CMakeFiles/VRPT-SWTS.dir/src/problemInstance.cc.o
 VRPT-SWTS: CMakeFiles/VRPT-SWTS.dir/src/problemReader.cc.o
+VRPT-SWTS: CMakeFiles/VRPT-SWTS.dir/src/summaryReporter.cc.o
 VRPT-SWTS: CMakeFiles/VRPT-SWTS.dir/src/transportRouteBuilder.cc.o
 VRPT-SWTS: CMakeFiles/VRPT-SWTS.dir/build.make
 VRPT-SWTS: CMakeFiles/VRPT-SWTS.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir="/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_7) "Linking CXX executable VRPT-SWTS"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir="/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_9) "Linking CXX executable VRPT-SWTS"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/VRPT-SWTS.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

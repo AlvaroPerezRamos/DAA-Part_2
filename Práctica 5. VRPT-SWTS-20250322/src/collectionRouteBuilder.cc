@@ -11,13 +11,13 @@
  * @author Álvaro Pérez Ramos - alu0101574042@ull.edu.es
  * @date 22/03/2025
  */
-#include "../includes/collectionRouteBuilder.h"
-
 #include <algorithm>
 #include <limits>
 
-std::vector<CollectionRouteBuilder::Route> CollectionRouteBuilder::build_routes(
-    const ProblemInstance& instance) {
+#include "../includes/collectionRouteBuilder.h"
+
+
+void CollectionRouteBuilder::build_routes(const ProblemInstance& instance) {
   const auto& zones = instance.CollectionZones();
   const auto& distances = instance.distances();
   const auto& params = instance.parameters();
@@ -51,8 +51,8 @@ std::vector<CollectionRouteBuilder::Route> CollectionRouteBuilder::build_routes(
 
       for (size_t i = 0; i < zones.size(); ++i) {
         if (!zone_assigned[i]) {
-          double dist = get_distance(last_stop, static_cast<int>(i), distances,
-                                     zones.size());
+          double dist = distance_calculator_->get_distance(
+              last_stop, static_cast<int>(i), distances, zones.size());
           if (dist < min_distance) {
             min_distance = dist;
             closest_zone = static_cast<int>(i);
@@ -63,17 +63,19 @@ std::vector<CollectionRouteBuilder::Route> CollectionRouteBuilder::build_routes(
       if (closest_zone == -1) break;  // No more zones to assign
 
       // Calculate time components in minutes (Algorithm 1 line 9)
-      double time_to_zone = (min_distance / vehicle_speed) * 60;
-      int closest_swts =
-          get_closest_swts(closest_zone, distances, zones.size());
+      double time_to_zone = (min_distance / vehicle_speed) * 60 +
+                            zones[closest_zone].getTimeRecolection();
+      int closest_swts = distance_calculator_->get_closest_swts(
+          closest_zone, distances, zones.size());
       double time_to_swts =
-          (get_distance(closest_zone, closest_swts, distances, zones.size()) /
+          (distance_calculator_->get_distance(closest_zone, closest_swts,
+                                              distances, zones.size()) /
            vehicle_speed) *
           60;
-      double time_to_depot =
-          (get_distance(closest_swts, -1, distances, zones.size()) /
-           vehicle_speed) *
-          60;
+      double time_to_depot = (distance_calculator_->get_distance(
+                                  closest_swts, -1, distances, zones.size()) /
+                              vehicle_speed) *
+                             60;
       double total_time_needed = time_to_zone + time_to_swts + time_to_depot;
 
       if (total_time_needed > max_route_time) {
@@ -96,9 +98,10 @@ std::vector<CollectionRouteBuilder::Route> CollectionRouteBuilder::build_routes(
       }
       // Check if vehicle needs to visit SWTS (Algorithm 1 lines 16-20)
       else if (total_time_needed <= remaining_time) {
-        closest_swts = get_closest_swts(last_stop, distances, zones.size());
-        double dist_to_swts =
-            get_distance(last_stop, closest_swts, distances, zones.size());
+        closest_swts = distance_calculator_->get_closest_swts(
+            last_stop, distances, zones.size());
+        double dist_to_swts = distance_calculator_->get_distance(
+            last_stop, closest_swts, distances, zones.size());
         double time_to_swts = (dist_to_swts / vehicle_speed) * 60;
 
         current_route.path.push_back(closest_swts);
@@ -118,9 +121,9 @@ std::vector<CollectionRouteBuilder::Route> CollectionRouteBuilder::build_routes(
     if (current_route.path.back() != -1) {  // If not already at depot
       // If last stop isn't a SWTS, go to closest SWTS first
       if (current_route.path.back() != -2 && current_route.path.back() != -3) {
-        int closest_swts = get_closest_swts(current_route.path.back(),
-                                            distances, zones.size());
-        double dist_to_swts = get_distance(
+        int closest_swts = distance_calculator_->get_closest_swts(
+            current_route.path.back(), distances, zones.size());
+        double dist_to_swts = distance_calculator_->get_distance(
             current_route.path.back(), closest_swts, distances, zones.size());
         double time_to_swts = (dist_to_swts / vehicle_speed) * 60;
 
@@ -130,8 +133,8 @@ std::vector<CollectionRouteBuilder::Route> CollectionRouteBuilder::build_routes(
       }
 
       // Return to depot
-      double dist_to_depot =
-          get_distance(current_route.path.back(), -1, distances, zones.size());
+      double dist_to_depot = distance_calculator_->get_distance(
+          current_route.path.back(), -1, distances, zones.size());
       double time_to_depot = (dist_to_depot / vehicle_speed) * 60;
 
       current_route.path.push_back(-1);
@@ -142,46 +145,77 @@ std::vector<CollectionRouteBuilder::Route> CollectionRouteBuilder::build_routes(
     routes.push_back(current_route);
   }
 
-  return routes;
+  routes_ = std::move(routes);
+  // Removed return statement as the function has a void return type
 }
 
-double CollectionRouteBuilder::get_distance(int from, int to,
-                                            const DistanceMatrix& distances,
-                                            size_t num_zones) {
+/**
+ * @brief Print the route report
+ * @param routes - Vector of routes
+ * @param instance - Problem instance
+ */
+void CollectionRouteBuilder::print_report(
+    const ProblemInstance& instance) const {
+  const auto& zones = instance.CollectionZones();
+  const auto& params = instance.parameters();
+  const auto routes = get_routes();
 
-  size_t from_idx = (from >= 0)    ? static_cast<size_t>(from)
-                    : (from == -1) ? num_zones
-                                   :  // depot
-                        (from <= -2) ? num_zones + 1 + (-from - 2)
-                                     :  // SWTS: -2 -> idx 0, -3 -> idx 1, etc.
-                        num_zones;      // default to depot if invalid
+  std::cout << "\n=== Collection Vehicle Routes Report ===\n\n";
+  std::cout << "Configuration:\n";
+  std::cout << "  Zones: " << zones.size() << "\n";
+  std::cout << "  Collection Vehicles: " << params.max_vehicles << "\n";
+  std::cout << "  Vehicle Capacity: " << params.collection_vehicle.capacity()
+            << " units\n";
+  std::cout << "  Max Route Duration: "
+            << params.collection_vehicle.maxDuration() / 60.0 << " hours\n";
+  std::cout << "  Vehicle Speed: " << params.collection_vehicle.speed()
+            << " km/h\n\n";
 
-  size_t to_idx = (to >= 0)    ? static_cast<size_t>(to)
-                  : (to == -1) ? num_zones
-                  : (to <= -2) ? num_zones + 1 + (-to - 2)
-                               : num_zones;
+  std::cout << std::setw(6) << "Route" << std::setw(10) << "Zones"
+            << std::setw(12) << "Distance" << std::setw(10) << "Time"
+            << std::setw(12) << "Demand" << std::setw(12) << "Subroutes"
+            << "  Path\n";
+  std::cout << std::string(70, '-') << "\n";
 
-  return distances[from_idx][to_idx];
-}
+  for (size_t i = 0; i < routes.size(); ++i) {
+    const auto& route = routes[i];
+    std::cout << std::setw(6) << i + 1 << std::setw(10)
+              << route.path.size() - 2 -
+                     route.subroutes  // exclude depot and SWTS
+              << std::setw(12) << std::fixed << std::setprecision(2)
+              << route.total_distance << std::setw(10)
+              << format_time(route.total_time) << std::setw(12)
+              << std::setprecision(0) << route.total_demand << std::setw(12)
+              << route.subroutes << "  ";
 
-int CollectionRouteBuilder::get_closest_swts(int from,
-                                             const DistanceMatrix& distances,
-                                             size_t num_zones) {
-  const size_t num_swts = distances.size() - num_zones - 2;
-  if (num_swts == 0) return -1;  // no SWTS available
-
-  double min_dist = std::numeric_limits<double>::max();
-  int closest_swts = -1;
-
-  // Check all SWTS stations
-  for (size_t i = 0; i < num_swts; ++i) {
-    double dist =
-        get_distance(from, -2 - static_cast<int>(i), distances, num_zones);
-    if (dist < min_dist) {
-      min_dist = dist;
-      closest_swts = -2 - static_cast<int>(i);
+    for (int stop : route.path) {
+      if (stop == -1)
+        std::cout << "D ";
+      else if (stop <= -2)  // Para todas las estaciones de transferencia
+        std::cout << "T" << (-stop - 1) << " ";  // T0, T1, T2, etc.
+      else
+        std::cout << stop + 1 << " ";  // +1 to match input file numbering
     }
+    std::cout << "\n";
   }
 
-  return closest_swts;
+  // Calculate summary statistics
+  double total_distance = 0.0;
+  double total_demand = 0.0;
+  double total_time = 0.0;
+  int total_subroutes = 0;
+
+  for (const auto& route : routes) {
+    total_distance += route.total_distance;
+    total_demand += route.total_demand;
+    total_time += route.total_time;
+    total_subroutes += route.subroutes;
+  }
+
+  std::cout << "\nSummary:\n";
+  std::cout << "  Total routes: " << routes.size() << "\n";
+  std::cout << "  Total distance: " << total_distance << " km\n";
+  std::cout << "  Total demand collected: " << total_demand << " units\n";
+  std::cout << "  Total time: " << format_time(total_time) << "\n";
+  std::cout << "  Total subroutes: " << total_subroutes << "\n";
 }

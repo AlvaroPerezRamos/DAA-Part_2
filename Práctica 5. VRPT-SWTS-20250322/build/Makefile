@@ -177,6 +177,33 @@ src/dataVisualizer.cc.s:
 	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/dataVisualizer.cc.s
 .PHONY : src/dataVisualizer.cc.s
 
+src/distanceService.o: src/distanceService.cc.o
+
+.PHONY : src/distanceService.o
+
+# target to build an object file
+src/distanceService.cc.o:
+	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/distanceService.cc.o
+.PHONY : src/distanceService.cc.o
+
+src/distanceService.i: src/distanceService.cc.i
+
+.PHONY : src/distanceService.i
+
+# target to preprocess a source file
+src/distanceService.cc.i:
+	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/distanceService.cc.i
+.PHONY : src/distanceService.cc.i
+
+src/distanceService.s: src/distanceService.cc.s
+
+.PHONY : src/distanceService.s
+
+# target to generate assembly for a file
+src/distanceService.cc.s:
+	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/distanceService.cc.s
+.PHONY : src/distanceService.cc.s
+
 src/main.o: src/main.cc.o
 
 .PHONY : src/main.o
@@ -258,6 +285,33 @@ src/problemReader.cc.s:
 	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/problemReader.cc.s
 .PHONY : src/problemReader.cc.s
 
+src/summaryReporter.o: src/summaryReporter.cc.o
+
+.PHONY : src/summaryReporter.o
+
+# target to build an object file
+src/summaryReporter.cc.o:
+	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/summaryReporter.cc.o
+.PHONY : src/summaryReporter.cc.o
+
+src/summaryReporter.i: src/summaryReporter.cc.i
+
+.PHONY : src/summaryReporter.i
+
+# target to preprocess a source file
+src/summaryReporter.cc.i:
+	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/summaryReporter.cc.i
+.PHONY : src/summaryReporter.cc.i
+
+src/summaryReporter.s: src/summaryReporter.cc.s
+
+.PHONY : src/summaryReporter.s
+
+# target to generate assembly for a file
+src/summaryReporter.cc.s:
+	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/summaryReporter.cc.s
+.PHONY : src/summaryReporter.cc.s
+
 src/transportRouteBuilder.o: src/transportRouteBuilder.cc.o
 
 .PHONY : src/transportRouteBuilder.o
@@ -300,6 +354,9 @@ help:
 	@echo "... src/dataVisualizer.o"
 	@echo "... src/dataVisualizer.i"
 	@echo "... src/dataVisualizer.s"
+	@echo "... src/distanceService.o"
+	@echo "... src/distanceService.i"
+	@echo "... src/distanceService.s"
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"
@@ -309,6 +366,9 @@ help:
 	@echo "... src/problemReader.o"
 	@echo "... src/problemReader.i"
 	@echo "... src/problemReader.s"
+	@echo "... src/summaryReporter.o"
+	@echo "... src/summaryReporter.i"
+	@echo "... src/summaryReporter.s"
 	@echo "... src/transportRouteBuilder.o"
 	@echo "... src/transportRouteBuilder.i"
 	@echo "... src/transportRouteBuilder.s"
