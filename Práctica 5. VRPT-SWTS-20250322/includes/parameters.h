@@ -1,12 +1,25 @@
-// parameters.h
-
-#ifndef PARAMETERS_H
-#define PARAMETERS_H
+/**
+ * Universidad de La Laguna
+ * Escuela Superior de Ingeniería y Tecnología
+ * Grado en Ingeniería Informática
+ * Curso: 3º
+ * Diseño y Análisis de Algoritmos
+ * Práctica 5: VRPT-SWTS
+ *
+ * @file parameters.h
+ * @brief Definition of the ProblemParameters struct and Tolerances struct
+ * @author Álvaro Pérez Ramos - alu0101574042@ull.edu.es
+ * @date 22/03/2025
+ */
+#ifndef __PARAMETERS_H__
+#define __PARAMETERS_H__
 
 #include <memory>
-#include "vehicle.h"
-#include "zone.h"
+
+#include "collectionZone.h"
 #include "position.h"
+#include "soloidWasteTransferesStation.h"
+#include "vehicle.h"
 
 /**
  * @brief Problem parameters and locations
@@ -18,8 +31,7 @@ struct ProblemParameters {
   int max_zones{0};
   int area_width{0}, area_height{0};
   Position depot;
-  Position transfer_station1;
-  Position transfer_station2;
+  std::vector<SWTS> transfer_stations;
   Position landfill;
 };
 
