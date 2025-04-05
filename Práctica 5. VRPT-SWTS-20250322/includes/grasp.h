@@ -1,5 +1,5 @@
-#ifndef GRASP_CONSTRUCTOR_H
-#define GRASP_CONSTRUCTOR_H
+#ifndef __GRASP_CONSTRUCTOR_H__
+#define __GRASP_CONSTRUCTOR_H__
 
 #include <memory>
 #include <random>
@@ -36,4 +36,4 @@ class GraspConstructor : public RouteBuilder {
   std::mt19937 rng{std::random_device{}()};
 };
 
-#endif  // GRASP_CONSTRUCTOR_H
+#endif  // __GRASP_CONSTRUCTOR_H__

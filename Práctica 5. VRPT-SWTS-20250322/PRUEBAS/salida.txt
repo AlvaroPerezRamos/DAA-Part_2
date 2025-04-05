@@ -1,0 +1,47 @@
+
+========================================
+          PROYECTO DAA - PRÁCTICA 5
+========================================
+
+Processing file: ../Instances/instance10.txt
+
+=== GRASP Routes Report ===
+
+
+Best GRASP Routes Report:
+========================================
+Best GRASP Distance: 322.835
+Best GRASP Time: 38h 42min 40s
+Best GRASP Routes:
+Route: D 11 2 T1 1 16 T1 D 
+Route: D 6 13 T2 18 T2 D 
+Route: D 8 7 T1 19 14 T1 D 
+Route: D 5 3 T2 4 T2 D 
+Route: D 12 10 T1 20 17 T1 D 
+Route: D 15 9 T1 D 
+
+Tiempo total de ejecución: 0.0274694 segundos
+
+=============================================
+          RESUMEN GENERAL DE EJECUCIÓN
+=============================================
+
+Número total de instancias procesadas: 1
+
+FASE DE RECOLECCIÓN:
+---------------------------------------------
+Vehículos promedio:                6.00
+Tiempo promedio:                   38h 36min 53s
+Demanda promedio recolectada:      6804.00 unidades
+Distancia promedio recorrida:      376.52 km
+
+FASE DE TRANSPORTE:
+---------------------------------------------
+Vehículos promedio:                2.00
+Tiempo promedio:                   1h 53min 8s
+Residuos promedio transportados:   6804.00 unidades
+
+GLOBAL:
+---------------------------------------------
+Tiempo promedio de ejecución:     0.0275 segundos
+=============================================

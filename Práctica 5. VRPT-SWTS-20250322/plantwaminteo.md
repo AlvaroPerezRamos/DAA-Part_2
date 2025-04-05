@@ -50,6 +50,7 @@ while (itar <= N>) {
 }
 
 /*
+eg:
 tenemos 5 busqeudas diferentes
   Vartos indice.size = 5 todas a true
 Random_VMD {
