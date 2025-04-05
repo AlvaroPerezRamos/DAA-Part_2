@@ -6,7 +6,7 @@
 #include "../includes/summaryReporter.h"
 
 void SummaryReporter::record_instance(
-    const std::vector<CollectionRouteBuilder::Route>& collection_routes,
+    const std::vector<RouteBuilder::Route>& collection_routes,
     const std::vector<TransportRouteBuilder::TransportRoute>& transport_routes,
     double execution_time) {
   InstanceStats stats;
@@ -86,7 +86,7 @@ void SummaryReporter::generate_summary_report(
             << "Tiempo promedio:" << format_time(avg_transport_time) << "\n";
   os << std::left << std::setw(35)
             << "Residuos promedio transportados:" << avg_total_waste
-            << " unidades\n\n";
+            << " kg\n\n";
 
   os << "GLOBAL:\n";
   os << "---------------------------------------------\n";
@@ -96,12 +96,17 @@ void SummaryReporter::generate_summary_report(
   os << "=============================================\n";
 }
 
-std::string SummaryReporter::format_time(double minutes) {
+std::string SummaryReporter::format_time(double minutes) const {
   int hours = static_cast<int>(minutes) / 60;
   int mins = static_cast<int>(minutes) % 60;
   int secs = static_cast<int>(minutes * 60) % 60;
-  return std::to_string(hours) + "h " + std::to_string(mins) + "min " +
-         std::to_string(secs) + "s";
+
+  // Format the time string 00h 00min 00s
+  std::ostringstream oss;
+  oss << std::setw(2) << std::setfill('0') << hours << "h " << std::setw(2)
+      << std::setfill('0') << mins << "min " << std::setw(2)
+      << std::setfill('0') << secs << "s";
+  return oss.str();
 }
 
 void SummaryReporter::calculate_averages(

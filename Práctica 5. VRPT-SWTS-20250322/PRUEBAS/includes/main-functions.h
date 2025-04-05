@@ -1,5 +1,15 @@
 #include "routes.h"
 
+/**
+ * Universidad de La Laguna
+ * Escuela Superior de Ingeniería y Tecnología
+ * Grado en Ingeniería Informática
+ * Curso: 3º
+ * Diseño y Análisis de Algoritmos
+ * Práctica 5: VRPT-SWTS
+ *
+ * @author Álvaro Pérez Ramos
+ */
 #ifndef __MAINFUNCTIONS_H__
 #define __MAINFUNCTIONS_H__
 
@@ -9,7 +19,6 @@
 #include <iostream>
 #include <stdexcept>
 
-// #include "../includes/collectionRouteBuilder.h"
 // #include "../includes/dataVisualizer.h"
 // #include "../includes/grasp.h"
 // #include "../includes/problemReader.h"
@@ -52,7 +61,7 @@ int extract_instance_number(const std::string& filename);
 
 GraspResult execute_grasp(const ProblemInstance& instance,
                           std::ostream& os = std::cout,
-                          bool information = false);
+                          bool information = false, bool use_greedy = false);
 program_options process_arguments(int argc, char* argv[]);
 
 #endif  // __MAINFUNCTIONS_H__

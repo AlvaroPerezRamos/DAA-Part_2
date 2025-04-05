@@ -1,5 +1,4 @@
 file(REMOVE_RECURSE
-  "CMakeFiles/VRPT-SWTS.dir/src/collectionRouteBuilder.cc.o"
   "CMakeFiles/VRPT-SWTS.dir/src/dataVisualizer.cc.o"
   "CMakeFiles/VRPT-SWTS.dir/src/distanceService.cc.o"
   "CMakeFiles/VRPT-SWTS.dir/src/grasp.cc.o"

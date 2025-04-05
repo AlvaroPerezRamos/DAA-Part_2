@@ -6,10 +6,6 @@
 
 #IncludeRegexTransform: 
 
-/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/collectionRouteBuilder.h
-routeBuilder.h
-/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/routeBuilder.h
-
 /home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/collectionZone.h
 position.h
 /home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/position.h
@@ -37,8 +33,6 @@ vector
 -
 routeBuilder.h
 /home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/routeBuilder.h
-collectionRouteBuilder.h
-/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/collectionRouteBuilder.h
 transportRouteBuilder.h
 /home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/transportRouteBuilder.h
 distanceService.h
@@ -57,8 +51,6 @@ iostream
 -
 stdexcept
 -
-../includes/collectionRouteBuilder.h
-/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/collectionRouteBuilder.h
 ../includes/dataVisualizer.h
 /home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/dataVisualizer.h
 ../includes/grasp.h
@@ -141,8 +133,6 @@ string
 -
 vector
 -
-collectionRouteBuilder.h
-/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/collectionRouteBuilder.h
 problemInstance.h
 /home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/problemInstance.h
 transportRouteBuilder.h
@@ -153,19 +143,11 @@ algorithm
 -
 routeBuilder.h
 /home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/routeBuilder.h
-collectionRouteBuilder.h
-/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/collectionRouteBuilder.h
+grasp.h
+/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/grasp.h
 
 /home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/vehicle.h
 string
--
-
-/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/src/grasp.cc
-../includes/grasp.h
-/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/grasp.h
-algorithm
--
-numeric
 -
 
 /home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/src/main.cc
@@ -183,14 +165,4 @@ numeric
 -
 ../includes/summaryReporter.h
 /home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/summaryReporter.h
-
-/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/src/transportRouteBuilder.cc
-algorithm
--
-map
--
-numeric
--
-../includes/transportRouteBuilder.h
-/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/transportRouteBuilder.h
 

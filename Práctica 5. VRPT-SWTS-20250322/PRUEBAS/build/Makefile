@@ -123,6 +123,33 @@ VRPT-SWTS/fast:
 	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/build
 .PHONY : VRPT-SWTS/fast
 
+src/localSearch.o: src/localSearch.cc.o
+
+.PHONY : src/localSearch.o
+
+# target to build an object file
+src/localSearch.cc.o:
+	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/localSearch.cc.o
+.PHONY : src/localSearch.cc.o
+
+src/localSearch.i: src/localSearch.cc.i
+
+.PHONY : src/localSearch.i
+
+# target to preprocess a source file
+src/localSearch.cc.i:
+	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/localSearch.cc.i
+.PHONY : src/localSearch.cc.i
+
+src/localSearch.s: src/localSearch.cc.s
+
+.PHONY : src/localSearch.s
+
+# target to generate assembly for a file
+src/localSearch.cc.s:
+	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/localSearch.cc.s
+.PHONY : src/localSearch.cc.s
+
 src/main-functions.o: src/main-functions.cc.o
 
 .PHONY : src/main-functions.o
@@ -240,6 +267,9 @@ help:
 	@echo "... rebuild_cache"
 	@echo "... edit_cache"
 	@echo "... VRPT-SWTS"
+	@echo "... src/localSearch.o"
+	@echo "... src/localSearch.i"
+	@echo "... src/localSearch.s"
 	@echo "... src/main-functions.o"
 	@echo "... src/main-functions.i"
 	@echo "... src/main-functions.s"

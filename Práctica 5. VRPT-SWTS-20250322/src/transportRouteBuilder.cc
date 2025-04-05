@@ -60,8 +60,8 @@ int TransportRouteBuilder::select_best_vehicle(
 }
 
 void TransportRouteBuilder::build_routes(const ProblemInstance& instance) {
-  CollectionRouteBuilder collection_builder(
-      std::make_unique<EuclideanDistanceService>());
+  GraspConstructor collection_builder(
+      std::make_unique<EuclideanDistanceService>(), 1, 0);
   collection_builder.build_routes(instance);
   const auto& collection_routes = collection_builder.get_routes();
 
@@ -184,7 +184,7 @@ void TransportRouteBuilder::build_routes(const ProblemInstance& instance) {
 
 std::vector<TransportRouteBuilder::TransportTask>
 TransportRouteBuilder::extract_tasks(
-    const std::vector<CollectionRouteBuilder::Route>& collection_routes,
+    const std::vector<RouteBuilder::Route>& collection_routes,
     const ProblemInstance& instance) {
   std::vector<TransportTask> tasks;
   const auto& zones = instance.CollectionZones();
@@ -241,10 +241,13 @@ void TransportRouteBuilder::print_report(const ProblemInstance& instance,
   os << "  Vehicle Speed: " << params.transport_vehicle.speed()
             << " km/h\n\n";
 
-  os << std::setw(6) << "Route" << std::setw(10) << "SWTS Visits"
-            << std::setw(12) << "Distance" << std::setw(10) << "Time"
-            << std::setw(12) << "Waste" << "  Path\n";
-  os << std::string(60, '-') << "\n";
+  os << std::setw(6) << "Route" 
+     << std::setw(14) << "SWTS Visits"
+     << std::setw(12) << "Distance" 
+     << std::setw(12) << "Time"
+     << std::setw(16) << "Waste" 
+     << std::setw(12) << "Path\n";
+  os << std::string(80, '-') << "\n";
 
   for (size_t i = 0; i < routes.size(); ++i) {
     const auto& route = routes[i];
@@ -253,11 +256,11 @@ void TransportRouteBuilder::print_report(const ProblemInstance& instance,
           return stop <= -2;
         });  // Modificado para contar todas las SWTS
 
-    os << std::setw(6) << i + 1 << std::setw(10) << swts_visits
-              << std::setw(12) << std::fixed << std::setprecision(2)
-              << route.total_distance << std::setw(10)
-              << format_time(route.total_time) << std::setw(12)
-              << std::setprecision(0) << route.total_waste << "  ";
+    os << std::setw(6) << i + 1 
+       << std::setw(10) << swts_visits
+       << std::setw(12) << std::fixed << std::setprecision(2) << route.total_distance << " km" << std::setw(5) << " "
+       << std::setw(12) << format_time(route.total_time)
+       << std::setw(9) << std::setprecision(0) << route.total_waste << " kg" << std::setw(5) << " ";
 
     for (int stop : route.path) {
       if (stop == -1)
@@ -273,7 +276,7 @@ void TransportRouteBuilder::print_report(const ProblemInstance& instance,
 
 void TransportRouteBuilder::print_statistics(
     const std::vector<TransportRoute>& routes,
-    std::ostream& os = std::cout) const {
+    std::ostream& os) const {
   // Calculate summary statistics
   double total_distance = 0.0;
   double total_waste = 0.0;

@@ -17,7 +17,6 @@
 #include <iostream>
 #include <stdexcept>
 
-#include "../includes/collectionRouteBuilder.h"
 #include "../includes/dataVisualizer.h"
 #include "../includes/grasp.h"
 #include "../includes/problemReader.h"
@@ -58,7 +57,8 @@ void process_single_file(const std::string& filename, SummaryReporter& reporter,
 int extract_instance_number(const std::string& filename);
 
 GraspResult execute_grasp(const ProblemInstance& instance,
-                           std::ostream& os = std::cout, bool information = false);
+                          std::ostream& os = std::cout,
+                          bool information = false, bool use_greedy = false);
 program_options process_arguments(int argc, char* argv[]);
 
 #endif  // __MAINFUNCTIONS_H__

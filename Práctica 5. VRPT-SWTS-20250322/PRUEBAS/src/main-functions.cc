@@ -103,18 +103,21 @@ int extract_instance_number(const std::string& filename) {
 }
 
 GraspResult execute_grasp(const ProblemInstance& instance, std::ostream& os,
-                          bool information) {
-  // Best route
+                          bool information, bool use_greedy) {
   GraspResult best_result;
   best_result.best_routes.clear();
   best_result.best_distance = std::numeric_limits<double>::max();
   best_result.best_time = std::numeric_limits<double>::max();
 
-  os << "\n=== GRASP Routes Report ===\n\n";
+  os << "\n=== " << (use_greedy ? "Greedy" : "GRASP") << " Routes Report ===\n";
 
-  for (int i = 0; i < DEFAULT_GRASP_ITERATIONS; ++i) {
+  int iterations = use_greedy ? 1 : DEFAULT_GRASP_ITERATIONS;
+  int lrc_size = use_greedy ? 1 : DEFAULT_LRC_SIZE;
+  int randomness = use_greedy ? 0 : 1;
+
+  for (int i = 0; i < iterations; ++i) {
     GraspConstructor grasp_builder(std::make_unique<EuclideanDistanceService>(),
-                                   DEFAULT_LRC_SIZE);
+                                   lrc_size, randomness);
     grasp_builder.build_routes(instance);
     auto current_routes = grasp_builder.get_routes();
 
@@ -135,9 +138,14 @@ GraspResult execute_grasp(const ProblemInstance& instance, std::ostream& os,
     }
 
     if (information) {
-      os << "Iteration " << i + 1 << "\n";
+      os << (use_greedy
+                 ? "\nGreedy outes Report: \n"
+                 : "\nGRASP Iteration " + std::to_string(i + 1) + ": \n");
       os << "========================================\n";
       grasp_builder.print_report(instance, os);
+    } else {
+      use_greedy ? grasp_builder.print_statistics(best_result.best_routes, os)
+                 : void();
     }
   }
 
@@ -167,24 +175,17 @@ void process_batch(const std::string& directory, SummaryReporter& reporter,
     std::string prefix = "map_data" + std::to_string(instance_num);
     DataVisualizer::generate_map_data(instance, prefix);
 
-    CollectionRouteBuilder route_builder(
-        std::make_unique<EuclideanDistanceService>());
-    route_builder.build_routes(instance);
-    auto routes = route_builder.get_routes();
-
+    auto greedy_result = execute_grasp(instance, os, information, true);
     TransportRouteBuilder transport_builder(
         std::make_unique<EuclideanDistanceService>());
     transport_builder.build_routes(instance);
     auto transport_routes = transport_builder.get_routes();
 
     if (information) {
-      route_builder.print_report(instance, os);
-      transport_builder.print_report(instance, os);
-    }
-    if (!information) {
       os << "\n========================================\n";
-      os << "Collection Routes Report:\n";
-      route_builder.print_statistics(routes, os);
+      os << "Transport Routes Report:\n";
+      transport_builder.print_report(instance, os);
+    } else {
       os << "\n========================================\n";
       os << "Transport Routes Report:\n";
       transport_builder.print_statistics(transport_routes, os);
@@ -216,7 +217,8 @@ void process_batch(const std::string& directory, SummaryReporter& reporter,
     double instance_time =
         std::chrono::duration<double>(instance_end - instance_start).count();
 
-    reporter.record_instance(routes, transport_routes, instance_time);
+    reporter.record_instance(greedy_result.best_routes, transport_routes,
+                             instance_time);
   }
 }
 
@@ -232,10 +234,7 @@ void process_single_file(const std::string& filename, SummaryReporter& reporter,
 
   DataVisualizer::generate_map_data(instance, output_prefix);
 
-  CollectionRouteBuilder route_builder(
-      std::make_unique<EuclideanDistanceService>());
-  route_builder.build_routes(instance);
-  auto routes = route_builder.get_routes();
+  auto greedy_result = execute_grasp(instance, os, information, true);
 
   TransportRouteBuilder transport_builder(
       std::make_unique<EuclideanDistanceService>());
@@ -243,11 +242,12 @@ void process_single_file(const std::string& filename, SummaryReporter& reporter,
   auto transport_routes = transport_builder.get_routes();
   if (information) {
     os << "\n========================================\n";
-    os << "Collection Routes Report:\n";
-    route_builder.print_report(instance, os);
-    os << "\n========================================\n";
     os << "Transport Routes Report:\n";
     transport_builder.print_report(instance, os);
+  } else {
+    os << "\n========================================\n";
+    os << "Transport Routes Report:\n";
+    transport_builder.print_statistics(transport_routes, os);
   }
 
   auto best_grasp = execute_grasp(instance, os, information);
@@ -277,7 +277,8 @@ void process_single_file(const std::string& filename, SummaryReporter& reporter,
   double instance_time =
       std::chrono::duration<double>(instance_end - instance_start).count();
 
-  reporter.record_instance(routes, transport_routes, instance_time);
+  reporter.record_instance(greedy_result.best_routes, transport_routes,
+                           instance_time);
 }
 
 program_options process_arguments(int argc, char* argv[]) {
@@ -295,14 +296,12 @@ program_options process_arguments(int argc, char* argv[]) {
       if (i + 1 < argc) {
         options.batch_directory = argv[++i];
       } else {
-        options.help = true;
         throw std::runtime_error("Error: Missing directory after " + arg);
       }
     } else if (arg == "--output" || arg == "-o") {
       if (i + 1 < argc) {
         options.output_file = argv[++i];
       } else {
-        options.help = true;
         throw std::runtime_error("Error: Missing filename after " + arg);
       }
     } else if (arg == "--single" || arg == "-s") {
@@ -310,7 +309,6 @@ program_options process_arguments(int argc, char* argv[]) {
       if (i + 1 < argc) {
         options.input_file = argv[++i];
       } else {
-        options.help = true;
         throw std::runtime_error("Error: Missing filename after " + arg);
       }
     } else if (arg == "--help" || arg == "-h") {
@@ -318,13 +316,11 @@ program_options process_arguments(int argc, char* argv[]) {
     } else if (arg == "--information" || arg == "-i") {
       options.information = true;
     } else {
-      options.help = true;
       throw std::runtime_error("Error: Unknown argument: " + arg);
     }
   }
 
   if (options.batch_mode && options.single_file_mode) {
-    options.help = true;
     throw std::runtime_error(
         "Error: Cannot use both batch and single file mode");
   }

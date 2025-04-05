@@ -7,7 +7,6 @@
 #include <string>
 #include <vector>
 
-#include "collectionRouteBuilder.h"
 #include "problemInstance.h"
 #include "transportRouteBuilder.h"
 
@@ -29,7 +28,7 @@ class SummaryReporter {
    * @brief Record statistics for a processed instance
    */
   void record_instance(
-      const std::vector<CollectionRouteBuilder::Route>& collection_routes,
+      const std::vector<RouteBuilder::Route>& collection_routes,
       const std::vector<TransportRouteBuilder::TransportRoute>&
           transport_routes,
       double execution_time);
@@ -45,7 +44,7 @@ class SummaryReporter {
   /**
    * @brief Helper function to format time
    */
-  static std::string format_time(double minutes);
+  std::string format_time(double minutes) const;
 
   /**
    * @brief Helper function to calculate averages

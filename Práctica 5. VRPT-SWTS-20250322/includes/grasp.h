@@ -6,16 +6,18 @@
 #include <vector>
 
 #include "routeBuilder.h"
-#include "collectionRouteBuilder.h"
 #include "transportRouteBuilder.h"
 #include "distanceService.h"
 #include "problemInstance.h"
 
 class GraspConstructor : public RouteBuilder {
  public:
-  using Route = CollectionRouteBuilder::Route;
-  GraspConstructor(std::unique_ptr<DistanceService> calculator, int lrc_size)
-      : RouteBuilder(std::move(calculator)), lrc_size_(lrc_size) {}
+  using Route = RouteBuilder::Route;
+  GraspConstructor(std::unique_ptr<DistanceService> calculator, int lrc_size,
+                   int randomness = 1)
+      : RouteBuilder(std::move(calculator)),
+        lrc_size_(lrc_size),
+        randomness_(randomness) {}
 
   void build_routes(const ProblemInstance& instance) override;
   void print_report(const ProblemInstance& instance,
@@ -25,6 +27,7 @@ class GraspConstructor : public RouteBuilder {
  private:
   std::vector<Route> routes_;
   int lrc_size_;
+  int randomness_;  // 0 = deterministic (Greedy), 1 = random (GRASP)
 
   struct CandidateZone {
     int zone_id;

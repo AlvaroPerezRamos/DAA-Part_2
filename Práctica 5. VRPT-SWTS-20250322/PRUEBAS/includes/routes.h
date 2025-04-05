@@ -45,23 +45,6 @@ class RouteBuilder {
 
 #endif  // ROUTE_BUILDER_H
 
-#ifndef __COLLECTION_ROUTE_BUILDER_H__
-#define __COLLECTION_ROUTE_BUILDER_H__
-
-// #include "routeBuilder.h"
-
-class CollectionRouteBuilder : public RouteBuilder {
- public:
-  CollectionRouteBuilder(std::unique_ptr<DistanceService> calculator)
-      : RouteBuilder(std::move(calculator)) {}
-
-  void build_routes(const ProblemInstance& instance) override;
-  void print_report(const ProblemInstance& instance,
-                    std::ostream& os = std::cout) const override;
-};
-
-#endif  // __COLLECTION_ROUTE_BUILDER_H__
-
 #ifndef __TRANSPORT_ROUTE_BUILDER_H__
 #define __TRANSPORT_ROUTE_BUILDER_H__
 
@@ -101,7 +84,7 @@ class TransportRouteBuilder : public RouteBuilder {
   std::vector<TransportTask> tasks_;
 
   std::vector<TransportTask> extract_tasks(
-      const std::vector<CollectionRouteBuilder::Route>& collection_routes,
+      const std::vector<RouteBuilder::Route>& collection_routes,
       const ProblemInstance& instance);
 
   int select_best_vehicle(const std::vector<TransportRoute>& vehicles,
@@ -118,7 +101,6 @@ class TransportRouteBuilder : public RouteBuilder {
 #include <random>
 #include <vector>
 
-// #include "collectionRouteBuilder.h"
 // #include "distanceService.h"
 // #include "problemInstance.h"
 // #include "routeBuilder.h"
@@ -126,9 +108,12 @@ class TransportRouteBuilder : public RouteBuilder {
 
 class GraspConstructor : public RouteBuilder {
  public:
-  using Route = CollectionRouteBuilder::Route;
-  GraspConstructor(std::unique_ptr<DistanceService> calculator, int lrc_size)
-      : RouteBuilder(std::move(calculator)), lrc_size_(lrc_size) {}
+  using Route = RouteBuilder::Route;
+  GraspConstructor(std::unique_ptr<DistanceService> calculator, int lrc_size,
+                   int randomness = 1)
+      : RouteBuilder(std::move(calculator)),
+        lrc_size_(lrc_size),
+        randomness_(randomness) {}
 
   void build_routes(const ProblemInstance& instance) override;
   void print_report(const ProblemInstance& instance,
@@ -138,6 +123,7 @@ class GraspConstructor : public RouteBuilder {
  private:
   std::vector<Route> routes_;
   int lrc_size_;
+  int randomness_;  // 0 = deterministic (Greedy), 1 = random (GRASP)
 
   struct CandidateZone {
     int zone_id;
@@ -182,7 +168,7 @@ class SummaryReporter {
    * @brief Record statistics for a processed instance
    */
   void record_instance(
-      const std::vector<CollectionRouteBuilder::Route>& collection_routes,
+      const std::vector<RouteBuilder::Route>& collection_routes,
       const std::vector<TransportRouteBuilder::TransportRoute>&
           transport_routes,
       double execution_time);
@@ -198,7 +184,7 @@ class SummaryReporter {
   /**
    * @brief Helper function to format time
    */
-  static std::string format_time(double minutes);
+  std::string format_time(double minutes) const;
 
   /**
    * @brief Helper function to calculate averages

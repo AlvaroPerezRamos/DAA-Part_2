@@ -3,7 +3,6 @@
 #include <algorithm>
 #include <numeric>
 
-
 void GraspConstructor::build_routes(const ProblemInstance& instance) {
   const auto& zones = instance.CollectionZones();
   const auto& distances = instance.distances();
@@ -18,7 +17,6 @@ void GraspConstructor::build_routes(const ProblemInstance& instance) {
 
   while (unassigned_zones > 0) {
     Route current_route;
-
     double remaining_capacity = vehicle_capacity;
     double remaining_time = max_route_time;
 
@@ -36,7 +34,7 @@ void GraspConstructor::build_routes(const ProblemInstance& instance) {
         }
       }
 
-      if (candidates.empty()) break;  // No more zones to assign
+      if (candidates.empty()) break;
 
       // Sort candidates by distance (ascending)
       std::sort(candidates.begin(), candidates.end(),
@@ -48,17 +46,24 @@ void GraspConstructor::build_routes(const ProblemInstance& instance) {
       auto lrc = get_lrc(candidates);
       if (lrc.empty()) break;
 
-      // Randomly select a candidate from LRC
-      std::uniform_int_distribution<size_t> dist(0, lrc.size() - 1);
-      const auto& selected = lrc[dist(rng)];
+      // Select candidate based on randomness parameter
+      const CandidateZone* selected = nullptr;
+      if (randomness_ == 0) {
+        // Greedy deterministic - always select first candidate
+        selected = &lrc[0];
+      } else {
+        // GRASP random - select random candidate from LRC
+        std::uniform_int_distribution<size_t> dist(0, lrc.size() - 1);
+        selected = &lrc[dist(rng)];
+      }
 
-      // Calculate time components in minutes
-      double time_to_zone = (selected.distance / vehicle_speed) * 60 +
-                            zones[selected.zone_id].getTimeRecolection();
+      // Rest of the logic remains the same...
+      double time_to_zone = (selected->distance / vehicle_speed) * 60 +
+                            zones[selected->zone_id].getTimeRecolection();
       int closest_swts = distance_calculator_->get_closest_swts(
-          selected.zone_id, distances, zones.size());
+          selected->zone_id, distances, zones.size());
       double time_to_swts =
-          (distance_calculator_->get_distance(selected.zone_id, closest_swts,
+          (distance_calculator_->get_distance(selected->zone_id, closest_swts,
                                               distances, zones.size()) /
            vehicle_speed) *
           60;
@@ -73,21 +78,17 @@ void GraspConstructor::build_routes(const ProblemInstance& instance) {
             "Route exceeds maximum time limit. Adjust parameters.");
       }
 
-      // Check if zone can be added
-      if (selected.demand <= remaining_capacity &&
+      if (selected->demand <= remaining_capacity &&
           total_time_needed <= remaining_time) {
-        // Add zone to route
-        current_route.path.push_back(selected.zone_id);
-        current_route.total_distance += selected.distance;
-        current_route.total_demand += selected.demand;
+        current_route.path.push_back(selected->zone_id);
+        current_route.total_distance += selected->distance;
+        current_route.total_demand += selected->demand;
         current_route.total_time += time_to_zone;
-        remaining_capacity -= selected.demand;
+        remaining_capacity -= selected->demand;
         remaining_time -= time_to_zone;
-        zone_assigned[selected.zone_id] = true;
+        zone_assigned[selected->zone_id] = true;
         unassigned_zones--;
-      }
-      // Check if vehicle needs to visit SWTS
-      else if (total_time_needed <= remaining_time) {
+      } else if (total_time_needed <= remaining_time) {
         closest_swts = distance_calculator_->get_closest_swts(
             last_stop, distances, zones.size());
         double dist_to_swts = distance_calculator_->get_distance(
@@ -100,15 +101,12 @@ void GraspConstructor::build_routes(const ProblemInstance& instance) {
         remaining_time -= time_to_swts;
         remaining_capacity = vehicle_capacity;
         current_route.subroutes++;
-      }
-      // Not enough time left
-      else {
+      } else {
         break;
       }
     }
 
     endOfRoute(current_route, instance);
-
     routes.push_back(current_route);
   }
 
@@ -131,22 +129,23 @@ void GraspConstructor::print_report(const ProblemInstance& instance,
                                     std::ostream& os) const {
   const auto routes = get_routes();
 
-  os << std::setw(6) << "Route" << std::setw(10) << "Zones"
-            << std::setw(12) << "Distance" << std::setw(10) << "Time"
-            << std::setw(12) << "Demand" << std::setw(12) << "Subroutes"
-            << "  Path\n";
-  os << std::string(70, '-') << "\n";
+  os << std::setw(6) << "Route" 
+     << std::setw(12) << "Zones" 
+     << std::setw(12) << "Distance" 
+     << std::setw(12) << "Time" 
+     << std::setw(14) << "Demand"
+     << std::setw(16) << "Subroutes"
+     << "  Path\n";
+  os << std::string(80, '-') << "\n";
 
   for (size_t i = 0; i < routes.size(); ++i) {
     const auto& route = routes[i];
-    os << std::setw(6) << i + 1 << std::setw(10)
-              << route.path.size() - 2 -
-                     route.subroutes  // exclude depot and SWTS
-              << std::setw(12) << std::fixed << std::setprecision(2)
-              << route.total_distance << std::setw(10)
-              << format_time(route.total_time) << std::setw(12)
-              << std::setprecision(0) << route.total_demand << std::setw(12)
-              << route.subroutes + 1 << "  ";
+    os << std::setw(6) << i + 1 
+       << std::setw(12) << route.path.size() - 2 - route.subroutes  // exclude depot and SWTS
+       << std::setw(9) << std::fixed << std::setprecision(2) << route.total_distance << " km" << std::setw(3) << " "
+       << std::setw(12) << format_time(route.total_time)
+       << std::setw(12) << std::setprecision(0) << route.total_demand
+       << std::setw(12) << route.subroutes << "  ";
 
     for (int stop : route.path) {
       if (stop == -1)
@@ -159,6 +158,5 @@ void GraspConstructor::print_report(const ProblemInstance& instance,
     os << "\n";
   }
 
-  // Calculate summary statistics
   print_statistics(routes, os);
 }

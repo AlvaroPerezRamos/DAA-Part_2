@@ -123,33 +123,6 @@ VRPT-SWTS/fast:
 	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/build
 .PHONY : VRPT-SWTS/fast
 
-src/collectionRouteBuilder.o: src/collectionRouteBuilder.cc.o
-
-.PHONY : src/collectionRouteBuilder.o
-
-# target to build an object file
-src/collectionRouteBuilder.cc.o:
-	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/collectionRouteBuilder.cc.o
-.PHONY : src/collectionRouteBuilder.cc.o
-
-src/collectionRouteBuilder.i: src/collectionRouteBuilder.cc.i
-
-.PHONY : src/collectionRouteBuilder.i
-
-# target to preprocess a source file
-src/collectionRouteBuilder.cc.i:
-	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/collectionRouteBuilder.cc.i
-.PHONY : src/collectionRouteBuilder.cc.i
-
-src/collectionRouteBuilder.s: src/collectionRouteBuilder.cc.s
-
-.PHONY : src/collectionRouteBuilder.s
-
-# target to generate assembly for a file
-src/collectionRouteBuilder.cc.s:
-	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/collectionRouteBuilder.cc.s
-.PHONY : src/collectionRouteBuilder.cc.s
-
 src/dataVisualizer.o: src/dataVisualizer.cc.o
 
 .PHONY : src/dataVisualizer.o
@@ -429,9 +402,6 @@ help:
 	@echo "... rebuild_cache"
 	@echo "... edit_cache"
 	@echo "... VRPT-SWTS"
-	@echo "... src/collectionRouteBuilder.o"
-	@echo "... src/collectionRouteBuilder.i"
-	@echo "... src/collectionRouteBuilder.s"
 	@echo "... src/dataVisualizer.o"
 	@echo "... src/dataVisualizer.i"
 	@echo "... src/dataVisualizer.s"

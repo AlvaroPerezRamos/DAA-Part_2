@@ -1,4 +1,5 @@
 #include "../includes/main-functions.h"
+#include "../includes/localSearch.h"
 
 /**
  * @brief Main function
@@ -37,7 +38,7 @@ int main(int argc, char* argv[]) {
       }
 
       process_batch(options.batch_directory, reporter, os, options.information);
-    } else {
+    } else if (options.single_file_mode) {
       if (options.input_file.empty()) {
         std::cerr << "Error: Please specify input file\n";
         print_help();
@@ -45,6 +46,10 @@ int main(int argc, char* argv[]) {
       }
       process_single_file(options.input_file, reporter, os,
                           options.information);
+    } else {
+      std::cerr << "Error: Please specify either batch or single file mode\n";
+      print_help();
+      return 1;
     }
   } catch (const std::exception& e) {
     std::cerr << "Error: " << e.what() << "\n";

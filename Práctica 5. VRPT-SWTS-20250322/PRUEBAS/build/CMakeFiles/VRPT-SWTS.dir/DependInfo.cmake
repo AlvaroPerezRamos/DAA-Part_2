@@ -4,6 +4,7 @@ set(CMAKE_DEPENDS_LANGUAGES
   )
 # The set of files for implicit dependencies of each language:
 set(CMAKE_DEPENDS_CHECK_CXX
+  "/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/PRUEBAS/src/localSearch.cc" "/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/PRUEBAS/build/CMakeFiles/VRPT-SWTS.dir/src/localSearch.cc.o"
   "/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/PRUEBAS/src/main-functions.cc" "/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/PRUEBAS/build/CMakeFiles/VRPT-SWTS.dir/src/main-functions.cc.o"
   "/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/PRUEBAS/src/main.cc" "/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/PRUEBAS/build/CMakeFiles/VRPT-SWTS.dir/src/main.cc.o"
   "/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/PRUEBAS/src/preparations.cc" "/home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/PRUEBAS/build/CMakeFiles/VRPT-SWTS.dir/src/preparations.cc.o"

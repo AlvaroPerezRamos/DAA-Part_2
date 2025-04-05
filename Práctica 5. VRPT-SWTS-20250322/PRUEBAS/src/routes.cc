@@ -28,8 +28,13 @@ std::string RouteBuilder::format_time(double minutes) const {
   int hours = static_cast<int>(minutes) / 60;
   int mins = static_cast<int>(minutes) % 60;
   int secs = static_cast<int>(minutes * 60) % 60;
-  return std::to_string(hours) + "h " + std::to_string(mins) + "min " +
-         std::to_string(secs) + "s";
+
+  // Format the time string 00h 00min 00s
+  std::ostringstream oss;
+  oss << std::setw(2) << std::setfill('0') << hours << "h " << std::setw(2)
+      << std::setfill('0') << mins << "min " << std::setw(2)
+      << std::setfill('0') << secs << "s";
+  return oss.str();
 }
 
 void RouteBuilder::endOfRoute(Route& current_route,
@@ -63,167 +68,6 @@ void RouteBuilder::endOfRoute(Route& current_route,
   }
 }
 
-// collectionRouteBuilder.cc
-#include <algorithm>
-#include <limits>
-
-// #include "../includes/collectionRouteBuilder.h"
-
-void CollectionRouteBuilder::build_routes(const ProblemInstance& instance) {
-  const auto& zones = instance.CollectionZones();
-  const auto& distances = instance.distances();
-  const auto& params = instance.parameters();
-  const double vehicle_speed = params.collection_vehicle.speed();
-  const double vehicle_capacity = params.collection_vehicle.capacity();
-  const double max_route_time =
-      params.collection_vehicle.maxDuration();  // in minutes
-
-  std::vector<Route> routes;
-  std::vector<bool> zone_assigned(zones.size(), false);
-  int unassigned_zones = zones.size();
-
-  // Step 1: Initialize new route (Algorithm 1 lines 3-6)
-  while (unassigned_zones > 0) {
-    Route current_route;
-
-    double remaining_capacity = vehicle_capacity;
-    double remaining_time = max_route_time;
-
-    // Step 2: Assign collection zones (Algorithm 1 lines 7-25)
-    while (true) {
-      // Find closest unassigned zone to last stop (Algorithm 1 line 8)
-      int last_stop = current_route.path.back();
-      int closest_zone = -1;
-      double min_distance = std::numeric_limits<double>::max();
-
-      for (size_t i = 0; i < zones.size(); ++i) {
-        if (!zone_assigned[i]) {
-          double dist = distance_calculator_->get_distance(
-              last_stop, static_cast<int>(i), distances, zones.size());
-          if (dist < min_distance) {
-            min_distance = dist;
-            closest_zone = static_cast<int>(i);
-          }
-        }
-      }
-
-      if (closest_zone == -1) break;  // No more zones to assign
-
-      // Calculate time components in minutes (Algorithm 1 line 9)
-      double time_to_zone = (min_distance / vehicle_speed) * 60 +
-                            zones[closest_zone].getTimeRecolection();
-      int closest_swts = distance_calculator_->get_closest_swts(
-          closest_zone, distances, zones.size());
-      double time_to_swts =
-          (distance_calculator_->get_distance(closest_zone, closest_swts,
-                                              distances, zones.size()) /
-           vehicle_speed) *
-          60;
-      double time_to_depot = (distance_calculator_->get_distance(
-                                  closest_swts, -1, distances, zones.size()) /
-                              vehicle_speed) *
-                             60;
-      double total_time_needed = time_to_zone + time_to_swts + time_to_depot;
-
-      if (total_time_needed > max_route_time) {
-        throw std::runtime_error(
-            "Route exceeds maximum time limit. Adjust parameters.");
-      }
-
-      // Check if zone can be added (Algorithm 1 lines 10-15)
-      if (zones[closest_zone].getDemand() <= remaining_capacity &&
-          total_time_needed <= remaining_time) {
-        // Add zone to route
-        current_route.path.push_back(closest_zone);
-        current_route.total_distance += min_distance;
-        current_route.total_demand += zones[closest_zone].getDemand();
-        current_route.total_time += time_to_zone;
-        remaining_capacity -= zones[closest_zone].getDemand();
-        remaining_time -= time_to_zone;
-        zone_assigned[closest_zone] = true;
-        unassigned_zones--;
-      }
-      // Check if vehicle needs to visit SWTS (Algorithm 1 lines 16-20)
-      else if (total_time_needed <= remaining_time) {
-        closest_swts = distance_calculator_->get_closest_swts(
-            last_stop, distances, zones.size());
-        double dist_to_swts = distance_calculator_->get_distance(
-            last_stop, closest_swts, distances, zones.size());
-        double time_to_swts = (dist_to_swts / vehicle_speed) * 60;
-
-        current_route.path.push_back(closest_swts);
-        current_route.total_distance += dist_to_swts;
-        current_route.total_time += time_to_swts;
-        remaining_time -= time_to_swts;
-        remaining_capacity = vehicle_capacity;
-        current_route.subroutes++;
-      }
-      // Not enough time left (Algorithm 1 lines 21-23)
-      else {
-        break;
-      }
-    }
-
-    // Step 3: Finalize route (Algorithm 1 lines 26-31)
-    endOfRoute(current_route, instance);
-
-    routes.push_back(current_route);
-  }
-
-  routes_ = std::move(routes);
-}
-
-/**
- * @brief Print the route report
- * @param routes - Vector of routes
- * @param instance - Problem instance
- */
-void CollectionRouteBuilder::print_report(const ProblemInstance& instance,
-                                          std::ostream& os) const {
-  const auto& zones = instance.CollectionZones();
-  const auto& params = instance.parameters();
-  const auto routes = get_routes();
-
-  os << "\n=== Collection Vehicle Routes Report ===\n\n";
-  os << "Configuration:\n";
-  os << "  Zones: " << zones.size() << "\n";
-  os << "  Collection Vehicles: " << params.max_vehicles << "\n";
-  os << "  Vehicle Capacity: " << params.collection_vehicle.capacity()
-     << " kg\n";
-  os << "  Max Route Duration: "
-     << params.collection_vehicle.maxDuration() / 60.0 << " hours\n";
-  os << "  Vehicle Speed: " << params.collection_vehicle.speed() << " km/h\n\n";
-
-  os << std::setw(6) << "Route" << std::setw(10) << "Zones" << std::setw(12)
-     << "Distance" << std::setw(10) << "Time" << std::setw(12) << "Demand"
-     << std::setw(12) << "Subroutes"
-     << "  Path\n";
-  os << std::string(70, '-') << "\n";
-
-  for (size_t i = 0; i < routes.size(); ++i) {
-    const auto& route = routes[i];
-    os << std::setw(6) << i + 1 << std::setw(10)
-       << route.path.size() - 2 - route.subroutes  // exclude depot and SWTS
-       << std::setw(12) << std::fixed << std::setprecision(2)
-       << route.total_distance << std::setw(10) << format_time(route.total_time)
-       << std::setw(12) << std::setprecision(0) << route.total_demand
-       << std::setw(12) << route.subroutes << "  ";
-
-    for (int stop : route.path) {
-      if (stop == -1)
-        os << "D ";
-      else if (stop <= -2)  // Para todas las estaciones de transferencia
-        os << "T" << (-stop - 1) << " ";  // T0, T1, T2, etc.
-      else
-        os << stop + 1 << " ";  // +1 to match input file numbering
-    }
-    os << "\n";
-  }
-
-  print_statistics(routes, os);
-}
-
-// transportRouteBuilder.cc
 #include <algorithm>
 #include <map>
 #include <numeric>
@@ -286,8 +130,8 @@ int TransportRouteBuilder::select_best_vehicle(
 }
 
 void TransportRouteBuilder::build_routes(const ProblemInstance& instance) {
-  CollectionRouteBuilder collection_builder(
-      std::make_unique<EuclideanDistanceService>());
+  GraspConstructor collection_builder(
+      std::make_unique<EuclideanDistanceService>(), 1, 0);
   collection_builder.build_routes(instance);
   const auto& collection_routes = collection_builder.get_routes();
 
@@ -410,7 +254,7 @@ void TransportRouteBuilder::build_routes(const ProblemInstance& instance) {
 
 std::vector<TransportRouteBuilder::TransportTask>
 TransportRouteBuilder::extract_tasks(
-    const std::vector<CollectionRouteBuilder::Route>& collection_routes,
+    const std::vector<RouteBuilder::Route>& collection_routes,
     const ProblemInstance& instance) {
   std::vector<TransportTask> tasks;
   const auto& zones = instance.CollectionZones();
@@ -466,10 +310,10 @@ void TransportRouteBuilder::print_report(const ProblemInstance& instance,
      << params.transport_vehicle.maxDuration() / 60.0 << " hours\n";
   os << "  Vehicle Speed: " << params.transport_vehicle.speed() << " km/h\n\n";
 
-  os << std::setw(6) << "Route" << std::setw(10) << "SWTS Visits"
-     << std::setw(12) << "Distance" << std::setw(10) << "Time" << std::setw(12)
-     << "Waste" << "  Path\n";
-  os << std::string(60, '-') << "\n";
+  os << std::setw(6) << "Route" << std::setw(14) << "SWTS Visits"
+     << std::setw(12) << "Distance" << std::setw(12) << "Time" << std::setw(16)
+     << "Waste" << std::setw(12) << "Path\n";
+  os << std::string(80, '-') << "\n";
 
   for (size_t i = 0; i < routes.size(); ++i) {
     const auto& route = routes[i];
@@ -479,9 +323,10 @@ void TransportRouteBuilder::print_report(const ProblemInstance& instance,
         });  // Modificado para contar todas las SWTS
 
     os << std::setw(6) << i + 1 << std::setw(10) << swts_visits << std::setw(12)
-       << std::fixed << std::setprecision(2) << route.total_distance
-       << std::setw(10) << format_time(route.total_time) << std::setw(12)
-       << std::setprecision(0) << route.total_waste << "  ";
+       << std::fixed << std::setprecision(2) << route.total_distance << " km"
+       << std::setw(5) << " " << std::setw(12) << format_time(route.total_time)
+       << std::setw(9) << std::setprecision(0) << route.total_waste << " kg"
+       << std::setw(5) << " ";
 
     for (int stop : route.path) {
       if (stop == -1)
@@ -496,8 +341,7 @@ void TransportRouteBuilder::print_report(const ProblemInstance& instance,
 }
 
 void TransportRouteBuilder::print_statistics(
-    const std::vector<TransportRoute>& routes,
-    std::ostream& os) const {
+    const std::vector<TransportRoute>& routes, std::ostream& os) const {
   // Calculate summary statistics
   double total_distance = 0.0;
   double total_waste = 0.0;
@@ -540,7 +384,6 @@ void GraspConstructor::build_routes(const ProblemInstance& instance) {
 
   while (unassigned_zones > 0) {
     Route current_route;
-
     double remaining_capacity = vehicle_capacity;
     double remaining_time = max_route_time;
 
@@ -558,7 +401,7 @@ void GraspConstructor::build_routes(const ProblemInstance& instance) {
         }
       }
 
-      if (candidates.empty()) break;  // No more zones to assign
+      if (candidates.empty()) break;
 
       // Sort candidates by distance (ascending)
       std::sort(candidates.begin(), candidates.end(),
@@ -570,17 +413,24 @@ void GraspConstructor::build_routes(const ProblemInstance& instance) {
       auto lrc = get_lrc(candidates);
       if (lrc.empty()) break;
 
-      // Randomly select a candidate from LRC
-      std::uniform_int_distribution<size_t> dist(0, lrc.size() - 1);
-      const auto& selected = lrc[dist(rng)];
+      // Select candidate based on randomness parameter
+      const CandidateZone* selected = nullptr;
+      if (randomness_ == 0) {
+        // Greedy deterministic - always select first candidate
+        selected = &lrc[0];
+      } else {
+        // GRASP random - select random candidate from LRC
+        std::uniform_int_distribution<size_t> dist(0, lrc.size() - 1);
+        selected = &lrc[dist(rng)];
+      }
 
-      // Calculate time components in minutes
-      double time_to_zone = (selected.distance / vehicle_speed) * 60 +
-                            zones[selected.zone_id].getTimeRecolection();
+      // Rest of the logic remains the same...
+      double time_to_zone = (selected->distance / vehicle_speed) * 60 +
+                            zones[selected->zone_id].getTimeRecolection();
       int closest_swts = distance_calculator_->get_closest_swts(
-          selected.zone_id, distances, zones.size());
+          selected->zone_id, distances, zones.size());
       double time_to_swts =
-          (distance_calculator_->get_distance(selected.zone_id, closest_swts,
+          (distance_calculator_->get_distance(selected->zone_id, closest_swts,
                                               distances, zones.size()) /
            vehicle_speed) *
           60;
@@ -595,21 +445,17 @@ void GraspConstructor::build_routes(const ProblemInstance& instance) {
             "Route exceeds maximum time limit. Adjust parameters.");
       }
 
-      // Check if zone can be added
-      if (selected.demand <= remaining_capacity &&
+      if (selected->demand <= remaining_capacity &&
           total_time_needed <= remaining_time) {
-        // Add zone to route
-        current_route.path.push_back(selected.zone_id);
-        current_route.total_distance += selected.distance;
-        current_route.total_demand += selected.demand;
+        current_route.path.push_back(selected->zone_id);
+        current_route.total_distance += selected->distance;
+        current_route.total_demand += selected->demand;
         current_route.total_time += time_to_zone;
-        remaining_capacity -= selected.demand;
+        remaining_capacity -= selected->demand;
         remaining_time -= time_to_zone;
-        zone_assigned[selected.zone_id] = true;
+        zone_assigned[selected->zone_id] = true;
         unassigned_zones--;
-      }
-      // Check if vehicle needs to visit SWTS
-      else if (total_time_needed <= remaining_time) {
+      } else if (total_time_needed <= remaining_time) {
         closest_swts = distance_calculator_->get_closest_swts(
             last_stop, distances, zones.size());
         double dist_to_swts = distance_calculator_->get_distance(
@@ -622,15 +468,12 @@ void GraspConstructor::build_routes(const ProblemInstance& instance) {
         remaining_time -= time_to_swts;
         remaining_capacity = vehicle_capacity;
         current_route.subroutes++;
-      }
-      // Not enough time left
-      else {
+      } else {
         break;
       }
     }
 
     endOfRoute(current_route, instance);
-
     routes.push_back(current_route);
   }
 
@@ -653,20 +496,20 @@ void GraspConstructor::print_report(const ProblemInstance& instance,
                                     std::ostream& os) const {
   const auto routes = get_routes();
 
-  os << std::setw(6) << "Route" << std::setw(10) << "Zones" << std::setw(12)
-     << "Distance" << std::setw(10) << "Time" << std::setw(12) << "Demand"
-     << std::setw(12) << "Subroutes"
+  os << std::setw(6) << "Route" << std::setw(12) << "Zones" << std::setw(12)
+     << "Distance" << std::setw(12) << "Time" << std::setw(14) << "Demand"
+     << std::setw(16) << "Subroutes"
      << "  Path\n";
-  os << std::string(70, '-') << "\n";
+  os << std::string(80, '-') << "\n";
 
   for (size_t i = 0; i < routes.size(); ++i) {
     const auto& route = routes[i];
-    os << std::setw(6) << i + 1 << std::setw(10)
+    os << std::setw(6) << i + 1 << std::setw(12)
        << route.path.size() - 2 - route.subroutes  // exclude depot and SWTS
-       << std::setw(12) << std::fixed << std::setprecision(2)
-       << route.total_distance << std::setw(10) << format_time(route.total_time)
-       << std::setw(12) << std::setprecision(0) << route.total_demand
-       << std::setw(12) << route.subroutes + 1 << "  ";
+       << std::setw(9) << std::fixed << std::setprecision(2)
+       << route.total_distance << " km" << std::setw(3) << " " << std::setw(12)
+       << format_time(route.total_time) << std::setw(12) << std::setprecision(0)
+       << route.total_demand << std::setw(12) << route.subroutes << "  ";
 
     for (int stop : route.path) {
       if (stop == -1)
@@ -679,7 +522,6 @@ void GraspConstructor::print_report(const ProblemInstance& instance,
     os << "\n";
   }
 
-  // Calculate summary statistics
   print_statistics(routes, os);
 }
 
@@ -690,7 +532,7 @@ void GraspConstructor::print_report(const ProblemInstance& instance,
 // #include "../includes/summaryReporter.h"
 
 void SummaryReporter::record_instance(
-    const std::vector<CollectionRouteBuilder::Route>& collection_routes,
+    const std::vector<RouteBuilder::Route>& collection_routes,
     const std::vector<TransportRouteBuilder::TransportRoute>& transport_routes,
     double execution_time) {
   InstanceStats stats;
@@ -755,7 +597,7 @@ void SummaryReporter::generate_summary_report(std::ostream& os) const {
   os << std::left << std::setw(35)
      << "Tiempo promedio:" << format_time(avg_collection_time) << "\n";
   os << std::left << std::setw(35)
-     << "Demanda promedio recolectada:" << avg_total_demand << " unidades\n";
+     << "Demanda promedio recolectada:" << avg_total_demand << " kg\n";
   os << std::left << std::setw(35)
      << "Distancia promedio recorrida:" << avg_total_distance << " km\n\n";
 
@@ -777,12 +619,17 @@ void SummaryReporter::generate_summary_report(std::ostream& os) const {
   os << "=============================================\n";
 }
 
-std::string SummaryReporter::format_time(double minutes) {
+std::string SummaryReporter::format_time(double minutes) const {
   int hours = static_cast<int>(minutes) / 60;
   int mins = static_cast<int>(minutes) % 60;
   int secs = static_cast<int>(minutes * 60) % 60;
-  return std::to_string(hours) + "h " + std::to_string(mins) + "min " +
-         std::to_string(secs) + "s";
+
+  // Format the time string 00h 00min 00s
+  std::ostringstream oss;
+  oss << std::setw(2) << std::setfill('0') << hours << "h " << std::setw(2)
+      << std::setfill('0') << mins << "min " << std::setw(2)
+      << std::setfill('0') << secs << "s";
+  return oss.str();
 }
 
 void SummaryReporter::calculate_averages(

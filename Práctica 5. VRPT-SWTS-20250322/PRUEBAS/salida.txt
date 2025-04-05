@@ -3,24 +3,1878 @@
           PROYECTO DAA - PRÁCTICA 5
 ========================================
 
-Processing file: ../Instances/instance10.txt
+Processing file: ../Instances/instance1.txt
+
+=== Greedy Routes Report ===
+
+Greedy outes Report: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    45.77 km   07h 55min 31s        1516           1  D 6 3 T1 10 4 T1 D 
+     2           5    56.57 km   07h 02min 08s        1399           1  D 9 14 T1 19 8 T1 D 
+     3           5    45.12 km   07h 09min 14s        1465           1  D 11 16 T2 2 20 T2 D 
+     4           4    55.39 km   05h 29min 47s        1010           1  D 18 17 T2 15 T2 D 
+     5           4    81.37 km   07h 24min 44s        1025           1  D 5 1 T1 7 T1 D 
+     6           3    45.69 km   04h 46min 23s         735           0  D 13 12 T2 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 330 km
+  Total demand collected: 7150 kg
+  Total time: 39h 47min 50s
+  Total subroutes: 5
+
+========================================
+Transport Routes Report:
+
+=== Transport Vehicle Routes Report ===
+
+Configuration:
+  Transport Vehicles: 12
+  Vehicle Capacity: 5100 kg
+  Max Route Duration: 8 hours
+  Vehicle Speed: 30 km/h
+
+ Route   SWTS Visits    Distance        Time           Waste       Path
+--------------------------------------------------------------------------------
+     1         1       28.28 km     00h 56min 34s     3940 kg     L T1 L 
+     2         1       28.28 km     00h 56min 34s     3210 kg     L T2 L 
+
+Summary:
+  Total routes: 2
+  Total distance: 57 km
+  Total waste transported: 7150 kg
+  Total time: 01h 53min 08s
+  Total SWTS visits: 2
 
 === GRASP Routes Report ===
 
+GRASP Iteration 1: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    51.04 km   07h 51min 04s        1520           1  D 3 9 T1 10 4 T1 D 
+     2           5    44.44 km   07h 13min 52s        1480           1  D 6 11 T2 2 20 T2 D 
+     3           5    65.81 km   07h 59min 36s        1415           1  D 14 19 T1 15 16 T2 D 
+     4           4    75.08 km   06h 17min 09s         997           1  D 18 13 T2 17 T2 D 
+     5           4    81.37 km   07h 24min 44s        1025           1  D 5 1 T1 7 T1 D 
+     6           3    55.60 km   04h 28min 12s         713           0  D 8 12 T2 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 373 km
+  Total demand collected: 7150 kg
+  Total time: 41h 14min 41s
+  Total subroutes: 5
+
+GRASP Iteration 2: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           4    47.56 km   06h 21min 06s        1129           1  D 3 9 T1 10 T1 D 
+     2           5    49.25 km   07h 25min 30s        1444           1  D 6 11 T2 20 15 T2 D 
+     3           5    57.15 km   07h 04min 18s        1397           1  D 14 8 T1 19 4 T1 D 
+     4           5    65.49 km   07h 53min 58s        1428           1  D 16 2 T2 18 13 T2 D 
+     5           4    81.37 km   07h 24min 44s        1025           1  D 5 1 T1 7 T1 D 
+     6           3    48.62 km   04h 17min 14s         727           0  D 17 12 T2 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 349 km
+  Total demand collected: 7150 kg
+  Total time: 40h 26min 52s
+  Total subroutes: 5
+
+GRASP Iteration 3: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           4    47.56 km   06h 21min 06s        1129           1  D 3 9 T1 10 T1 D 
+     2           5    56.61 km   07h 03min 13s        1453           1  D 11 14 T1 19 4 T1 D 
+     3           5    55.56 km   07h 35min 07s        1386           1  D 16 18 T2 20 15 T2 D 
+     4           4    73.90 km   06h 50min 48s        1073           1  D 8 1 T1 6 T1 D 
+     5           4    60.01 km   06h 57min 00s        1101           1  D 5 12 T2 2 T2 D 
+     6           4    84.83 km   06h 37min 40s        1008           1  D 13 17 T2 7 T1 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 378 km
+  Total demand collected: 7150 kg
+  Total time: 41h 24min 56s
+  Total subroutes: 6
+
+GRASP Iteration 4: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           4    45.11 km   06h 31min 13s        1125           1  D 3 6 T1 10 T1 D 
+     2           5    51.25 km   07h 14min 30s        1448           1  D 9 11 T2 20 15 T2 D 
+     3           5    66.41 km   07h 55min 49s        1429           1  D 16 2 T2 17 13 T2 D 
+     4           5    58.21 km   07h 06min 25s        1397           1  D 14 19 T1 8 4 T1 D 
+     5           4    82.06 km   07h 25min 06s        1014           1  D 5 1 T1 18 T2 D 
+     6           3    57.12 km   04h 35min 14s         737           0  D 12 7 T1 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 360 km
+  Total demand collected: 7150 kg
+  Total time: 40h 48min 19s
+  Total subroutes: 5
+
+GRASP Iteration 5: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    45.77 km   07h 55min 31s        1516           1  D 6 3 T1 10 4 T1 D 
+     2           5    64.30 km   07h 17min 36s        1455           1  D 11 9 T1 19 14 T1 D 
+     3           5    67.49 km   07h 20min 59s        1394           1  D 8 7 T1 15 2 T2 D 
+     4           4    50.50 km   05h 53min 59s        1035           1  D 16 18 T2 20 T2 D 
+     5           4    77.76 km   06h 54min 30s        1065           1  D 13 12 T2 17 T2 D 
+     6           3    47.32 km   05h 11min 37s         685           0  D 5 1 T1 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 353 km
+  Total demand collected: 7150 kg
+  Total time: 40h 34min 15s
+  Total subroutes: 5
+
+GRASP Iteration 6: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           4    44.78 km   06h 09min 33s        1175           1  D 6 3 T1 4 T1 D 
+     2           5    59.00 km   06h 52min 00s        1393           1  D 11 14 T1 10 8 T1 D 
+     3           5    48.76 km   07h 46min 30s        1444           1  D 16 2 T2 20 15 T2 D 
+     4           4    76.35 km   06h 37min 42s        1059           1  D 19 9 T1 7 T1 D 
+     5           4    75.08 km   06h 17min 09s         997           1  D 18 13 T2 17 T2 D 
+     6           2    47.32 km   05h 11min 37s         685           1  D 5 1 T1 D 
+     7           2    44.38 km   03h 04min 45s         397           0  D 12 T2 D 
+
+Summary:
+  Total routes: 7
+  Total distance: 396 km
+  Total demand collected: 7150 kg
+  Total time: 41h 59min 19s
+  Total subroutes: 6
+
+GRASP Iteration 7: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           4    45.11 km   06h 31min 13s        1125           1  D 3 6 T1 10 T1 D 
+     2           5    56.54 km   06h 47min 04s        1464           1  D 9 14 T1 4 8 T1 D 
+     3           5    45.12 km   07h 09min 14s        1465           1  D 11 16 T2 2 20 T2 D 
+     4           4    75.92 km   06h 18min 50s         997           1  D 18 17 T2 13 T2 D 
+     5           4    64.57 km   06h 23min 08s        1017           1  D 19 7 T1 15 T2 D 
+     6           2    52.15 km   05h 12min 18s         714           1  D 12 5 T1 D 
+     7           2    43.57 km   03h 12min 07s         368           0  D 1 T1 D 
+
+Summary:
+  Total routes: 7
+  Total distance: 383 km
+  Total demand collected: 7150 kg
+  Total time: 41h 33min 57s
+  Total subroutes: 6
+
+GRASP Iteration 8: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           4    42.28 km   06h 25min 34s        1125           1  D 6 3 T1 10 T1 D 
+     2           5    46.44 km   07h 02min 52s        1484           1  D 9 11 T2 2 20 T2 D 
+     3           4    70.56 km   06h 00min 06s        1033           1  D 16 17 T2 18 T2 D 
+     4           5    57.15 km   07h 04min 18s        1397           1  D 14 8 T1 19 4 T1 D 
+     5           4    81.37 km   07h 24min 44s        1025           1  D 5 1 T1 7 T1 D 
+     6           2    59.31 km   05h 08min 37s         689           1  D 15 13 T2 D 
+     7           2    44.38 km   03h 04min 45s         397           0  D 12 T2 D 
+
+Summary:
+  Total routes: 7
+  Total distance: 401 km
+  Total demand collected: 7150 kg
+  Total time: 42h 10min 58s
+  Total subroutes: 6
+
+GRASP Iteration 9: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           4    47.61 km   06h 15min 12s        1175           1  D 3 6 T1 4 T1 D 
+     2           5    55.20 km   07h 42min 24s        1424           1  D 9 14 T1 10 19 T1 D 
+     3           5    55.35 km   07h 25min 41s        1441           1  D 16 18 T2 2 15 T2 D 
+     4           4    67.54 km   06h 39min 05s        1016           1  D 8 1 T1 20 T2 D 
+     5           4    75.59 km   06h 28min 10s        1019           1  D 5 11 T2 17 T2 D 
+     6           4    86.98 km   07h 13min 57s        1075           1  D 12 13 T2 7 T1 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 388 km
+  Total demand collected: 7150 kg
+  Total time: 41h 44min 32s
+  Total subroutes: 6
+
+GRASP Iteration 10: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    45.77 km   07h 55min 31s        1516           1  D 6 3 T1 4 10 T1 D 
+     2           5    58.15 km   06h 58min 17s        1407           1  D 11 9 T1 8 19 T1 D 
+     3           5    50.75 km   07h 23min 29s        1422           1  D 16 18 T2 2 20 T2 D 
+     4           4    77.24 km   06h 39min 28s        1021           1  D 14 5 T1 7 T1 D 
+     5           4    92.23 km   07h 18min 27s        1019           1  D 15 17 T2 13 T2 D 
+     6           3    58.91 km   05h 18min 48s         765           0  D 1 12 T2 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 383 km
+  Total demand collected: 7150 kg
+  Total time: 41h 34min 04s
+  Total subroutes: 5
+
+GRASP Iteration 11: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    48.86 km   07h 43min 43s        1514           1  D 6 9 T1 10 4 T1 D 
+     2           5    64.25 km   07h 35min 30s        1457           1  D 11 14 T1 19 3 T1 D 
+     3           5    50.75 km   07h 23min 29s        1422           1  D 16 18 T2 2 20 T2 D 
+     4           4    80.75 km   07h 13min 30s        1044           1  D 5 12 T2 17 T2 D 
+     5           4    77.19 km   07h 29min 22s        1057           1  D 13 1 T1 15 T2 D 
+     6           3    43.84 km   03h 33min 40s         656           0  D 8 7 T1 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 366 km
+  Total demand collected: 7150 kg
+  Total time: 40h 59min 16s
+  Total subroutes: 5
+
+GRASP Iteration 12: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    45.77 km   07h 55min 31s        1516           1  D 6 3 T1 4 10 T1 D 
+     2           5    66.56 km   07h 26min 06s        1423           1  D 9 14 T1 19 7 T1 D 
+     3           5    55.35 km   07h 25min 41s        1441           1  D 16 18 T2 2 15 T2 D 
+     4           4    67.57 km   06h 09min 07s        1005           1  D 11 5 T1 8 T1 D 
+     5           4    58.50 km   06h 50min 00s        1067           1  D 13 12 T2 20 T2 D 
+     6           3    58.60 km   04h 46min 12s         698           0  D 1 17 T2 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 352 km
+  Total demand collected: 7150 kg
+  Total time: 40h 32min 40s
+  Total subroutes: 5
+
+GRASP Iteration 13: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    48.86 km   07h 43min 43s        1514           1  D 6 9 T1 10 4 T1 D 
+     2           5    51.82 km   07h 24min 38s        1505           1  D 3 11 T2 2 15 T2 D 
+     3           5    73.22 km   07h 44min 26s        1371           1  D 16 18 T2 17 13 T2 D 
+     4           5    70.92 km   07h 53min 50s        1374           1  D 14 8 T1 19 1 T1 D 
+     5           4    91.55 km   07h 36min 06s        1054           1  D 5 7 T1 12 T2 D 
+     6           2    28.36 km   02h 34min 42s         332           0  D 20 T2 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 365 km
+  Total demand collected: 7150 kg
+  Total time: 40h 57min 27s
+  Total subroutes: 5
+
+GRASP Iteration 14: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    56.37 km   07h 55min 43s        1505           1  D 3 9 T1 4 19 T1 D 
+     2           5    44.44 km   07h 13min 52s        1480           1  D 6 11 T2 20 2 T2 D 
+     3           4    51.69 km   05h 49min 22s        1054           1  D 16 18 T2 15 T2 D 
+     4           4    54.84 km   05h 42min 41s        1021           1  D 8 14 T1 10 T1 D 
+     5           4    77.76 km   06h 54min 30s        1065           1  D 13 12 T2 17 T2 D 
+     6           4    81.37 km   07h 24min 44s        1025           1  D 5 1 T1 7 T1 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 366 km
+  Total demand collected: 7150 kg
+  Total time: 41h 00min 56s
+  Total subroutes: 6
+
+GRASP Iteration 15: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           4    44.78 km   06h 09min 33s        1175           1  D 6 3 T1 4 T1 D 
+     2           5    51.04 km   07h 05min 04s        1503           1  D 9 11 T2 2 15 T2 D 
+     3           5    64.71 km   07h 26min 24s        1365           1  D 16 20 T2 18 17 T2 D 
+     4           4    63.43 km   05h 53min 51s        1006           1  D 19 8 T1 14 T1 D 
+     5           4    86.29 km   07h 28min 34s         995           1  D 13 5 T1 7 T1 D 
+     6           2    51.96 km   05h 03min 55s         738           1  D 12 10 T1 D 
+     7           2    43.57 km   03h 12min 07s         368           0  D 1 T1 D 
+
+Summary:
+  Total routes: 7
+  Total distance: 406 km
+  Total demand collected: 7150 kg
+  Total time: 42h 19min 30s
+  Total subroutes: 6
+
+GRASP Iteration 16: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           4    42.28 km   06h 25min 34s        1125           1  D 6 3 T1 10 T1 D 
+     2           5    58.57 km   06h 45min 08s        1378           1  D 11 14 T1 19 8 T1 D 
+     3           5    46.90 km   07h 33min 48s        1486           1  D 9 16 T2 2 20 T2 D 
+     4           4    67.32 km   07h 22min 37s        1036           1  D 5 1 T1 15 T2 D 
+     5           4    81.85 km   07h 02min 42s        1064           1  D 18 13 T2 12 T2 D 
+     6           4    99.73 km   06h 51min 27s        1061           1  D 4 17 T2 7 T1 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 397 km
+  Total demand collected: 7150 kg
+  Total time: 42h 01min 19s
+  Total subroutes: 6
+
+GRASP Iteration 17: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    45.77 km   07h 55min 31s        1516           1  D 6 3 T1 10 4 T1 D 
+     2           5    51.04 km   07h 05min 04s        1503           1  D 9 11 T2 2 15 T2 D 
+     3           5    64.71 km   07h 26min 24s        1365           1  D 16 20 T2 17 18 T2 D 
+     4           4    63.43 km   05h 53min 51s        1006           1  D 19 8 T1 14 T1 D 
+     5           2    45.69 km   04h 46min 23s         735           1  D 13 12 T2 D 
+     6           4    86.64 km   07h 35min 16s        1025           1  D 1 5 T1 7 T1 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 357 km
+  Total demand collected: 7150 kg
+  Total time: 40h 42min 32s
+  Total subroutes: 6
+
+GRASP Iteration 18: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    51.04 km   07h 51min 04s        1520           1  D 3 9 T1 4 10 T1 D 
+     2           5    58.57 km   06h 45min 08s        1378           1  D 11 14 T1 8 19 T1 D 
+     3           4    44.88 km   06h 00min 45s        1112           1  D 16 2 T2 15 T2 D 
+     4           4    55.04 km   06h 09min 04s        1050           1  D 6 20 T2 18 T2 D 
+     5           4    77.76 km   06h 54min 30s        1065           1  D 13 12 T2 17 T2 D 
+     6           4    86.64 km   07h 35min 16s        1025           1  D 1 5 T1 7 T1 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 374 km
+  Total demand collected: 7150 kg
+  Total time: 41h 15min 51s
+  Total subroutes: 6
+
+GRASP Iteration 19: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    48.86 km   07h 43min 43s        1514           1  D 6 9 T1 4 10 T1 D 
+     2           5    57.48 km   07h 14min 57s        1409           1  D 11 3 T1 8 19 T1 D 
+     3           5    65.30 km   07h 49min 36s        1476           1  D 16 2 T2 15 14 T1 D 
+     4           4    77.32 km   06h 20min 37s         991           1  D 20 17 T2 18 T2 D 
+     5           2    45.69 km   04h 46min 23s         735           1  D 13 12 T2 D 
+     6           4    81.37 km   07h 24min 44s        1025           1  D 5 1 T1 7 T1 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 376 km
+  Total demand collected: 7150 kg
+  Total time: 41h 20min 03s
+  Total subroutes: 6
+
+GRASP Iteration 20: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           4    45.11 km   06h 31min 13s        1125           1  D 3 6 T1 10 T1 D 
+     2           5    46.44 km   07h 02min 52s        1484           1  D 9 11 T2 2 20 T2 D 
+     3           5    78.29 km   07h 50min 35s        1419           1  D 16 17 T2 15 14 T1 D 
+     4           5    70.35 km   07h 34min 41s        1415           1  D 8 4 T1 7 1 T1 D 
+     5           4    81.85 km   07h 02min 42s        1064           1  D 18 13 T2 12 T2 D 
+     6           3    50.56 km   05h 11min 06s         643           0  D 19 5 T1 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 373 km
+  Total demand collected: 7150 kg
+  Total time: 41h 13min 12s
+  Total subroutes: 5
+
+GRASP Iteration 21: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    48.86 km   07h 43min 43s        1514           1  D 6 9 T1 10 4 T1 D 
+     2           5    57.91 km   07h 22min 49s        1401           1  D 3 14 T1 19 8 T1 D 
+     3           5    50.75 km   07h 23min 29s        1422           1  D 16 18 T2 2 20 T2 D 
+     4           4    75.59 km   06h 28min 10s        1019           1  D 5 11 T2 17 T2 D 
+     5           2    63.23 km   05h 13min 28s         748           1  D 15 12 T2 D 
+     6           4    93.29 km   07h 35min 35s        1046           1  D 13 7 T1 1 T1 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 390 km
+  Total demand collected: 7150 kg
+  Total time: 41h 47min 16s
+  Total subroutes: 6
+
+GRASP Iteration 22: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           4    47.61 km   06h 15min 12s        1175           1  D 3 6 T1 4 T1 D 
+     2           5    55.20 km   07h 42min 24s        1424           1  D 9 14 T1 19 10 T1 D 
+     3           5    45.12 km   07h 09min 14s        1465           1  D 11 16 T2 20 2 T2 D 
+     4           5    78.01 km   07h 51min 01s        1334           1  D 18 13 T2 15 8 T1 D 
+     5           4    86.45 km   07h 24min 54s        1044           1  D 12 17 T2 5 T1 D 
+     6           3    45.07 km   04h 20min 08s         708           0  D 7 1 T1 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 357 km
+  Total demand collected: 7150 kg
+  Total time: 40h 42min 54s
+  Total subroutes: 5
+
+GRASP Iteration 23: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    48.86 km   07h 43min 43s        1514           1  D 6 9 T1 10 4 T1 D 
+     2           5    68.58 km   06h 32min 10s        1392           1  D 11 14 T1 8 7 T1 D 
+     3           4    53.28 km   06h 35min 33s        1072           1  D 3 19 T1 15 T2 D 
+     4           5    61.90 km   07h 11min 48s        1420           1  D 18 17 T2 2 16 T2 D 
+     5           4    91.20 km   07h 55min 24s        1067           1  D 20 13 T2 12 T2 D 
+     6           3    47.32 km   05h 11min 37s         685           0  D 5 1 T1 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 371 km
+  Total demand collected: 7150 kg
+  Total time: 41h 10min 17s
+  Total subroutes: 5
+
+GRASP Iteration 24: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           4    45.11 km   06h 31min 13s        1125           1  D 3 6 T1 10 T1 D 
+     2           5    58.12 km   06h 43min 14s        1472           1  D 11 9 T1 4 8 T1 D 
+     3           5    50.75 km   07h 23min 29s        1422           1  D 16 18 T2 20 2 T2 D 
+     4           4    53.47 km   06h 03min 56s        1041           1  D 14 19 T1 15 T2 D 
+     5           4    83.22 km   07h 53min 26s        1052           1  D 5 12 T2 13 T2 D 
+     6           4   101.13 km   07h 16min 15s        1038           1  D 1 17 T2 7 T1 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 392 km
+  Total demand collected: 7150 kg
+  Total time: 41h 51min 35s
+  Total subroutes: 6
+
+GRASP Iteration 25: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    45.77 km   07h 55min 31s        1516           1  D 6 3 T1 10 4 T1 D 
+     2           5    58.57 km   06h 45min 08s        1378           1  D 11 14 T1 8 19 T1 D 
+     3           5    48.76 km   07h 46min 30s        1444           1  D 16 2 T2 15 20 T2 D 
+     4           4    72.67 km   05h 55min 20s        1052           1  D 18 17 T2 9 T1 D 
+     5           2    52.23 km   05h 15min 27s         655           1  D 13 5 T1 D 
+     6           4    91.16 km   07h 28min 19s        1105           1  D 12 1 T1 7 T1 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 369 km
+  Total demand collected: 7150 kg
+  Total time: 41h 06min 19s
+  Total subroutes: 6
+
+GRASP Iteration 26: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    45.77 km   07h 55min 31s        1516           1  D 6 3 T1 10 4 T1 D 
+     2           5    51.25 km   07h 14min 30s        1448           1  D 9 11 T2 20 15 T2 D 
+     3           5    65.68 km   07h 20min 21s        1441           1  D 14 8 T1 2 16 T2 D 
+     4           4    80.23 km   06h 24min 27s        1056           1  D 18 17 T2 12 T2 D 
+     5           2    46.40 km   04h 55min 47s         694           1  D 19 1 T1 D 
+     6           4    88.60 km   07h 33min 12s         995           1  D 5 7 T1 13 T2 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 378 km
+  Total demand collected: 7150 kg
+  Total time: 41h 23min 50s
+  Total subroutes: 6
+
+GRASP Iteration 27: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           4    45.11 km   06h 31min 13s        1125           1  D 3 6 T1 10 T1 D 
+     2           5    58.15 km   06h 58min 17s        1407           1  D 11 9 T1 19 8 T1 D 
+     3           4    59.67 km   06h 22min 20s        1072           1  D 14 5 T1 4 T1 D 
+     4           5    64.82 km   07h 44min 38s        1441           1  D 16 2 T2 15 18 T2 D 
+     5           4    84.43 km   07h 09min 51s        1000           1  D 20 13 T2 17 T2 D 
+     6           4    91.16 km   07h 28min 19s        1105           1  D 12 1 T1 7 T1 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 403 km
+  Total demand collected: 7150 kg
+  Total time: 42h 14min 42s
+  Total subroutes: 6
+
+GRASP Iteration 28: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    56.37 km   07h 55min 43s        1505           1  D 3 9 T1 4 19 T1 D 
+     2           5    57.96 km   07h 18min 54s        1418           1  D 11 6 T1 10 8 T1 D 
+     3           5    55.35 km   07h 25min 41s        1441           1  D 16 18 T2 2 15 T2 D 
+     4           4    81.06 km   06h 33min 07s        1036           1  D 20 14 T1 7 T1 D 
+     5           4    77.76 km   06h 54min 30s        1065           1  D 13 12 T2 17 T2 D 
+     6           3    47.32 km   05h 11min 37s         685           0  D 5 1 T1 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 376 km
+  Total demand collected: 7150 kg
+  Total time: 41h 19min 36s
+  Total subroutes: 5
+
+GRASP Iteration 29: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           4    45.38 km   06h 13min 45s        1123           1  D 6 9 T1 10 T1 D 
+     2           5    55.52 km   07h 33min 02s        1484           1  D 11 3 T1 19 4 T1 D 
+     3           5    48.76 km   07h 46min 30s        1444           1  D 16 2 T2 15 20 T2 D 
+     4           5    77.96 km   07h 41min 55s        1337           1  D 14 5 T1 7 8 T1 D 
+     5           4    68.99 km   06h 04min 59s         997           1  D 13 17 T2 18 T2 D 
+     6           3    57.11 km   05h 15min 12s         765           0  D 12 1 T1 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 354 km
+  Total demand collected: 7150 kg
+  Total time: 40h 35min 25s
+  Total subroutes: 5
+
+GRASP Iteration 30: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    51.04 km   07h 51min 04s        1520           1  D 3 9 T1 10 4 T1 D 
+     2           5    56.16 km   07h 16min 19s        1395           1  D 6 14 T1 8 19 T1 D 
+     3           5    53.68 km   07h 01min 21s        1384           1  D 11 18 T2 20 15 T2 D 
+     4           5    66.41 km   07h 55min 49s        1429           1  D 16 2 T2 17 13 T2 D 
+     5           4    91.16 km   07h 28min 19s        1105           1  D 12 1 T1 7 T1 D 
+     6           2    42.33 km   03h 16min 39s         317           0  D 5 T1 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 361 km
+  Total demand collected: 7150 kg
+  Total time: 40h 49min 34s
+  Total subroutes: 5
+
+GRASP Iteration 31: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    54.19 km   07h 48min 22s        1499           1  D 6 9 T1 4 19 T1 D 
+     2           5    68.58 km   06h 32min 10s        1392           1  D 11 14 T1 8 7 T1 D 
+     3           4    43.77 km   06h 16min 32s        1078           1  D 3 20 T2 15 T2 D 
+     4           5    63.86 km   07h 15min 43s        1420           1  D 16 2 T2 18 17 T2 D 
+     5           2    45.69 km   04h 46min 23s         735           1  D 13 12 T2 D 
+     6           2    43.42 km   05h 02min 50s         658           1  D 5 10 T1 D 
+     7           2    43.57 km   03h 12min 07s         368           0  D 1 T1 D 
+
+Summary:
+  Total routes: 7
+  Total distance: 363 km
+  Total demand collected: 7150 kg
+  Total time: 40h 54min 09s
+  Total subroutes: 6
+
+GRASP Iteration 32: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    51.04 km   07h 51min 04s        1520           1  D 3 9 T1 4 10 T1 D 
+     2           5    58.57 km   06h 45min 08s        1378           1  D 11 14 T1 19 8 T1 D 
+     3           5    47.73 km   07h 43min 27s        1501           1  D 6 16 T2 2 15 T2 D 
+     4           4    76.58 km   06h 19min 09s         991           1  D 20 18 T2 17 T2 D 
+     5           2    45.69 km   04h 46min 23s         735           1  D 13 12 T2 D 
+     6           4    83.52 km   07h 29min 02s        1025           1  D 5 7 T1 1 T1 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 363 km
+  Total demand collected: 7150 kg
+  Total time: 40h 54min 15s
+  Total subroutes: 6
+
+GRASP Iteration 33: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    51.04 km   07h 51min 04s        1520           1  D 3 9 T1 10 4 T1 D 
+     2           5    56.16 km   07h 16min 19s        1395           1  D 6 14 T1 19 8 T1 D 
+     3           5    55.56 km   07h 35min 07s        1386           1  D 16 18 T2 20 15 T2 D 
+     4           4    54.84 km   06h 11min 41s        1076           1  D 5 11 T2 2 T2 D 
+     5           4    76.52 km   06h 52min 02s        1065           1  D 12 13 T2 17 T2 D 
+     6           3    43.90 km   04h 17min 47s         708           0  D 1 7 T1 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 338 km
+  Total demand collected: 7150 kg
+  Total time: 40h 04min 03s
+  Total subroutes: 5
+
+GRASP Iteration 34: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           4    47.61 km   06h 15min 12s        1175           1  D 3 6 T1 4 T1 D 
+     2           5    51.04 km   07h 05min 04s        1503           1  D 9 11 T2 2 15 T2 D 
+     3           5    69.15 km   07h 39min 17s        1399           1  D 16 18 T2 20 14 T1 D 
+     4           5    71.14 km   07h 51min 16s        1350           1  D 19 8 T1 7 1 T1 D 
+     5           4    80.75 km   07h 13min 30s        1044           1  D 5 12 T2 17 T2 D 
+     6           3    50.76 km   05h 04min 31s         679           0  D 13 10 T1 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 370 km
+  Total demand collected: 7150 kg
+  Total time: 41h 08min 52s
+  Total subroutes: 5
+
+GRASP Iteration 35: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    54.19 km   07h 48min 22s        1499           1  D 6 9 T1 4 19 T1 D 
+     2           5    51.82 km   07h 24min 38s        1505           1  D 3 11 T2 2 15 T2 D 
+     3           4    57.18 km   06h 38min 21s        1022           1  D 14 5 T1 10 T1 D 
+     4           4    80.06 km   06h 31min 07s        1024           1  D 8 7 T1 1 T1 D 
+     5           5    77.38 km   07h 49min 45s        1430           1  D 16 18 T2 17 12 T2 D 
+     6           3    43.60 km   04h 44min 11s         670           0  D 13 20 T2 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 364 km
+  Total demand collected: 7150 kg
+  Total time: 40h 56min 26s
+  Total subroutes: 5
+
+GRASP Iteration 36: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    45.77 km   07h 55min 31s        1516           1  D 6 3 T1 4 10 T1 D 
+     2           5    46.44 km   07h 02min 52s        1484           1  D 9 11 T2 20 2 T2 D 
+     3           5    65.81 km   07h 59min 36s        1415           1  D 14 19 T1 15 16 T2 D 
+     4           4    80.23 km   06h 24min 27s        1056           1  D 18 17 T2 12 T2 D 
+     5           4    84.09 km   06h 46min 10s         973           1  D 8 7 T1 5 T1 D 
+     6           3    57.75 km   05h 19min 30s         706           0  D 1 13 T2 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 380 km
+  Total demand collected: 7150 kg
+  Total time: 41h 28min 09s
+  Total subroutes: 5
+
+GRASP Iteration 37: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    45.77 km   07h 55min 31s        1516           1  D 6 3 T1 10 4 T1 D 
+     2           5    56.57 km   07h 02min 08s        1399           1  D 9 14 T1 8 19 T1 D 
+     3           5    55.56 km   07h 35min 07s        1386           1  D 16 18 T2 20 15 T2 D 
+     4           4    64.98 km   06h 31min 57s        1076           1  D 11 5 T1 2 T2 D 
+     5           4    88.02 km   07h 56min 02s        1103           1  D 12 13 T2 1 T1 D 
+     6           3    60.02 km   04h 09min 01s         670           0  D 17 7 T1 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 371 km
+  Total demand collected: 7150 kg
+  Total time: 41h 09min 50s
+  Total subroutes: 5
+
+GRASP Iteration 38: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    51.04 km   07h 51min 04s        1520           1  D 3 9 T1 10 4 T1 D 
+     2           5    58.57 km   06h 45min 08s        1378           1  D 11 14 T1 8 19 T1 D 
+     3           5    48.76 km   07h 46min 30s        1444           1  D 16 2 T2 15 20 T2 D 
+     4           4    78.55 km   07h 51min 06s        1074           1  D 6 5 T1 1 T1 D 
+     5           4    81.14 km   07h 01min 17s        1065           1  D 13 17 T2 12 T2 D 
+     6           3    55.28 km   03h 59min 33s         669           0  D 18 7 T1 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 373 km
+  Total demand collected: 7150 kg
+  Total time: 41h 14min 40s
+  Total subroutes: 5
+
+GRASP Iteration 39: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           4    42.28 km   06h 25min 34s        1125           1  D 6 3 T1 10 T1 D 
+     2           5    56.19 km   07h 16min 22s        1482           1  D 11 9 T1 4 19 T1 D 
+     3           5    55.35 km   07h 25min 41s        1441           1  D 16 18 T2 2 15 T2 D 
+     4           4    65.11 km   06h 48min 12s        1013           1  D 14 5 T1 20 T2 D 
+     5           4    77.76 km   06h 54min 30s        1065           1  D 13 12 T2 17 T2 D 
+     6           4    80.06 km   06h 31min 07s        1024           1  D 8 7 T1 1 T1 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 377 km
+  Total demand collected: 7150 kg
+  Total time: 41h 21min 28s
+  Total subroutes: 6
+
+GRASP Iteration 40: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           4    45.38 km   06h 13min 45s        1123           1  D 6 9 T1 10 T1 D 
+     2           5    56.61 km   07h 03min 13s        1453           1  D 11 14 T1 4 19 T1 D 
+     3           4    45.21 km   06h 19min 25s        1101           1  D 3 16 T2 20 T2 D 
+     4           4    67.77 km   06h 30min 31s        1071           1  D 8 1 T1 2 T2 D 
+     5           4    62.69 km   07h 04min 23s        1065           1  D 5 12 T2 15 T2 D 
+     6           4    84.83 km   06h 37min 40s        1008           1  D 13 17 T2 7 T1 D 
+     7           2    35.10 km   02h 14min 11s         329           0  D 18 T2 D 
+
+Summary:
+  Total routes: 7
+  Total distance: 398 km
+  Total demand collected: 7150 kg
+  Total time: 42h 03min 10s
+  Total subroutes: 6
+
+GRASP Iteration 41: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    48.86 km   07h 43min 43s        1514           1  D 6 9 T1 4 10 T1 D 
+     2           5    67.90 km   07h 46min 47s        1425           1  D 3 14 T1 19 7 T1 D 
+     3           5    50.75 km   07h 23min 29s        1422           1  D 16 18 T2 20 2 T2 D 
+     4           4    73.51 km   06h 11min 01s        1040           1  D 11 13 T2 17 T2 D 
+     5           4    72.05 km   07h 02min 06s        1001           1  D 5 1 T1 8 T1 D 
+     6           3    63.23 km   05h 13min 28s         748           0  D 15 12 T2 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 376 km
+  Total demand collected: 7150 kg
+  Total time: 41h 20min 37s
+  Total subroutes: 5
+
+GRASP Iteration 42: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           4    47.56 km   06h 21min 06s        1129           1  D 3 9 T1 10 T1 D 
+     2           5    55.57 km   07h 30min 07s        1478           1  D 11 6 T1 19 4 T1 D 
+     3           5    48.76 km   07h 46min 30s        1444           1  D 16 2 T2 20 15 T2 D 
+     4           5    77.96 km   07h 41min 55s        1337           1  D 14 5 T1 7 8 T1 D 
+     5           4    75.08 km   06h 17min 09s         997           1  D 18 13 T2 17 T2 D 
+     6           3    57.11 km   05h 15min 12s         765           0  D 12 1 T1 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 362 km
+  Total demand collected: 7150 kg
+  Total time: 40h 52min 03s
+  Total subroutes: 5
+
+GRASP Iteration 43: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    48.86 km   07h 43min 43s        1514           1  D 6 9 T1 10 4 T1 D 
+     2           5    68.58 km   06h 32min 10s        1392           1  D 11 14 T1 8 7 T1 D 
+     3           5    50.75 km   07h 23min 29s        1422           1  D 16 18 T2 20 2 T2 D 
+     4           4    53.28 km   06h 35min 33s        1072           1  D 3 19 T1 15 T2 D 
+     5           2    45.69 km   04h 46min 23s         735           1  D 13 12 T2 D 
+     6           4    92.00 km   07h 45min 00s        1015           1  D 5 17 T2 1 T1 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 359 km
+  Total demand collected: 7150 kg
+  Total time: 40h 46min 20s
+  Total subroutes: 6
+
+GRASP Iteration 44: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    51.04 km   07h 51min 04s        1520           1  D 3 9 T1 4 10 T1 D 
+     2           5    57.53 km   07h 12min 03s        1403           1  D 11 6 T1 19 8 T1 D 
+     3           5    48.76 km   07h 46min 30s        1444           1  D 16 2 T2 20 15 T2 D 
+     4           4    77.24 km   06h 39min 28s        1021           1  D 14 5 T1 7 T1 D 
+     5           4    75.08 km   06h 17min 09s         997           1  D 18 13 T2 17 T2 D 
+     6           3    57.11 km   05h 15min 12s         765           0  D 12 1 T1 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 367 km
+  Total demand collected: 7150 kg
+  Total time: 41h 01min 29s
+  Total subroutes: 5
+
+GRASP Iteration 45: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    45.77 km   07h 55min 31s        1516           1  D 6 3 T1 4 10 T1 D 
+     2           5    66.58 km   06h 49min 10s        1413           1  D 9 14 T1 8 7 T1 D 
+     3           5    48.76 km   07h 46min 30s        1444           1  D 16 2 T2 15 20 T2 D 
+     4           5    74.72 km   07h 49min 26s        1436           1  D 11 18 T2 13 12 T2 D 
+     5           4    91.43 km   07h 36min 51s         973           1  D 19 5 T1 17 T2 D 
+     6           2    43.57 km   03h 12min 07s         368           0  D 1 T1 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 371 km
+  Total demand collected: 7150 kg
+  Total time: 41h 09min 38s
+  Total subroutes: 5
+
+GRASP Iteration 46: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    56.37 km   07h 55min 43s        1505           1  D 3 9 T1 4 19 T1 D 
+     2           5    49.04 km   07h 16min 04s        1499           1  D 6 11 T2 2 15 T2 D 
+     3           5    69.15 km   07h 39min 17s        1399           1  D 16 18 T2 20 14 T1 D 
+     4           5    70.81 km   07h 56min 36s        1365           1  D 8 10 T1 1 7 T1 D 
+     5           4    83.53 km   07h 22min 03s         985           1  D 13 17 T2 5 T1 D 
+     6           2    44.38 km   03h 04min 45s         397           0  D 12 T2 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 373 km
+  Total demand collected: 7150 kg
+  Total time: 41h 14min 30s
+  Total subroutes: 5
+
+GRASP Iteration 47: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    45.77 km   07h 55min 31s        1516           1  D 6 3 T1 10 4 T1 D 
+     2           5    51.04 km   07h 05min 04s        1503           1  D 9 11 T2 2 15 T2 D 
+     3           5    77.38 km   07h 49min 45s        1430           1  D 16 18 T2 17 12 T2 D 
+     4           5    68.26 km   07h 08min 30s        1346           1  D 14 19 T1 8 7 T1 D 
+     5           4    60.34 km   07h 09min 40s         987           1  D 5 13 T2 20 T2 D 
+     6           2    43.57 km   03h 12min 07s         368           0  D 1 T1 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 346 km
+  Total demand collected: 7150 kg
+  Total time: 40h 20min 40s
+  Total subroutes: 5
+
+GRASP Iteration 48: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    51.04 km   07h 51min 04s        1520           1  D 3 9 T1 10 4 T1 D 
+     2           5    56.16 km   07h 16min 19s        1395           1  D 6 14 T1 8 19 T1 D 
+     3           5    55.35 km   07h 25min 41s        1441           1  D 16 18 T2 2 15 T2 D 
+     4           4    85.16 km   07h 11min 18s        1000           1  D 20 17 T2 13 T2 D 
+     5           4    82.36 km   07h 13min 43s        1086           1  D 5 11 T2 12 T2 D 
+     6           3    43.90 km   04h 17min 47s         708           0  D 1 7 T1 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 374 km
+  Total demand collected: 7150 kg
+  Total time: 41h 15min 56s
+  Total subroutes: 5
+
+GRASP Iteration 49: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           4    47.56 km   06h 21min 06s        1129           1  D 3 9 T1 10 T1 D 
+     2           5    57.50 km   06h 56min 59s        1468           1  D 11 6 T1 4 8 T1 D 
+     3           5    55.35 km   07h 25min 41s        1441           1  D 16 18 T2 2 15 T2 D 
+     4           4    73.41 km   06h 17min 49s        1030           1  D 19 7 T1 14 T1 D 
+     5           2    47.32 km   05h 11min 37s         685           1  D 5 1 T1 D 
+     6           4    77.76 km   06h 54min 30s        1065           1  D 13 12 T2 17 T2 D 
+     7           2    28.36 km   02h 34min 42s         332           0  D 20 T2 D 
+
+Summary:
+  Total routes: 7
+  Total distance: 387 km
+  Total demand collected: 7150 kg
+  Total time: 41h 42min 28s
+  Total subroutes: 6
+
+GRASP Iteration 50: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    48.86 km   07h 43min 43s        1514           1  D 6 9 T1 10 4 T1 D 
+     2           5    52.04 km   07h 34min 04s        1450           1  D 3 11 T2 20 15 T2 D 
+     3           5    70.03 km   07h 52min 04s        1374           1  D 14 19 T1 8 1 T1 D 
+     4           5    71.75 km   07h 31min 29s        1420           1  D 16 18 T2 2 17 T2 D 
+     5           4    88.60 km   07h 33min 12s         995           1  D 5 7 T1 13 T2 D 
+     6           2    44.38 km   03h 04min 45s         397           0  D 12 T2 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 376 km
+  Total demand collected: 7150 kg
+  Total time: 41h 19min 18s
+  Total subroutes: 5
+
+GRASP Iteration 51: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           4    42.28 km   06h 25min 34s        1125           1  D 6 3 T1 10 T1 D 
+     2           5    56.61 km   07h 03min 13s        1453           1  D 11 14 T1 4 19 T1 D 
+     3           5    50.75 km   07h 23min 29s        1422           1  D 16 18 T2 2 20 T2 D 
+     4           4    73.84 km   05h 55min 40s        1049           1  D 8 7 T1 9 T1 D 
+     5           4    81.14 km   07h 01min 17s        1065           1  D 13 17 T2 12 T2 D 
+     6           2    63.15 km   05h 29min 17s         668           1  D 15 5 T1 D 
+     7           2    43.57 km   03h 12min 07s         368           0  D 1 T1 D 
+
+Summary:
+  Total routes: 7
+  Total distance: 411 km
+  Total demand collected: 7150 kg
+  Total time: 42h 30min 40s
+  Total subroutes: 6
+
+GRASP Iteration 52: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           4    45.38 km   06h 13min 45s        1123           1  D 6 9 T1 10 T1 D 
+     2           5    57.91 km   07h 22min 49s        1401           1  D 3 14 T1 19 8 T1 D 
+     3           5    55.35 km   07h 25min 41s        1441           1  D 16 18 T2 2 15 T2 D 
+     4           4    54.26 km   06h 06min 30s        1042           1  D 11 13 T2 20 T2 D 
+     5           4    88.72 km   07h 17min 26s        1048           1  D 4 7 T1 5 T1 D 
+     6           4    97.98 km   07h 40min 57s        1095           1  D 12 1 T1 17 T2 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 400 km
+  Total demand collected: 7150 kg
+  Total time: 42h 07min 11s
+  Total subroutes: 6
+
+GRASP Iteration 53: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           4    42.28 km   06h 25min 34s        1125           1  D 6 3 T1 10 T1 D 
+     2           5    56.61 km   07h 03min 13s        1453           1  D 11 14 T1 19 4 T1 D 
+     3           5    58.40 km   07h 19min 48s        1447           1  D 9 8 T1 15 2 T2 D 
+     4           5    62.75 km   07h 22min 29s        1365           1  D 18 17 T2 16 20 T2 D 
+     5           4    86.29 km   07h 28min 34s         995           1  D 13 5 T1 7 T1 D 
+     6           3    58.91 km   05h 18min 48s         765           0  D 1 12 T2 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 365 km
+  Total demand collected: 7150 kg
+  Total time: 40h 58min 28s
+  Total subroutes: 5
+
+GRASP Iteration 54: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           4    45.38 km   06h 13min 45s        1123           1  D 6 9 T1 10 T1 D 
+     2           5    47.22 km   07h 22min 26s        1486           1  D 3 11 T2 20 2 T2 D 
+     3           5    78.29 km   07h 50min 35s        1419           1  D 16 17 T2 15 14 T1 D 
+     4           4    57.36 km   05h 56min 43s        1033           1  D 19 4 T1 8 T1 D 
+     5           4    88.48 km   07h 28min 57s        1043           1  D 18 12 T2 5 T1 D 
+     6           4    93.29 km   07h 35min 35s        1046           1  D 13 7 T1 1 T1 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 410 km
+  Total demand collected: 7150 kg
+  Total time: 42h 28min 02s
+  Total subroutes: 6
+
+GRASP Iteration 55: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    54.19 km   07h 48min 22s        1499           1  D 6 9 T1 4 19 T1 D 
+     2           5    51.82 km   07h 24min 38s        1505           1  D 3 11 T2 2 15 T2 D 
+     3           4    57.18 km   06h 38min 21s        1022           1  D 14 5 T1 10 T1 D 
+     4           5    74.31 km   07h 43min 37s        1362           1  D 8 7 T1 20 16 T2 D 
+     5           4    75.92 km   06h 18min 50s         997           1  D 18 17 T2 13 T2 D 
+     6           3    57.11 km   05h 15min 12s         765           0  D 12 1 T1 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 371 km
+  Total demand collected: 7150 kg
+  Total time: 41h 09min 02s
+  Total subroutes: 5
+
+GRASP Iteration 56: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    48.86 km   07h 43min 43s        1514           1  D 6 9 T1 4 10 T1 D 
+     2           5    57.48 km   07h 14min 57s        1409           1  D 11 3 T1 19 8 T1 D 
+     3           4    63.57 km   06h 31min 07s        1083           1  D 14 1 T1 15 T2 D 
+     4           5    56.08 km   07h 42min 09s        1386           1  D 18 13 T2 2 20 T2 D 
+     5           4    75.50 km   06h 59min 00s        1031           1  D 5 7 T1 16 T2 D 
+     6           3    48.62 km   04h 17min 14s         727           0  D 17 12 T2 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 350 km
+  Total demand collected: 7150 kg
+  Total time: 40h 28min 13s
+  Total subroutes: 5
+
+GRASP Iteration 57: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           4    45.11 km   06h 31min 13s        1125           1  D 3 6 T1 10 T1 D 
+     2           4    58.54 km   06h 30min 04s        1443           2  D 11 14 T1 4 8 T1 D 
+     3           5    56.04 km   07h 59min 05s        1438           1  D 9 19 T1 20 2 T2 D 
+     4           5    77.81 km   07h 45min 37s        1384           1  D 16 18 T2 15 17 T2 D 
+     5           4    81.37 km   07h 24min 44s        1025           1  D 5 1 T1 7 T1 D 
+     6           3    45.69 km   04h 46min 23s         735           0  D 13 12 T2 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 365 km
+  Total demand collected: 7150 kg
+  Total time: 40h 57min 08s
+  Total subroutes: 6
+
+GRASP Iteration 58: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           4    45.11 km   06h 31min 13s        1125           1  D 3 6 T1 10 T1 D 
+     2           5    56.19 km   07h 16min 22s        1482           1  D 11 9 T1 19 4 T1 D 
+     3           5    50.75 km   07h 23min 29s        1422           1  D 16 18 T2 2 20 T2 D 
+     4           5    86.06 km   07h 58min 07s        1337           1  D 8 14 T1 7 5 T1 D 
+     5           2    59.31 km   05h 08min 37s         689           1  D 15 13 T2 D 
+     6           4   104.44 km   07h 53min 53s        1095           1  D 17 1 T1 12 T2 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 402 km
+  Total demand collected: 7150 kg
+  Total time: 42h 11min 43s
+  Total subroutes: 6
+
+GRASP Iteration 59: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    54.19 km   07h 48min 22s        1499           1  D 6 9 T1 4 19 T1 D 
+     2           5    57.91 km   07h 21min 49s        1424           1  D 11 3 T1 10 8 T1 D 
+     3           4    65.49 km   06h 41min 59s        1064           1  D 14 1 T1 20 T2 D 
+     4           5    65.49 km   07h 53min 58s        1428           1  D 16 2 T2 18 13 T2 D 
+     5           4    98.92 km   07h 44min 50s         998           1  D 15 17 T2 5 T1 D 
+     6           3    57.12 km   04h 35min 14s         737           0  D 12 7 T1 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 399 km
+  Total demand collected: 7150 kg
+  Total time: 42h 06min 14s
+  Total subroutes: 5
+
+GRASP Iteration 60: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    51.04 km   07h 51min 04s        1520           1  D 3 9 T1 4 10 T1 D 
+     2           5    49.04 km   07h 16min 04s        1499           1  D 6 11 T2 2 15 T2 D 
+     3           5    68.26 km   07h 08min 30s        1346           1  D 14 19 T1 8 7 T1 D 
+     4           5    64.71 km   07h 26min 24s        1365           1  D 16 20 T2 17 18 T2 D 
+     5           2    52.23 km   05h 15min 27s         655           1  D 13 5 T1 D 
+     6           3    57.11 km   05h 15min 12s         765           0  D 12 1 T1 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 342 km
+  Total demand collected: 7150 kg
+  Total time: 40h 12min 44s
+  Total subroutes: 5
+
+GRASP Iteration 61: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    51.04 km   07h 51min 04s        1520           1  D 3 9 T1 10 4 T1 D 
+     2           5    66.18 km   07h 03min 21s        1409           1  D 6 14 T1 8 7 T1 D 
+     3           5    45.12 km   07h 09min 14s        1465           1  D 11 16 T2 2 20 T2 D 
+     4           2    50.56 km   05h 11min 06s         643           1  D 19 5 T1 D 
+     5           4    55.39 km   05h 29min 47s        1010           1  D 18 17 T2 15 T2 D 
+     6           2    57.11 km   05h 15min 12s         765           1  D 12 1 T1 D 
+     7           2    41.30 km   03h 01min 36s         338           0  D 13 T2 D 
+
+Summary:
+  Total routes: 7
+  Total distance: 367 km
+  Total demand collected: 7150 kg
+  Total time: 41h 01min 23s
+  Total subroutes: 6
+
+GRASP Iteration 62: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           4    47.61 km   06h 15min 12s        1175           1  D 3 6 T1 4 T1 D 
+     2           5    56.57 km   07h 02min 08s        1399           1  D 9 14 T1 19 8 T1 D 
+     3           5    45.12 km   07h 09min 14s        1465           1  D 11 16 T2 20 2 T2 D 
+     4           4    61.32 km   07h 23min 37s        1026           1  D 5 1 T1 10 T1 D 
+     5           4    75.08 km   06h 17min 09s         997           1  D 18 13 T2 17 T2 D 
+     6           4    77.12 km   06h 46min 14s        1088           1  D 12 7 T1 15 T2 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 363 km
+  Total demand collected: 7150 kg
+  Total time: 40h 53min 37s
+  Total subroutes: 6
+
+GRASP Iteration 63: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    45.77 km   07h 55min 31s        1516           1  D 6 3 T1 4 10 T1 D 
+     2           5    46.44 km   07h 02min 52s        1484           1  D 9 11 T2 2 20 T2 D 
+     3           5    77.82 km   07h 45min 37s        1384           1  D 16 17 T2 15 18 T2 D 
+     4           5    75.52 km   07h 23min 02s        1346           1  D 19 14 T1 7 8 T1 D 
+     5           2    52.23 km   05h 15min 27s         655           1  D 13 5 T1 D 
+     6           3    58.91 km   05h 18min 48s         765           0  D 1 12 T2 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 357 km
+  Total demand collected: 7150 kg
+  Total time: 40h 41min 20s
+  Total subroutes: 5
+
+GRASP Iteration 64: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           4    47.61 km   06h 15min 12s        1175           1  D 3 6 T1 4 T1 D 
+     2           5    58.57 km   06h 45min 08s        1378           1  D 11 14 T1 19 8 T1 D 
+     3           4    56.50 km   06h 51min 00s        1051           1  D 9 5 T1 10 T1 D 
+     4           5    54.45 km   07h 03min 54s        1378           1  D 18 17 T2 20 2 T2 D 
+     5           4    65.39 km   06h 56min 47s        1109           1  D 13 12 T2 16 T2 D 
+     6           4    97.85 km   07h 36min 41s        1059           1  D 15 1 T1 7 T1 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 380 km
+  Total demand collected: 7150 kg
+  Total time: 41h 28min 44s
+  Total subroutes: 6
+
+GRASP Iteration 65: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    45.77 km   07h 55min 31s        1516           1  D 6 3 T1 10 4 T1 D 
+     2           5    46.44 km   07h 02min 52s        1484           1  D 9 11 T2 2 20 T2 D 
+     3           5    66.68 km   07h 24min 21s        1405           1  D 14 8 T1 15 16 T2 D 
+     4           4    81.85 km   07h 02min 42s        1064           1  D 18 13 T2 12 T2 D 
+     5           4    70.10 km   06h 55min 11s         983           1  D 5 7 T1 19 T1 D 
+     6           3    58.60 km   04h 46min 12s         698           0  D 1 17 T2 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 369 km
+  Total demand collected: 7150 kg
+  Total time: 41h 06min 52s
+  Total subroutes: 5
+
+GRASP Iteration 66: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    56.37 km   07h 55min 43s        1505           1  D 3 9 T1 4 19 T1 D 
+     2           5    67.54 km   06h 59min 04s        1417           1  D 11 6 T1 8 7 T1 D 
+     3           5    55.56 km   07h 35min 07s        1386           1  D 16 18 T2 20 15 T2 D 
+     4           4    56.71 km   06h 37min 25s        1022           1  D 5 14 T1 10 T1 D 
+     5           4    81.14 km   07h 01min 17s        1065           1  D 13 17 T2 12 T2 D 
+     6           3    50.91 km   04h 55min 49s         755           0  D 1 2 T2 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 368 km
+  Total demand collected: 7150 kg
+  Total time: 41h 04min 28s
+  Total subroutes: 5
+
+GRASP Iteration 67: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    51.04 km   07h 51min 04s        1520           1  D 3 9 T1 10 4 T1 D 
+     2           5    68.56 km   07h 09min 06s        1402           1  D 11 14 T1 19 7 T1 D 
+     3           5    50.75 km   07h 23min 29s        1422           1  D 16 18 T2 2 20 T2 D 
+     4           4    62.33 km   07h 04min 39s        1057           1  D 6 5 T1 15 T2 D 
+     5           4    89.87 km   07h 21min 44s        1081           1  D 8 1 T1 12 T2 D 
+     6           3    44.46 km   04h 11min 54s         668           0  D 17 13 T2 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 367 km
+  Total demand collected: 7150 kg
+  Total time: 41h 02min 00s
+  Total subroutes: 5
+
+GRASP Iteration 68: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           4    47.61 km   06h 15min 12s        1175           1  D 3 6 T1 4 T1 D 
+     2           5    51.04 km   07h 05min 04s        1503           1  D 9 11 T2 2 15 T2 D 
+     3           5    69.15 km   07h 39min 17s        1399           1  D 16 18 T2 20 14 T1 D 
+     4           5    68.66 km   07h 45min 19s        1323           1  D 19 8 T1 10 7 T1 D 
+     5           4    77.76 km   06h 54min 30s        1065           1  D 13 12 T2 17 T2 D 
+     6           3    47.32 km   05h 11min 37s         685           0  D 5 1 T1 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 362 km
+  Total demand collected: 7150 kg
+  Total time: 40h 51min 02s
+  Total subroutes: 5
+
+GRASP Iteration 69: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    48.86 km   07h 43min 43s        1514           1  D 6 9 T1 10 4 T1 D 
+     2           5    63.63 km   07h 34min 16s        1457           1  D 11 3 T1 19 14 T1 D 
+     3           4    67.54 km   06h 39min 05s        1016           1  D 8 1 T1 20 T2 D 
+     4           5    63.53 km   07h 50min 03s        1428           1  D 18 13 T2 2 16 T2 D 
+     5           4    67.30 km   06h 42min 35s        1008           1  D 5 7 T1 15 T2 D 
+     6           3    48.62 km   04h 17min 14s         727           0  D 17 12 T2 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 359 km
+  Total demand collected: 7150 kg
+  Total time: 40h 46min 57s
+  Total subroutes: 5
+
+GRASP Iteration 70: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           4    42.28 km   06h 25min 34s        1125           1  D 6 3 T1 10 T1 D 
+     2           5    56.61 km   07h 03min 13s        1453           1  D 11 14 T1 4 19 T1 D 
+     3           5    48.76 km   07h 46min 30s        1444           1  D 16 2 T2 15 20 T2 D 
+     4           4    80.06 km   06h 31min 07s        1024           1  D 8 7 T1 1 T1 D 
+     5           4    75.08 km   06h 17min 09s         997           1  D 18 13 T2 17 T2 D 
+     6           4    86.91 km   07h 43min 49s        1107           1  D 9 12 T2 5 T1 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 390 km
+  Total demand collected: 7150 kg
+  Total time: 41h 47min 24s
+  Total subroutes: 6
+
+GRASP Iteration 71: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    45.77 km   07h 55min 31s        1516           1  D 6 3 T1 10 4 T1 D 
+     2           5    68.58 km   06h 32min 10s        1392           1  D 11 14 T1 8 7 T1 D 
+     3           4    65.31 km   07h 02min 36s        1036           1  D 9 5 T1 19 T1 D 
+     4           5    48.76 km   07h 46min 30s        1444           1  D 16 2 T2 20 15 T2 D 
+     5           4    68.99 km   06h 04min 59s         997           1  D 13 17 T2 18 T2 D 
+     6           3    58.91 km   05h 18min 48s         765           0  D 1 12 T2 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 356 km
+  Total demand collected: 7150 kg
+  Total time: 40h 40min 37s
+  Total subroutes: 5
+
+GRASP Iteration 72: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           4    47.56 km   06h 21min 06s        1129           1  D 3 9 T1 10 T1 D 
+     2           5    44.44 km   07h 13min 52s        1480           1  D 6 11 T2 2 20 T2 D 
+     3           5    66.54 km   07h 42min 04s        1445           1  D 16 18 T2 15 4 T1 D 
+     4           5    70.03 km   07h 52min 04s        1374           1  D 14 19 T1 8 1 T1 D 
+     5           4    83.53 km   07h 22min 03s         985           1  D 13 17 T2 5 T1 D 
+     6           3    60.09 km   04h 41min 11s         737           0  D 7 12 T2 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 372 km
+  Total demand collected: 7150 kg
+  Total time: 41h 12min 22s
+  Total subroutes: 5
+
+GRASP Iteration 73: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    48.86 km   07h 43min 43s        1514           1  D 6 9 T1 10 4 T1 D 
+     2           5    47.22 km   07h 22min 26s        1486           1  D 3 11 T2 2 20 T2 D 
+     3           5    69.10 km   07h 10min 11s        1346           1  D 14 8 T1 19 7 T1 D 
+     4           5    77.38 km   07h 49min 45s        1430           1  D 16 18 T2 17 12 T2 D 
+     5           2    47.32 km   05h 11min 37s         685           1  D 5 1 T1 D 
+     6           3    59.31 km   05h 08min 37s         689           0  D 15 13 T2 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 349 km
+  Total demand collected: 7150 kg
+  Total time: 40h 26min 21s
+  Total subroutes: 5
+
+GRASP Iteration 74: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    54.19 km   07h 48min 22s        1499           1  D 6 9 T1 4 19 T1 D 
+     2           5    47.22 km   07h 22min 26s        1486           1  D 3 11 T2 20 2 T2 D 
+     3           5    78.48 km   07h 54min 57s        1371           1  D 16 17 T2 18 13 T2 D 
+     4           5    75.61 km   07h 55min 13s        1372           1  D 8 14 T1 15 10 T1 D 
+     5           4    81.37 km   07h 24min 44s        1025           1  D 5 1 T1 7 T1 D 
+     6           2    44.38 km   03h 04min 45s         397           0  D 12 T2 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 381 km
+  Total demand collected: 7150 kg
+  Total time: 41h 30min 29s
+  Total subroutes: 5
+
+GRASP Iteration 75: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    48.86 km   07h 43min 43s        1514           1  D 6 9 T1 4 10 T1 D 
+     2           5    57.91 km   07h 22min 49s        1401           1  D 3 14 T1 19 8 T1 D 
+     3           5    45.12 km   07h 09min 14s        1465           1  D 11 16 T2 2 20 T2 D 
+     4           4    67.32 km   07h 22min 37s        1036           1  D 5 1 T1 15 T2 D 
+     5           4    72.38 km   06h 43min 45s        1064           1  D 13 12 T2 18 T2 D 
+     6           3    59.60 km   04h 08min 12s         670           0  D 7 17 T2 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 351 km
+  Total demand collected: 7150 kg
+  Total time: 40h 30min 22s
+  Total subroutes: 5
+
+GRASP Iteration 76: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    48.86 km   07h 43min 43s        1514           1  D 6 9 T1 10 4 T1 D 
+     2           5    57.91 km   07h 22min 49s        1401           1  D 3 14 T1 8 19 T1 D 
+     3           5    50.75 km   07h 23min 29s        1422           1  D 16 18 T2 20 2 T2 D 
+     4           4    55.45 km   06h 01min 54s        1061           1  D 11 13 T2 15 T2 D 
+     5           4    86.45 km   07h 24min 54s        1044           1  D 12 17 T2 5 T1 D 
+     6           3    43.90 km   04h 17min 47s         708           0  D 1 7 T1 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 343 km
+  Total demand collected: 7150 kg
+  Total time: 40h 14min 38s
+  Total subroutes: 5
+
+GRASP Iteration 77: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    54.19 km   07h 48min 22s        1499           1  D 6 9 T1 4 19 T1 D 
+     2           5    59.00 km   06h 52min 00s        1393           1  D 11 14 T1 10 8 T1 D 
+     3           5    48.76 km   07h 46min 30s        1444           1  D 16 2 T2 20 15 T2 D 
+     4           4    78.74 km   07h 14min 28s        1052           1  D 3 5 T1 7 T1 D 
+     5           4    68.99 km   06h 04min 59s         997           1  D 13 17 T2 18 T2 D 
+     6           3    57.11 km   05h 15min 12s         765           0  D 12 1 T1 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 367 km
+  Total demand collected: 7150 kg
+  Total time: 41h 01min 34s
+  Total subroutes: 5
+
+GRASP Iteration 78: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           4    42.28 km   06h 25min 34s        1125           1  D 6 3 T1 10 T1 D 
+     2           5    58.54 km   06h 30min 04s        1443           1  D 11 14 T1 4 8 T1 D 
+     3           4    55.79 km   06h 29min 34s        1051           1  D 9 19 T1 20 T2 D 
+     4           5    64.82 km   07h 44min 38s        1441           1  D 16 2 T2 15 18 T2 D 
+     5           4    81.37 km   07h 24min 44s        1025           1  D 5 1 T1 7 T1 D 
+     6           4    81.14 km   07h 01min 17s        1065           1  D 13 17 T2 12 T2 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 384 km
+  Total demand collected: 7150 kg
+  Total time: 41h 35min 54s
+  Total subroutes: 6
+
+GRASP Iteration 79: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    56.37 km   07h 55min 43s        1505           1  D 3 9 T1 4 19 T1 D 
+     2           5    59.00 km   06h 52min 00s        1393           1  D 11 14 T1 10 8 T1 D 
+     3           5    47.73 km   07h 43min 27s        1501           1  D 6 16 T2 2 15 T2 D 
+     4           4    85.16 km   07h 11min 18s        1000           1  D 20 17 T2 13 T2 D 
+     5           4    88.48 km   07h 28min 57s        1043           1  D 18 12 T2 5 T1 D 
+     6           3    43.90 km   04h 17min 47s         708           0  D 1 7 T1 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 381 km
+  Total demand collected: 7150 kg
+  Total time: 41h 29min 15s
+  Total subroutes: 5
+
+GRASP Iteration 80: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           4    47.61 km   06h 15min 12s        1175           1  D 3 6 T1 4 T1 D 
+     2           5    46.44 km   07h 02min 52s        1484           1  D 9 11 T2 20 2 T2 D 
+     3           5    72.11 km   07h 38min 13s        1418           1  D 16 18 T2 15 14 T1 D 
+     4           4    47.82 km   05h 58min 38s         983           1  D 8 19 T1 10 T1 D 
+     5           4    83.22 km   07h 53min 26s        1052           1  D 5 12 T2 13 T2 D 
+     6           4    96.24 km   07h 06min 28s        1038           1  D 17 7 T1 1 T1 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 393 km
+  Total demand collected: 7150 kg
+  Total time: 41h 54min 52s
+  Total subroutes: 6
+
+GRASP Iteration 81: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           4    44.78 km   06h 09min 33s        1175           1  D 6 3 T1 4 T1 D 
+     2           5    51.25 km   07h 14min 30s        1448           1  D 9 11 T2 20 15 T2 D 
+     3           5    71.75 km   07h 31min 29s        1420           1  D 16 18 T2 2 17 T2 D 
+     4           5    68.66 km   07h 45min 19s        1323           1  D 19 8 T1 10 7 T1 D 
+     5           4    83.82 km   07h 32min 37s        1049           1  D 14 1 T1 5 T1 D 
+     6           3    44.46 km   04h 43min 54s         735           0  D 12 13 T2 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 365 km
+  Total demand collected: 7150 kg
+  Total time: 40h 57min 25s
+  Total subroutes: 5
+
+GRASP Iteration 82: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    54.19 km   07h 48min 22s        1499           1  D 6 9 T1 4 19 T1 D 
+     2           5    62.75 km   07h 38min 29s        1472           1  D 11 14 T1 10 3 T1 D 
+     3           4    67.54 km   06h 39min 05s        1016           1  D 8 1 T1 20 T2 D 
+     4           5    55.35 km   07h 25min 41s        1441           1  D 16 18 T2 2 15 T2 D 
+     5           4    83.53 km   07h 22min 03s         985           1  D 13 17 T2 5 T1 D 
+     6           3    57.12 km   04h 35min 14s         737           0  D 12 7 T1 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 380 km
+  Total demand collected: 7150 kg
+  Total time: 41h 28min 57s
+  Total subroutes: 5
+
+GRASP Iteration 83: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    48.86 km   07h 43min 43s        1514           1  D 6 9 T1 4 10 T1 D 
+     2           5    63.63 km   07h 34min 16s        1457           1  D 11 3 T1 19 14 T1 D 
+     3           5    48.76 km   07h 46min 30s        1444           1  D 16 2 T2 15 20 T2 D 
+     4           4    75.92 km   06h 18min 50s         997           1  D 18 17 T2 13 T2 D 
+     5           4    81.37 km   07h 24min 44s        1025           1  D 5 1 T1 7 T1 D 
+     6           3    52.09 km   04h 21min 11s         713           0  D 12 8 T1 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 371 km
+  Total demand collected: 7150 kg
+  Total time: 41h 09min 16s
+  Total subroutes: 5
+
+GRASP Iteration 84: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    54.19 km   07h 48min 22s        1499           1  D 6 9 T1 4 19 T1 D 
+     2           5    59.00 km   06h 52min 00s        1393           1  D 11 14 T1 8 10 T1 D 
+     3           5    50.75 km   07h 23min 29s        1422           1  D 16 18 T2 2 20 T2 D 
+     4           4    64.68 km   07h 12min 21s        1063           1  D 3 5 T1 15 T2 D 
+     5           4    85.88 km   07h 19min 45s        1036           1  D 13 17 T2 1 T1 D 
+     6           3    57.12 km   04h 35min 14s         737           0  D 12 7 T1 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 372 km
+  Total demand collected: 7150 kg
+  Total time: 41h 11min 13s
+  Total subroutes: 5
+
+GRASP Iteration 85: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           4    44.78 km   06h 09min 33s        1175           1  D 6 3 T1 4 T1 D 
+     2           5    46.44 km   07h 02min 52s        1484           1  D 9 11 T2 20 2 T2 D 
+     3           5    69.10 km   07h 10min 11s        1346           1  D 14 8 T1 19 7 T1 D 
+     4           5    76.57 km   07h 51min 08s        1371           1  D 18 17 T2 16 13 T2 D 
+     5           4    76.88 km   07h 45min 45s        1055           1  D 5 12 T2 10 T1 D 
+     6           3    53.55 km   05h 03min 06s         719           0  D 1 15 T2 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 367 km
+  Total demand collected: 7150 kg
+  Total time: 41h 02min 37s
+  Total subroutes: 5
+
+GRASP Iteration 86: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           4    47.61 km   06h 15min 12s        1175           1  D 3 6 T1 4 T1 D 
+     2           5    46.44 km   07h 02min 52s        1484           1  D 9 11 T2 2 20 T2 D 
+     3           5    57.74 km   07h 26min 28s        1347           1  D 14 8 T1 19 10 T1 D 
+     4           5    67.73 km   07h 25min 27s        1384           1  D 18 17 T2 16 15 T2 D 
+     5           4    89.26 km   07h 58min 31s        1103           1  D 13 12 T2 1 T1 D 
+     6           3    47.30 km   04h 31min 35s         657           0  D 5 7 T1 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 356 km
+  Total demand collected: 7150 kg
+  Total time: 40h 40min 08s
+  Total subroutes: 5
+
+GRASP Iteration 87: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    54.19 km   07h 48min 22s        1499           1  D 6 9 T1 4 19 T1 D 
+     2           5    64.50 km   06h 59min 00s        1447           1  D 11 3 T1 8 14 T1 D 
+     3           5    64.82 km   07h 44min 38s        1441           1  D 16 2 T2 15 18 T2 D 
+     4           4    61.50 km   07h 08min 59s        1046           1  D 5 12 T2 20 T2 D 
+     5           4    87.88 km   07h 29min 45s        1049           1  D 10 7 T1 1 T1 D 
+     6           3    42.31 km   04h 07min 37s         668           0  D 13 17 T2 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 375 km
+  Total demand collected: 7150 kg
+  Total time: 41h 18min 24s
+  Total subroutes: 5
+
+GRASP Iteration 88: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    48.86 km   07h 43min 43s        1514           1  D 6 9 T1 10 4 T1 D 
+     2           5    57.91 km   07h 22min 49s        1401           1  D 3 14 T1 19 8 T1 D 
+     3           5    49.93 km   07h 20min 51s        1429           1  D 11 16 T2 20 15 T2 D 
+     4           4    75.08 km   06h 17min 09s         997           1  D 18 13 T2 17 T2 D 
+     5           2    58.40 km   05h 17min 48s         704           1  D 2 5 T1 D 
+     6           4   101.43 km   07h 48min 51s        1105           1  D 1 12 T2 7 T1 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 392 km
+  Total demand collected: 7150 kg
+  Total time: 41h 51min 15s
+  Total subroutes: 6
+
+GRASP Iteration 89: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    45.77 km   07h 55min 31s        1516           1  D 6 3 T1 10 4 T1 D 
+     2           5    58.15 km   06h 58min 17s        1407           1  D 11 9 T1 8 19 T1 D 
+     3           4    65.11 km   06h 48min 12s        1013           1  D 14 5 T1 20 T2 D 
+     4           5    61.90 km   07h 11min 48s        1420           1  D 18 17 T2 2 16 T2 D 
+     5           2    59.31 km   05h 08min 37s         689           1  D 15 13 T2 D 
+     6           4    88.16 km   07h 22min 18s        1105           1  D 1 7 T1 12 T2 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 378 km
+  Total demand collected: 7150 kg
+  Total time: 41h 24min 46s
+  Total subroutes: 6
+
+GRASP Iteration 90: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           4    47.56 km   06h 21min 06s        1129           1  D 3 9 T1 10 T1 D 
+     2           5    58.57 km   06h 45min 08s        1378           1  D 11 14 T1 19 8 T1 D 
+     3           5    52.76 km   07h 26min 30s        1456           1  D 6 18 T2 2 15 T2 D 
+     4           4    71.43 km   07h 10min 51s        1044           1  D 20 16 T2 13 T2 D 
+     5           2    50.50 km   04h 48min 59s         759           1  D 4 1 T1 D 
+     6           4    86.21 km   07h 25min 25s        1054           1  D 12 5 T1 7 T1 D 
+     7           2    40.99 km   02h 25min 58s         330           0  D 17 T2 D 
+
+Summary:
+  Total routes: 7
+  Total distance: 408 km
+  Total demand collected: 7150 kg
+  Total time: 42h 24min 01s
+  Total subroutes: 6
+
+GRASP Iteration 91: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    48.86 km   07h 43min 43s        1514           1  D 6 9 T1 4 10 T1 D 
+     2           5    51.82 km   07h 24min 38s        1505           1  D 3 11 T2 2 15 T2 D 
+     3           4    63.79 km   06h 20min 34s        1036           1  D 16 20 T2 17 T2 D 
+     4           5    70.89 km   07h 20min 47s        1388           1  D 14 8 T1 7 1 T1 D 
+     5           4    81.85 km   07h 02min 42s        1064           1  D 18 13 T2 12 T2 D 
+     6           3    50.56 km   05h 11min 06s         643           0  D 19 5 T1 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 368 km
+  Total demand collected: 7150 kg
+  Total time: 41h 03min 32s
+  Total subroutes: 5
+
+GRASP Iteration 92: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    48.86 km   07h 43min 43s        1514           1  D 6 9 T1 4 10 T1 D 
+     2           5    58.57 km   06h 45min 08s        1378           1  D 11 14 T1 8 19 T1 D 
+     3           4    43.69 km   06h 05min 22s        1093           1  D 16 2 T2 20 T2 D 
+     4           4    64.68 km   07h 12min 21s        1063           1  D 3 5 T1 15 T2 D 
+     5           4    77.76 km   06h 54min 30s        1065           1  D 13 12 T2 17 T2 D 
+     6           4    91.50 km   06h 57min 00s        1037           1  D 18 7 T1 1 T1 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 385 km
+  Total demand collected: 7150 kg
+  Total time: 41h 38min 07s
+  Total subroutes: 6
+
+GRASP Iteration 93: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    54.19 km   07h 48min 22s        1499           1  D 6 9 T1 4 19 T1 D 
+     2           5    47.22 km   07h 22min 26s        1486           1  D 3 11 T2 2 20 T2 D 
+     3           4    57.18 km   06h 38min 21s        1022           1  D 14 5 T1 10 T1 D 
+     4           4    79.67 km   06h 30min 20s        1024           1  D 8 1 T1 7 T1 D 
+     5           5    77.38 km   07h 49min 45s        1430           1  D 16 18 T2 17 12 T2 D 
+     6           3    48.51 km   04h 47min 00s         689           0  D 13 15 T2 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 364 km
+  Total demand collected: 7150 kg
+  Total time: 40h 56min 17s
+  Total subroutes: 5
+
+GRASP Iteration 94: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           4    47.61 km   06h 15min 12s        1175           1  D 3 6 T1 4 T1 D 
+     2           5    56.78 km   07h 38min 33s        1432           1  D 11 9 T1 10 19 T1 D 
+     3           5    56.52 km   07h 09min 02s        1399           1  D 14 8 T1 20 2 T2 D 
+     4           4    57.87 km   06h 01min 44s        1055           1  D 16 17 T2 15 T2 D 
+     5           4    88.48 km   07h 28min 57s        1043           1  D 18 12 T2 5 T1 D 
+     6           4    91.24 km   07h 31min 29s        1046           1  D 13 1 T1 7 T1 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 398 km
+  Total demand collected: 7150 kg
+  Total time: 42h 04min 59s
+  Total subroutes: 6
+
+GRASP Iteration 95: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    45.77 km   07h 55min 31s        1516           1  D 6 3 T1 10 4 T1 D 
+     2           5    66.58 km   06h 49min 10s        1413           1  D 9 14 T1 8 7 T1 D 
+     3           5    49.93 km   07h 20min 51s        1429           1  D 11 16 T2 20 15 T2 D 
+     4           4    68.54 km   07h 09min 05s        1081           1  D 19 1 T1 2 T2 D 
+     5           4    80.75 km   07h 13min 30s        1044           1  D 5 12 T2 17 T2 D 
+     6           3    43.02 km   04h 09min 02s         667           0  D 18 13 T2 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 355 km
+  Total demand collected: 7150 kg
+  Total time: 40h 37min 12s
+  Total subroutes: 5
+
+GRASP Iteration 96: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           4    47.56 km   06h 21min 06s        1129           1  D 3 9 T1 10 T1 D 
+     2           5    49.04 km   07h 16min 04s        1499           1  D 6 11 T2 2 15 T2 D 
+     3           5    69.10 km   07h 10min 11s        1346           1  D 14 8 T1 19 7 T1 D 
+     4           5    64.71 km   07h 26min 24s        1365           1  D 16 20 T2 17 18 T2 D 
+     5           4    63.81 km   07h 07min 36s        1076           1  D 5 1 T1 4 T1 D 
+     6           3    44.46 km   04h 43min 54s         735           0  D 12 13 T2 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 339 km
+  Total demand collected: 7150 kg
+  Total time: 40h 05min 18s
+  Total subroutes: 5
+
+GRASP Iteration 97: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           4    47.61 km   06h 15min 12s        1175           1  D 3 6 T1 4 T1 D 
+     2           5    46.44 km   07h 02min 52s        1484           1  D 9 11 T2 20 2 T2 D 
+     3           5    69.10 km   07h 10min 11s        1346           1  D 14 8 T1 19 7 T1 D 
+     4           5    70.16 km   07h 43min 19s        1351           1  D 18 17 T2 15 10 T1 D 
+     5           2    49.64 km   04h 46min 16s         771           1  D 16 12 T2 D 
+     6           2    57.19 km   05h 18min 22s         706           1  D 13 1 T1 D 
+     7           2    42.33 km   03h 16min 39s         317           0  D 5 T1 D 
+
+Summary:
+  Total routes: 7
+  Total distance: 382 km
+  Total demand collected: 7150 kg
+  Total time: 41h 32min 54s
+  Total subroutes: 6
+
+GRASP Iteration 98: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    45.77 km   07h 55min 31s        1516           1  D 6 3 T1 10 4 T1 D 
+     2           5    66.28 km   07h 21min 34s        1455           1  D 11 14 T1 19 9 T1 D 
+     3           5    67.49 km   07h 20min 59s        1394           1  D 8 7 T1 15 2 T2 D 
+     4           5    64.71 km   07h 26min 24s        1365           1  D 16 20 T2 17 18 T2 D 
+     5           2    52.23 km   05h 15min 27s         655           1  D 13 5 T1 D 
+     6           3    58.91 km   05h 18min 48s         765           0  D 1 12 T2 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 355 km
+  Total demand collected: 7150 kg
+  Total time: 40h 38min 46s
+  Total subroutes: 5
+
+GRASP Iteration 99: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           5    51.04 km   07h 51min 04s        1520           1  D 3 9 T1 4 10 T1 D 
+     2           5    66.18 km   07h 03min 21s        1409           1  D 6 14 T1 8 7 T1 D 
+     3           5    53.68 km   07h 01min 21s        1384           1  D 11 18 T2 20 15 T2 D 
+     4           4    74.60 km   07h 23min 12s        1068           1  D 19 1 T1 16 T2 D 
+     5           4    84.99 km   07h 01min 58s        1055           1  D 2 13 T2 17 T2 D 
+     6           3    52.15 km   05h 12min 18s         714           0  D 12 5 T1 D 
+
+Summary:
+  Total routes: 6
+  Total distance: 383 km
+  Total demand collected: 7150 kg
+  Total time: 41h 33min 16s
+  Total subroutes: 5
+
+GRASP Iteration 100: 
+========================================
+ Route       Zones    Distance        Time        Demand       Subroutes  Path
+--------------------------------------------------------------------------------
+     1           4    47.61 km   06h 15min 12s        1175           1  D 3 6 T1 4 T1 D 
+     2           5    51.04 km   07h 05min 04s        1503           1  D 9 11 T2 2 15 T2 D 
+     3           5    68.42 km   07h 14min 50s        1361           1  D 14 8 T1 10 7 T1 D 
+     4           2    50.56 km   05h 11min 06s         643           1  D 19 5 T1 D 
+     5           4    54.20 km   05h 34min 24s         991           1  D 18 17 T2 20 T2 D 
+     6           4    65.39 km   06h 56min 47s        1109           1  D 13 12 T2 16 T2 D 
+     7           2    43.57 km   03h 12min 07s         368           0  D 1 T1 D 
+
+Summary:
+  Total routes: 7
+  Total distance: 381 km
+  Total demand collected: 7150 kg
+  Total time: 41h 29min 33s
+  Total subroutes: 6
 
 Best GRASP Routes Report:
 ========================================
-Best GRASP Distance: 322.835
-Best GRASP Time: 38h 42min 40s
+Best GRASP Distance: 338
+Best GRASP Time: 40h 04min 03s
 Best GRASP Routes:
-Route: D 11 2 T1 1 16 T1 D 
-Route: D 6 13 T2 18 T2 D 
-Route: D 8 7 T1 19 14 T1 D 
-Route: D 5 3 T2 4 T2 D 
-Route: D 12 10 T1 20 17 T1 D 
-Route: D 15 9 T1 D 
+Route: D 3 9 T1 10 4 T1 D 
+Route: D 6 14 T1 19 8 T1 D 
+Route: D 16 18 T2 20 15 T2 D 
+Route: D 5 11 T2 2 T2 D 
+Route: D 12 13 T2 17 T2 D 
+Route: D 1 7 T1 D 
 
-Tiempo total de ejecución: 0.0274694 segundos
+Tiempo total de ejecución: 0 segundos
 
 =============================================
           RESUMEN GENERAL DE EJECUCIÓN
@@ -31,17 +1885,17 @@ Número total de instancias procesadas: 1
 FASE DE RECOLECCIÓN:
 ---------------------------------------------
 Vehículos promedio:                6.00
-Tiempo promedio:                   38h 36min 53s
-Demanda promedio recolectada:      6804.00 unidades
-Distancia promedio recorrida:      376.52 km
+Tiempo promedio:                   39h 47min 50s
+Demanda promedio recolectada:      7150.00 kg
+Distancia promedio recorrida:      386.49 km
 
 FASE DE TRANSPORTE:
 ---------------------------------------------
 Vehículos promedio:                2.00
-Tiempo promedio:                   1h 53min 8s
-Residuos promedio transportados:   6804.00 unidades
+Tiempo promedio:                   01h 53min 08s
+Residuos promedio transportados:   7150.00 unidades
 
 GLOBAL:
 ---------------------------------------------
-Tiempo promedio de ejecución:     0.0275 segundos
+Tiempo promedio de ejecución:     0.0294 segundos
 =============================================

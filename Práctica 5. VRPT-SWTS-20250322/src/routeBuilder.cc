@@ -28,8 +28,13 @@ std::string RouteBuilder::format_time(double minutes) const {
   int hours = static_cast<int>(minutes) / 60;
   int mins = static_cast<int>(minutes) % 60;
   int secs = static_cast<int>(minutes * 60) % 60;
-  return std::to_string(hours) + "h " + std::to_string(mins) + "min " +
-         std::to_string(secs) + "s";
+
+  // Format the time string 00h 00min 00s
+  std::ostringstream oss;
+  oss << std::setw(2) << std::setfill('0') << hours << "h "
+      << std::setw(2) << std::setfill('0') << mins << "min "
+      << std::setw(2) << std::setfill('0') << secs << "s";
+  return oss.str();
 }
 
 void RouteBuilder::endOfRoute(Route& current_route,
