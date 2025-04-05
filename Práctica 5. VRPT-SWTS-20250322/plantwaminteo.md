@@ -24,6 +24,8 @@ Problema tiene 2 fases
   ```ejemplo
   CVP1 [void|0|5|9|TR1|2|tr2|0]
   ```
+
+  GRASP  LNR elige de los N nodso mas cercano (Hacer voraz, pero en vez de elegir el mas cercano elige de manera aleatoria los N vecinos más cercamos del vertor LNR de tamaño 2, y construye el camno en el vector de solucion.)
 2. Trasnporte
   * Una vez se llenan las zonas de trnasfer se llevan al vertederos
 
@@ -33,3 +35,34 @@ Problema tiene 2 fases
 Detalles de implpementacion y tablas con los detalles
 
 Voraz una vez GRASP varias veces y comentarlas
+
+Multiarranqeu 
+
+best_solve
+while (itar <= N>) {
+  solve <- grasp.construction(),
+  s' <- Random VND(S),
+  update(best_solve),
+
+  if((no_mejora >= 100) {
+    break
+  })
+}
+
+/*
+tenemos 5 busqeudas diferentes
+  Vartos indice.size = 5 todas a true
+Random_VMD {
+  Rand number of vertos
+  
+  buscamos vecina y compobamos si es mejorq eu la qeu tengo
+  index_of_choice = false
+
+  elegimos otro ondeic
+  si mejora el optiomo local sesactivo el nuevo y reactivo todo lo que esta a cero ecepto el nuevo elelemto optimo local
+  si la opcion elegida no es optima desactivamos esa opcion.
+
+  en el momento que no se pueda mejorar mas // todo el vector = false return solution
+}
+
+ Generar con grasp y mejorar 

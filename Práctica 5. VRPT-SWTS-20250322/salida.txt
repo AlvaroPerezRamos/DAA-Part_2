@@ -1,5 +1,9 @@
 
 ========================================
+          PROYECTO DAA - PRÁCTICA 5
+========================================
+
+========================================
 
 Processing file: Instances/instance12.txt
 ========================================
@@ -18,114 +22,40 @@ Total number of zones: 20
 Total number of Subroutes expected: 8
 ========================================
 
-=== Collection Vehicle Routes Report ===
-
-Configuration:
-  Zones: 20
-  Collection Vehicles: 12
-  Vehicle Capacity: 900 kg
-  Max Route Duration: 8 hours
-  Vehicle Speed: 30 km/h
-
- Route     Zones    Distance      Time      Demand   Subroutes  Path
-----------------------------------------------------------------------
-     1         5       56.73  7h 41min        1369           1  D 18 6 T1 14 1 T1 D 
-     2         4       39.15  6h 30min        1121           1  D 7 13 T2 11 T2 D 
-     3         5       49.79  7h 22min        1275           1  D 9 2 T1 3 10 T1 D 
-     4         5       68.79   7h 6min        1335           1  D 5 19 T2 4 16 T1 D 
-     5         4       71.07  7h 25min        1073           1  D 15 8 T1 12 T1 D 
-     6         3       49.76  4h 51min         690           0  D 17 20 T1 D 
+========================================
+Collection Routes Report:
 
 Summary:
   Total routes: 6
-  Total distance: 335 km
+  Total distance: 335.286 km
   Total demand collected: 6863 kg
-  Total time: 40h 57min
+  Total time: 40h 57min 34s
   Total subroutes: 5
 
-=== Transport Vehicle Routes Report ===
-
-Configuration:
-  Transport Vehicles: 12
-  Vehicle Capacity: 5100 kg
-  Max Route Duration: 8 hours
-  Vehicle Speed: 30 km/h
-
- RouteSWTS Visits    Distance      Time       Waste  Path
-------------------------------------------------------------
-     1         1       28.28  0h 56min        1763  L T2 L 
-     2         2       56.57  1h 53min        5100  L T1 L T1 L 
+========================================
+Transport Routes Report:
 
 Summary:
   Total routes: 2
-  Total distance: 85 km
+  Total distance: 84.8528 km
   Total waste transported: 6863 kg
-  Total time: 2h 49min
+  Total time: 2h 49min 42s
   Total SWTS visits: 3
 
+=== GRASP Routes Report ===
+
+
+Best GRASP Routes Report:
 ========================================
-
-Processing file: Instances/instance123.txt
-========================================
-
-=== Demand Report ===
-Max capacity: 900 kg
-Demand per zone:
-Zone 01: 368 kg | Zone 02: 387 kg | Zone 03: 395 kg | Zone 04: 391 kg
-Zone 05: 317 kg | Zone 06: 389 kg | Zone 07: 340 kg | Zone 08: 316 kg
-Zone 09: 393 kg | Zone 10: 341 kg | Zone 11: 372 kg | Zone 12: 397 kg
-Zone 13: 338 kg | Zone 14: 364 kg | Zone 15: 351 kg | Zone 16: 374 kg
-Zone 17: 330 kg | Zone 18: 329 kg | Zone 19: 326 kg | Zone 20: 332 kg
-========================================
-Total demand: 7150 kg
-Total number of zones: 20
-Total number of Subroutes expected: 8
-========================================
-
-=== Collection Vehicle Routes Report ===
-
-Configuration:
-  Zones: 20
-  Collection Vehicles: 12
-  Vehicle Capacity: 900 kg
-  Max Route Duration: 8 hours
-  Vehicle Speed: 30 km/h
-
- Route     Zones    Distance      Time      Demand   Subroutes  Path
-----------------------------------------------------------------------
-     1         5       45.77  7h 55min        1516           1  D 6 3 T1 10 4 T1 D 
-     2         5       56.57   7h 2min        1399           1  D 9 14 T1 19 8 T1 D 
-     3         5       45.12   7h 9min        1465           1  D 11 16 T2 2 20 T2 D 
-     4         4       55.39  5h 29min        1010           1  D 18 17 T2 15 T2 D 
-     5         4       81.37  7h 24min        1025           1  D 5 1 T1 7 T1 D 
-     6         3       45.69  4h 46min         735           0  D 13 12 T2 D 
-
-Summary:
-  Total routes: 6
-  Total distance: 330 km
-  Total demand collected: 7150 kg
-  Total time: 39h 47min
-  Total subroutes: 5
-
-=== Transport Vehicle Routes Report ===
-
-Configuration:
-  Transport Vehicles: 12
-  Vehicle Capacity: 5100 kg
-  Max Route Duration: 8 hours
-  Vehicle Speed: 30 km/h
-
- RouteSWTS Visits    Distance      Time       Waste  Path
-------------------------------------------------------------
-     1         1       28.28  0h 56min        3940  L T1 L 
-     2         1       28.28  0h 56min        3210  L T2 L 
-
-Summary:
-  Total routes: 2
-  Total distance: 57 km
-  Total waste transported: 7150 kg
-  Total time: 1h 53min
-  Total SWTS visits: 2
+Best GRASP Distance: 322.487
+Best GRASP Time: 40h 31min 58s
+Best GRASP Routes:
+Route: D 18 15 T1 14 T1 D 
+Route: D 1 9 T1 2 3 T1 D 
+Route: D 7 13 T2 11 T2 D 
+Route: D 6 8 T1 10 16 T1 D 
+Route: D 19 17 T2 4 5 T2 D 
+Route: D 12 20 T1 D 
 
 ========================================
 
@@ -146,50 +76,40 @@ Total number of zones: 20
 Total number of Subroutes expected: 8
 ========================================
 
-=== Collection Vehicle Routes Report ===
-
-Configuration:
-  Zones: 20
-  Collection Vehicles: 12
-  Vehicle Capacity: 900 kg
-  Max Route Duration: 8 hours
-  Vehicle Speed: 30 km/h
-
- Route     Zones    Distance      Time      Demand   Subroutes  Path
-----------------------------------------------------------------------
-     1         4       43.07  6h 28min        1026           1  D 19 5 T1 17 T1 D 
-     2         4       41.83  6h 28min         991           1  D 13 8 T1 20 T1 D 
-     3         5       54.02  7h 27min        1367           1  D 11 15 T2 16 1 T2 D 
-     4         5       56.16  7h 51min        1405           1  D 2 4 T2 3 12 T1 D 
-     5         4       51.94  5h 46min        1087           1  D 6 9 T1 14 T1 D 
-     6         4       85.05  6h 37min        1137           1  D 18 7 T2 10 T1 D 
+========================================
+Collection Routes Report:
 
 Summary:
   Total routes: 6
-  Total distance: 332 km
+  Total distance: 332.065 km
   Total demand collected: 7013 kg
-  Total time: 40h 39min
+  Total time: 40h 39min 7s
   Total subroutes: 6
 
-=== Transport Vehicle Routes Report ===
-
-Configuration:
-  Transport Vehicles: 12
-  Vehicle Capacity: 5100 kg
-  Max Route Duration: 8 hours
-  Vehicle Speed: 30 km/h
-
- RouteSWTS Visits    Distance      Time       Waste  Path
-------------------------------------------------------------
-     1         1       28.28  0h 56min        4212  L T1 L 
-     2         1       28.28  0h 56min        2801  L T2 L 
+========================================
+Transport Routes Report:
 
 Summary:
   Total routes: 2
-  Total distance: 57 km
+  Total distance: 56.5685 km
   Total waste transported: 7013 kg
-  Total time: 1h 53min
+  Total time: 1h 53min 8s
   Total SWTS visits: 2
+
+=== GRASP Routes Report ===
+
+
+Best GRASP Routes Report:
+========================================
+Best GRASP Distance: 315.837
+Best GRASP Time: 40h 6min 40s
+Best GRASP Routes:
+Route: D 19 5 T1 20 T1 D 
+Route: D 13 14 T1 12 17 T1 D 
+Route: D 11 15 T2 16 1 T2 D 
+Route: D 8 6 T1 3 T1 D 
+Route: D 4 2 T2 7 18 T2 D 
+Route: D 10 9 T1 D 
 
 ========================================
 
@@ -210,50 +130,40 @@ Total number of zones: 20
 Total number of Subroutes expected: 8
 ========================================
 
-=== Collection Vehicle Routes Report ===
-
-Configuration:
-  Zones: 20
-  Collection Vehicles: 12
-  Vehicle Capacity: 900 kg
-  Max Route Duration: 8 hours
-  Vehicle Speed: 30 km/h
-
- Route     Zones    Distance      Time      Demand   Subroutes  Path
-----------------------------------------------------------------------
-     1         5       44.91  7h 12min        1324           1  D 4 10 T2 6 13 T2 D 
-     2         5       45.32  7h 56min        1448           1  D 14 16 T1 3 20 T1 D 
-     3         5       68.35  7h 55min        1550           1  D 7 19 T1 18 11 T1 D 
-     4         5       57.93  7h 15min        1446           1  D 17 8 T2 15 9 T2 D 
-     5         4       85.83   7h 5min        1038           1  D 12 2 T2 5 T2 D 
-     6         2       43.92  2h 37min         359           0  D 1 T1 D 
+========================================
+Collection Routes Report:
 
 Summary:
   Total routes: 6
-  Total distance: 346 km
+  Total distance: 346.245 km
   Total demand collected: 7165 kg
-  Total time: 40h 4min
+  Total time: 40h 4min 29s
   Total subroutes: 5
 
-=== Transport Vehicle Routes Report ===
-
-Configuration:
-  Transport Vehicles: 12
-  Vehicle Capacity: 5100 kg
-  Max Route Duration: 8 hours
-  Vehicle Speed: 30 km/h
-
- RouteSWTS Visits    Distance      Time       Waste  Path
-------------------------------------------------------------
-     1         1       28.28  0h 56min        3808  L T2 L 
-     2         1       28.28  0h 56min        3357  L T1 L 
+========================================
+Transport Routes Report:
 
 Summary:
   Total routes: 2
-  Total distance: 57 km
+  Total distance: 56.5685 km
   Total waste transported: 7165 kg
-  Total time: 1h 53min
+  Total time: 1h 53min 8s
   Total SWTS visits: 2
+
+=== GRASP Routes Report ===
+
+
+Best GRASP Routes Report:
+========================================
+Best GRASP Distance: 322.535
+Best GRASP Time: 39h 17min 4s
+Best GRASP Routes:
+Route: D 10 9 T2 6 15 T2 D 
+Route: D 4 7 T1 20 3 T1 D 
+Route: D 14 19 T1 18 T1 D 
+Route: D 17 8 T2 13 12 T2 D 
+Route: D 16 1 T1 11 T1 D 
+Route: D 2 5 T2 D 
 
 ========================================
 
@@ -274,50 +184,39 @@ Total number of zones: 20
 Total number of Subroutes expected: 8
 ========================================
 
-=== Collection Vehicle Routes Report ===
-
-Configuration:
-  Zones: 20
-  Collection Vehicles: 12
-  Vehicle Capacity: 900 kg
-  Max Route Duration: 8 hours
-  Vehicle Speed: 30 km/h
-
- Route     Zones    Distance      Time      Demand   Subroutes  Path
-----------------------------------------------------------------------
-     1         4       35.58  6h 18min        1075           1  D 11 19 T2 14 T2 D 
-     2         5       52.58  7h 15min        1436           1  D 15 8 T1 3 9 T1 D 
-     3         5       54.53  6h 52min        1350           1  D 1 20 T1 13 17 T2 D 
-     4         5       67.16  7h 57min        1448           1  D 18 5 T1 2 6 T2 D 
-     5         4       53.90  6h 50min        1146           1  D 10 12 T2 4 T2 D 
-     6         3       28.69   4h 3min         683           0  D 7 16 T2 D 
+========================================
+Collection Routes Report:
 
 Summary:
   Total routes: 6
-  Total distance: 292 km
+  Total distance: 292.436 km
   Total demand collected: 7138 kg
-  Total time: 39h 16min
+  Total time: 39h 16min 52s
   Total subroutes: 5
 
-=== Transport Vehicle Routes Report ===
-
-Configuration:
-  Transport Vehicles: 12
-  Vehicle Capacity: 5100 kg
-  Max Route Duration: 8 hours
-  Vehicle Speed: 30 km/h
-
- RouteSWTS Visits    Distance      Time       Waste  Path
-------------------------------------------------------------
-     1         1       28.28  0h 56min        4318  L T2 L 
-     2         1       28.28  0h 56min        2820  L T1 L 
+========================================
+Transport Routes Report:
 
 Summary:
   Total routes: 2
-  Total distance: 57 km
+  Total distance: 56.5685 km
   Total waste transported: 7138 kg
-  Total time: 1h 53min
+  Total time: 1h 53min 8s
   Total SWTS visits: 2
+
+=== GRASP Routes Report ===
+
+
+Best GRASP Routes Report:
+========================================
+Best GRASP Distance: 263.291
+Best GRASP Time: 38h 18min 34s
+Best GRASP Routes:
+Route: D 11 19 T2 4 7 T2 D 
+Route: D 15 10 T1 3 1 T1 D 
+Route: D 20 8 T1 13 17 T2 D 
+Route: D 18 12 T2 14 16 T2 D 
+Route: D 5 6 T2 9 2 T2 D 
 
 ========================================
 
@@ -338,50 +237,40 @@ Total number of zones: 20
 Total number of Subroutes expected: 8
 ========================================
 
-=== Collection Vehicle Routes Report ===
-
-Configuration:
-  Zones: 20
-  Collection Vehicles: 12
-  Vehicle Capacity: 900 kg
-  Max Route Duration: 8 hours
-  Vehicle Speed: 30 km/h
-
- Route     Zones    Distance      Time      Demand   Subroutes  Path
-----------------------------------------------------------------------
-     1         5       47.19  6h 50min        1344           1  D 20 18 T1 9 11 T1 D 
-     2         5       53.90   7h 8min        1473           1  D 19 14 T1 17 3 T2 D 
-     3         5       63.85  7h 57min        1403           1  D 2 16 T2 6 5 T2 D 
-     4         5       87.41  7h 51min        1346           1  D 13 1 T2 12 15 T1 D 
-     5         4       74.29  7h 54min         933           1  D 7 4 T1 10 T1 D 
-     6         2       40.27  2h 28min         335           0  D 8 T1 D 
+========================================
+Collection Routes Report:
 
 Summary:
   Total routes: 6
-  Total distance: 367 km
+  Total distance: 366.914 km
   Total demand collected: 6834 kg
-  Total time: 40h 11min
+  Total time: 40h 11min 49s
   Total subroutes: 5
 
-=== Transport Vehicle Routes Report ===
-
-Configuration:
-  Transport Vehicles: 12
-  Vehicle Capacity: 5100 kg
-  Max Route Duration: 8 hours
-  Vehicle Speed: 30 km/h
-
- RouteSWTS Visits    Distance      Time       Waste  Path
-------------------------------------------------------------
-     1         1       28.28  0h 56min        4049  L T1 L 
-     2         1       28.28  0h 56min        2785  L T2 L 
+========================================
+Transport Routes Report:
 
 Summary:
   Total routes: 2
-  Total distance: 57 km
+  Total distance: 56.5685 km
   Total waste transported: 6834 kg
-  Total time: 1h 53min
+  Total time: 1h 53min 8s
   Total SWTS visits: 2
+
+=== GRASP Routes Report ===
+
+
+Best GRASP Routes Report:
+========================================
+Best GRASP Distance: 354.205
+Best GRASP Time: 39h 46min 24s
+Best GRASP Routes:
+Route: D 19 9 T1 11 17 T1 D 
+Route: D 20 14 T1 10 8 T1 D 
+Route: D 16 2 T2 6 5 T2 D 
+Route: D 13 1 T2 12 15 T1 D 
+Route: D 3 18 T1 D 
+Route: D 4 7 T1 D 
 
 ========================================
 
@@ -402,50 +291,40 @@ Total number of zones: 20
 Total number of Subroutes expected: 8
 ========================================
 
-=== Collection Vehicle Routes Report ===
-
-Configuration:
-  Zones: 20
-  Collection Vehicles: 12
-  Vehicle Capacity: 900 kg
-  Max Route Duration: 8 hours
-  Vehicle Speed: 30 km/h
-
- Route     Zones    Distance      Time      Demand   Subroutes  Path
-----------------------------------------------------------------------
-     1         4       37.03  6h 18min        1081           1  D 14 18 T2 19 T2 D 
-     2         5       45.08  7h 38min        1326           1  D 7 10 T1 4 6 T1 D 
-     3         5       48.27  7h 30min        1476           1  D 11 2 T2 20 9 T2 D 
-     4         5       55.42  7h 19min        1332           1  D 5 15 T2 1 13 T1 D 
-     5         4       55.17   7h 0min        1004           1  D 3 16 T1 17 T1 D 
-     6         3       58.38  5h 21min         642           0  D 8 12 T1 D 
+========================================
+Collection Routes Report:
 
 Summary:
   Total routes: 6
-  Total distance: 299 km
+  Total distance: 299.352 km
   Total demand collected: 6861 kg
-  Total time: 41h 8min
+  Total time: 41h 8min 42s
   Total subroutes: 5
 
-=== Transport Vehicle Routes Report ===
-
-Configuration:
-  Transport Vehicles: 12
-  Vehicle Capacity: 5100 kg
-  Max Route Duration: 8 hours
-  Vehicle Speed: 30 km/h
-
- RouteSWTS Visits    Distance      Time       Waste  Path
-------------------------------------------------------------
-     1         1       28.28  0h 56min        3230  L T2 L 
-     2         1       28.28  0h 56min        3631  L T1 L 
+========================================
+Transport Routes Report:
 
 Summary:
   Total routes: 2
-  Total distance: 57 km
+  Total distance: 56.5685 km
   Total waste transported: 6861 kg
-  Total time: 1h 53min
+  Total time: 1h 53min 8s
   Total SWTS visits: 2
+
+=== GRASP Routes Report ===
+
+
+Best GRASP Routes Report:
+========================================
+Best GRASP Distance: 296.602
+Best GRASP Time: 41h 3min 12s
+Best GRASP Routes:
+Route: D 18 14 T1 6 T1 D 
+Route: D 11 2 T2 20 9 T2 D 
+Route: D 7 3 T1 17 4 T1 D 
+Route: D 10 16 T1 1 13 T1 D 
+Route: D 15 5 T2 19 T2 D 
+Route: D 8 12 T1 D 
 
 ========================================
 
@@ -466,50 +345,40 @@ Total number of zones: 20
 Total number of Subroutes expected: 8
 ========================================
 
-=== Collection Vehicle Routes Report ===
-
-Configuration:
-  Zones: 20
-  Collection Vehicles: 12
-  Vehicle Capacity: 900 kg
-  Max Route Duration: 8 hours
-  Vehicle Speed: 30 km/h
-
- Route     Zones    Distance      Time      Demand   Subroutes  Path
-----------------------------------------------------------------------
-     1         5       46.79  7h 31min        1505           1  D 11 1 T2 5 8 T2 D 
-     2         5       36.41  6h 50min        1412           1  D 19 3 T1 18 4 T1 D 
-     3         4       47.59  6h 44min         987           1  D 16 9 T2 6 T2 D 
-     4         5       43.17  6h 38min        1450           1  D 20 14 T1 17 13 T1 D 
-     5         5       66.40  7h 59min        1408           1  D 2 7 T1 15 12 T2 D 
-     6         2       30.07  2h 25min         343           0  D 10 T2 D 
+========================================
+Collection Routes Report:
 
 Summary:
   Total routes: 6
-  Total distance: 270 km
+  Total distance: 270.429 km
   Total demand collected: 7105 kg
-  Total time: 38h 9min
+  Total time: 38h 9min 51s
   Total subroutes: 5
 
-=== Transport Vehicle Routes Report ===
-
-Configuration:
-  Transport Vehicles: 12
-  Vehicle Capacity: 5100 kg
-  Max Route Duration: 8 hours
-  Vehicle Speed: 30 km/h
-
- RouteSWTS Visits    Distance      Time       Waste  Path
-------------------------------------------------------------
-     1         1       28.28  0h 56min        3534  L T2 L 
-     2         1       28.28  0h 56min        3571  L T1 L 
+========================================
+Transport Routes Report:
 
 Summary:
   Total routes: 2
-  Total distance: 57 km
+  Total distance: 56.5685 km
   Total waste transported: 7105 kg
-  Total time: 1h 53min
+  Total time: 1h 53min 8s
   Total SWTS visits: 2
+
+=== GRASP Routes Report ===
+
+
+Best GRASP Routes Report:
+========================================
+Best GRASP Distance: 268.128
+Best GRASP Time: 38h 5min 15s
+Best GRASP Routes:
+Route: D 11 20 T1 4 18 T1 D 
+Route: D 19 3 T1 13 17 T1 D 
+Route: D 1 9 T2 6 T2 D 
+Route: D 16 10 T2 5 8 T2 D 
+Route: D 14 15 T1 12 T2 D 
+Route: D 7 2 T1 D 
 
 ========================================
 
@@ -530,51 +399,40 @@ Total number of zones: 20
 Total number of Subroutes expected: 8
 ========================================
 
-=== Collection Vehicle Routes Report ===
-
-Configuration:
-  Zones: 20
-  Collection Vehicles: 12
-  Vehicle Capacity: 900 kg
-  Max Route Duration: 8 hours
-  Vehicle Speed: 30 km/h
-
- Route     Zones    Distance      Time      Demand   Subroutes  Path
-----------------------------------------------------------------------
-     1         4       35.37   6h 5min         992           1  D 5 18 T2 17 T2 D 
-     2         4       42.86  6h 22min        1034           1  D 16 13 T2 8 T2 D 
-     3         4       50.22  6h 37min        1020           1  D 3 1 T1 7 T1 D 
-     4         5       64.36  7h 25min        1335           1  D 6 14 T1 9 19 T2 D 
-     5         4       64.27  6h 38min        1012           1  D 12 11 T2 20 T2 D 
-     6         4       74.75  6h 43min        1038           1  D 4 10 T1 2 T1 D 
-     7         2       42.57  2h 52min         380           0  D 15 T1 D 
+========================================
+Collection Routes Report:
 
 Summary:
   Total routes: 7
-  Total distance: 374 km
+  Total distance: 374.409 km
   Total demand collected: 6811 kg
-  Total time: 42h 45min
+  Total time: 42h 45min 49s
   Total subroutes: 6
 
-=== Transport Vehicle Routes Report ===
-
-Configuration:
-  Transport Vehicles: 12
-  Vehicle Capacity: 5100 kg
-  Max Route Duration: 8 hours
-  Vehicle Speed: 30 km/h
-
- RouteSWTS Visits    Distance      Time       Waste  Path
-------------------------------------------------------------
-     1         1       28.28  0h 56min        3684  L T2 L 
-     2         1       28.28  0h 56min        3127  L T1 L 
+========================================
+Transport Routes Report:
 
 Summary:
   Total routes: 2
-  Total distance: 57 km
+  Total distance: 56.5685 km
   Total waste transported: 6811 kg
-  Total time: 1h 53min
+  Total time: 1h 53min 8s
   Total SWTS visits: 2
+
+=== GRASP Routes Report ===
+
+
+Best GRASP Routes Report:
+========================================
+Best GRASP Distance: 335.488
+Best GRASP Time: 41h 27min 58s
+Best GRASP Routes:
+Route: D 5 18 T2 17 19 T2 D 
+Route: D 3 1 T1 7 T1 D 
+Route: D 16 13 T2 11 12 T2 D 
+Route: D 6 4 T1 9 T1 D 
+Route: D 14 10 T1 2 15 T1 D 
+Route: D 20 8 T2 D 
 
 ========================================
 
@@ -595,50 +453,40 @@ Total number of zones: 20
 Total number of Subroutes expected: 8
 ========================================
 
-=== Collection Vehicle Routes Report ===
-
-Configuration:
-  Zones: 20
-  Collection Vehicles: 12
-  Vehicle Capacity: 900 kg
-  Max Route Duration: 8 hours
-  Vehicle Speed: 30 km/h
-
- Route     Zones    Distance      Time      Demand   Subroutes  Path
-----------------------------------------------------------------------
-     1         4       45.06  6h 14min        1004           1  D 6 13 T2 4 T2 D 
-     2         5       45.23  6h 47min        1353           1  D 11 2 T1 1 14 T1 D 
-     3         5       48.29  7h 32min        1360           1  D 8 7 T1 16 19 T1 D 
-     4         4       56.22  6h 24min        1074           1  D 3 5 T2 18 T2 D 
-     5         5       78.57  7h 35min        1289           1  D 12 10 T1 20 15 T1 D 
-     6         3       46.58   4h 3min         724           0  D 17 9 T1 D 
+========================================
+Collection Routes Report:
 
 Summary:
   Total routes: 6
-  Total distance: 320 km
+  Total distance: 319.95 km
   Total demand collected: 6804 kg
-  Total time: 38h 36min
+  Total time: 38h 36min 53s
   Total subroutes: 5
 
-=== Transport Vehicle Routes Report ===
-
-Configuration:
-  Transport Vehicles: 12
-  Vehicle Capacity: 5100 kg
-  Max Route Duration: 8 hours
-  Vehicle Speed: 30 km/h
-
- RouteSWTS Visits    Distance      Time       Waste  Path
-------------------------------------------------------------
-     1         1       28.28  0h 56min        4726  L T1 L 
-     2         1       28.28  0h 56min        2078  L T2 L 
+========================================
+Transport Routes Report:
 
 Summary:
   Total routes: 2
-  Total distance: 57 km
+  Total distance: 56.5685 km
   Total waste transported: 6804 kg
-  Total time: 1h 53min
+  Total time: 1h 53min 8s
   Total SWTS visits: 2
+
+=== GRASP Routes Report ===
+
+
+Best GRASP Routes Report:
+========================================
+Best GRASP Distance: 319.307
+Best GRASP Time: 38h 35min 36s
+Best GRASP Routes:
+Route: D 6 13 T2 18 T2 D 
+Route: D 11 7 T1 1 14 T1 D 
+Route: D 8 2 T1 19 16 T1 D 
+Route: D 5 3 T2 4 T2 D 
+Route: D 12 10 T1 15 20 T1 D 
+Route: D 17 9 T1 D 
 
 ========================================
 
@@ -659,50 +507,40 @@ Total number of zones: 20
 Total number of Subroutes expected: 8
 ========================================
 
-=== Collection Vehicle Routes Report ===
-
-Configuration:
-  Zones: 20
-  Collection Vehicles: 12
-  Vehicle Capacity: 900 kg
-  Max Route Duration: 8 hours
-  Vehicle Speed: 30 km/h
-
- Route     Zones    Distance      Time      Demand   Subroutes  Path
-----------------------------------------------------------------------
-     1         5       45.77  7h 55min        1516           1  D 6 3 T1 10 4 T1 D 
-     2         5       56.57   7h 2min        1399           1  D 9 14 T1 19 8 T1 D 
-     3         5       45.12   7h 9min        1465           1  D 11 16 T2 2 20 T2 D 
-     4         4       55.39  5h 29min        1010           1  D 18 17 T2 15 T2 D 
-     5         4       81.37  7h 24min        1025           1  D 5 1 T1 7 T1 D 
-     6         3       45.69  4h 46min         735           0  D 13 12 T2 D 
+========================================
+Collection Routes Report:
 
 Summary:
   Total routes: 6
-  Total distance: 330 km
+  Total distance: 329.919 km
   Total demand collected: 7150 kg
-  Total time: 39h 47min
+  Total time: 39h 47min 50s
   Total subroutes: 5
 
-=== Transport Vehicle Routes Report ===
-
-Configuration:
-  Transport Vehicles: 12
-  Vehicle Capacity: 5100 kg
-  Max Route Duration: 8 hours
-  Vehicle Speed: 30 km/h
-
- RouteSWTS Visits    Distance      Time       Waste  Path
-------------------------------------------------------------
-     1         1       28.28  0h 56min        3940  L T1 L 
-     2         1       28.28  0h 56min        3210  L T2 L 
+========================================
+Transport Routes Report:
 
 Summary:
   Total routes: 2
-  Total distance: 57 km
+  Total distance: 56.5685 km
   Total waste transported: 7150 kg
-  Total time: 1h 53min
+  Total time: 1h 53min 8s
   Total SWTS visits: 2
+
+=== GRASP Routes Report ===
+
+
+Best GRASP Routes Report:
+========================================
+Best GRASP Distance: 334.954
+Best GRASP Time: 39h 57min 54s
+Best GRASP Routes:
+Route: D 6 3 T1 4 T1 D 
+Route: D 9 11 T2 2 20 T2 D 
+Route: D 14 19 T1 10 8 T1 D 
+Route: D 16 17 T2 18 13 T2 D 
+Route: D 5 12 T2 15 T2 D 
+Route: D 1 7 T1 D 
 
 ========================================
 
@@ -723,114 +561,40 @@ Total number of zones: 20
 Total number of Subroutes expected: 8
 ========================================
 
-=== Collection Vehicle Routes Report ===
-
-Configuration:
-  Zones: 20
-  Collection Vehicles: 12
-  Vehicle Capacity: 900 kg
-  Max Route Duration: 8 hours
-  Vehicle Speed: 30 km/h
-
- Route     Zones    Distance      Time      Demand   Subroutes  Path
-----------------------------------------------------------------------
-     1         4       38.60  6h 15min        1147           1  D 12 3 T2 9 T2 D 
-     2         5       59.96  6h 53min        1379           1  D 2 1 T2 7 18 T2 D 
-     3         4       52.07  6h 55min        1067           1  D 14 13 T2 11 T1 D 
-     4         4       68.14  6h 58min         974           1  D 17 19 T2 5 T2 D 
-     5         5       70.77  7h 44min        1435           1  D 20 4 T1 15 6 T1 D 
-     6         4       88.40  7h 13min        1000           1  D 8 16 T2 10 T1 D 
+========================================
+Collection Routes Report:
 
 Summary:
   Total routes: 6
-  Total distance: 378 km
+  Total distance: 377.941 km
   Total demand collected: 7002 kg
-  Total time: 42h 0min
+  Total time: 42h 0min 52s
   Total subroutes: 6
 
-=== Transport Vehicle Routes Report ===
-
-Configuration:
-  Transport Vehicles: 12
-  Vehicle Capacity: 5100 kg
-  Max Route Duration: 8 hours
-  Vehicle Speed: 30 km/h
-
- RouteSWTS Visits    Distance      Time       Waste  Path
-------------------------------------------------------------
-     1         1       28.28  0h 56min        4850  L T2 L 
-     2         1       28.28  0h 56min        2152  L T1 L 
+========================================
+Transport Routes Report:
 
 Summary:
   Total routes: 2
-  Total distance: 57 km
+  Total distance: 56.5685 km
   Total waste transported: 7002 kg
-  Total time: 1h 53min
+  Total time: 1h 53min 8s
   Total SWTS visits: 2
 
+=== GRASP Routes Report ===
+
+
+Best GRASP Routes Report:
 ========================================
-
-Processing file: Instances/Explicación instance1.txt
-========================================
-
-=== Demand Report ===
-Max capacity: 900 kg
-Demand per zone:
-Zone 01: 368 kg | Zone 02: 387 kg | Zone 03: 395 kg | Zone 04: 391 kg
-Zone 05: 317 kg | Zone 06: 389 kg | Zone 07: 340 kg | Zone 08: 316 kg
-Zone 09: 393 kg | Zone 10: 341 kg | Zone 11: 372 kg | Zone 12: 397 kg
-Zone 13: 338 kg | Zone 14: 364 kg | Zone 15: 351 kg | Zone 16: 374 kg
-Zone 17: 330 kg | Zone 18: 329 kg | Zone 19: 326 kg | Zone 20: 332 kg
-========================================
-Total demand: 7150 kg
-Total number of zones: 20
-Total number of Subroutes expected: 8
-========================================
-
-=== Collection Vehicle Routes Report ===
-
-Configuration:
-  Zones: 20
-  Collection Vehicles: 12
-  Vehicle Capacity: 900 kg
-  Max Route Duration: 8 hours
-  Vehicle Speed: 30 km/h
-
- Route     Zones    Distance      Time      Demand   Subroutes  Path
-----------------------------------------------------------------------
-     1         5       45.77  7h 55min        1516           1  D 6 3 T1 10 4 T1 D 
-     2         5       56.57   7h 2min        1399           1  D 9 14 T1 19 8 T1 D 
-     3         5       45.12   7h 9min        1465           1  D 11 16 T2 2 20 T2 D 
-     4         4       55.39  5h 29min        1010           1  D 18 17 T2 15 T2 D 
-     5         4       81.37  7h 24min        1025           1  D 5 1 T1 7 T1 D 
-     6         3       45.69  4h 46min         735           0  D 13 12 T2 D 
-
-Summary:
-  Total routes: 6
-  Total distance: 330 km
-  Total demand collected: 7150 kg
-  Total time: 39h 47min
-  Total subroutes: 5
-
-=== Transport Vehicle Routes Report ===
-
-Configuration:
-  Transport Vehicles: 12
-  Vehicle Capacity: 5100 kg
-  Max Route Duration: 8 hours
-  Vehicle Speed: 30 km/h
-
- RouteSWTS Visits    Distance      Time       Waste  Path
-------------------------------------------------------------
-     1         1       28.28  0h 56min        3940  L T1 L 
-     2         1       28.28  0h 56min        3210  L T2 L 
-
-Summary:
-  Total routes: 2
-  Total distance: 57 km
-  Total waste transported: 7150 kg
-  Total time: 1h 53min
-  Total SWTS visits: 2
+Best GRASP Distance: 348.624
+Best GRASP Time: 41h 2min 14s
+Best GRASP Routes:
+Route: D 12 2 T2 7 1 T2 D 
+Route: D 3 14 T1 20 4 T1 D 
+Route: D 19 18 T2 9 13 T2 D 
+Route: D 17 5 T2 11 T1 D 
+Route: D 15 6 T1 10 T1 D 
+Route: D 8 16 T2 D 
 
 ========================================
 
@@ -851,50 +615,40 @@ Total number of zones: 20
 Total number of Subroutes expected: 8
 ========================================
 
-=== Collection Vehicle Routes Report ===
-
-Configuration:
-  Zones: 20
-  Collection Vehicles: 12
-  Vehicle Capacity: 900 kg
-  Max Route Duration: 8 hours
-  Vehicle Speed: 30 km/h
-
- Route     Zones    Distance      Time      Demand   Subroutes  Path
-----------------------------------------------------------------------
-     1         5       48.87   7h 6min        1415           1  D 12 9 T1 17 20 T1 D 
-     2         5       42.46  7h 41min        1373           1  D 4 7 T2 1 15 T2 D 
-     3         5       56.81  6h 48min        1493           1  D 3 11 T2 18 10 T2 D 
-     4         4       73.70  6h 53min        1111           1  D 14 8 T1 6 T1 D 
-     5         4       81.08  7h 25min        1006           1  D 19 16 T1 13 T1 D 
-     6         3       42.16  4h 54min         737           0  D 5 2 T2 D 
+========================================
+Collection Routes Report:
 
 Summary:
   Total routes: 6
-  Total distance: 345 km
+  Total distance: 345.08 km
   Total demand collected: 7135 kg
-  Total time: 40h 50min
+  Total time: 40h 50min 9s
   Total subroutes: 5
 
-=== Transport Vehicle Routes Report ===
-
-Configuration:
-  Transport Vehicles: 12
-  Vehicle Capacity: 5100 kg
-  Max Route Duration: 8 hours
-  Vehicle Speed: 30 km/h
-
- RouteSWTS Visits    Distance      Time       Waste  Path
-------------------------------------------------------------
-     1         1       28.28  0h 56min        3603  L T2 L 
-     2         1       28.28  0h 56min        3532  L T1 L 
+========================================
+Transport Routes Report:
 
 Summary:
   Total routes: 2
-  Total distance: 57 km
+  Total distance: 56.5685 km
   Total waste transported: 7135 kg
-  Total time: 1h 53min
+  Total time: 1h 53min 8s
   Total SWTS visits: 2
+
+=== GRASP Routes Report ===
+
+
+Best GRASP Routes Report:
+========================================
+Best GRASP Distance: 334.925
+Best GRASP Time: 40h 29min 50s
+Best GRASP Routes:
+Route: D 9 12 T1 20 14 T1 D 
+Route: D 7 4 T2 1 18 T2 D 
+Route: D 19 6 T1 17 T1 D 
+Route: D 3 11 T2 15 10 T2 D 
+Route: D 8 16 T1 13 T1 D 
+Route: D 5 2 T2 D 
 
 ========================================
 
@@ -915,50 +669,40 @@ Total number of zones: 20
 Total number of Subroutes expected: 8
 ========================================
 
-=== Collection Vehicle Routes Report ===
-
-Configuration:
-  Zones: 20
-  Collection Vehicles: 12
-  Vehicle Capacity: 900 kg
-  Max Route Duration: 8 hours
-  Vehicle Speed: 30 km/h
-
- Route     Zones    Distance      Time      Demand   Subroutes  Path
-----------------------------------------------------------------------
-     1         4       48.28  6h 33min        1035           1  D 2 9 T2 8 T2 D 
-     2         5       44.90  7h 33min        1303           1  D 10 3 T1 13 19 T1 D 
-     3         5       70.99  7h 58min        1425           1  D 16 18 T1 14 15 T1 D 
-     4         4       73.61  7h 10min        1101           1  D 6 7 T1 11 T1 D 
-     5         4       81.09  7h 31min        1024           1  D 12 17 T1 1 T1 D 
-     6         4       85.79  6h 33min        1091           1  D 5 20 T2 4 T1 D 
+========================================
+Collection Routes Report:
 
 Summary:
   Total routes: 6
-  Total distance: 405 km
+  Total distance: 404.658 km
   Total demand collected: 6979 kg
-  Total time: 43h 21min
+  Total time: 43h 21min 18s
   Total subroutes: 6
 
-=== Transport Vehicle Routes Report ===
-
-Configuration:
-  Transport Vehicles: 12
-  Vehicle Capacity: 5100 kg
-  Max Route Duration: 8 hours
-  Vehicle Speed: 30 km/h
-
- RouteSWTS Visits    Distance      Time       Waste  Path
-------------------------------------------------------------
-     1         2       48.28  1h 36min        2126  L T2 T1 L 
-     2         1       28.28  0h 56min        4853  L T1 L 
+========================================
+Transport Routes Report:
 
 Summary:
   Total routes: 2
-  Total distance: 77 km
+  Total distance: 76.5685 km
   Total waste transported: 6979 kg
-  Total time: 2h 33min
+  Total time: 2h 33min 8s
   Total SWTS visits: 3
+
+=== GRASP Routes Report ===
+
+
+Best GRASP Routes Report:
+========================================
+Best GRASP Distance: 387.249
+Best GRASP Time: 42h 46min 29s
+Best GRASP Routes:
+Route: D 2 9 T2 8 T2 D 
+Route: D 10 15 T1 19 13 T1 D 
+Route: D 16 18 T1 3 14 T1 D 
+Route: D 6 7 T1 1 T1 D 
+Route: D 5 17 T1 11 4 T1 D 
+Route: D 20 12 T1 D 
 
 ========================================
 
@@ -979,50 +723,40 @@ Total number of zones: 20
 Total number of Subroutes expected: 8
 ========================================
 
-=== Collection Vehicle Routes Report ===
-
-Configuration:
-  Zones: 20
-  Collection Vehicles: 12
-  Vehicle Capacity: 900 kg
-  Max Route Duration: 8 hours
-  Vehicle Speed: 30 km/h
-
- Route     Zones    Distance      Time      Demand   Subroutes  Path
-----------------------------------------------------------------------
-     1         5       46.56  7h 32min        1467           1  D 2 14 T2 5 20 T2 D 
-     2         4       43.58  6h 31min        1066           1  D 9 7 T1 15 T1 D 
-     3         5       62.71  7h 26min        1308           1  D 1 6 T2 10 11 T1 D 
-     4         4       50.48  6h 18min         968           1  D 19 16 T1 18 T1 D 
-     5         4       78.77  7h 43min        1099           1  D 13 3 T2 4 T2 D 
-     6         4       81.07  7h 50min        1153           1  D 17 12 T1 8 T1 D 
+========================================
+Collection Routes Report:
 
 Summary:
   Total routes: 6
-  Total distance: 363 km
+  Total distance: 363.159 km
   Total demand collected: 7061 kg
-  Total time: 43h 22min
+  Total time: 43h 22min 19s
   Total subroutes: 6
 
-=== Transport Vehicle Routes Report ===
-
-Configuration:
-  Transport Vehicles: 12
-  Vehicle Capacity: 5100 kg
-  Max Route Duration: 8 hours
-  Vehicle Speed: 30 km/h
-
- RouteSWTS Visits    Distance      Time       Waste  Path
-------------------------------------------------------------
-     1         1       28.28  0h 56min        3195  L T2 L 
-     2         1       28.28  0h 56min        3866  L T1 L 
+========================================
+Transport Routes Report:
 
 Summary:
   Total routes: 2
-  Total distance: 57 km
+  Total distance: 56.5685 km
   Total waste transported: 7061 kg
-  Total time: 1h 53min
+  Total time: 1h 53min 8s
   Total SWTS visits: 2
+
+=== GRASP Routes Report ===
+
+
+Best GRASP Routes Report:
+========================================
+Best GRASP Distance: 347.195
+Best GRASP Time: 42h 50min 23s
+Best GRASP Routes:
+Route: D 2 14 T2 10 20 T2 D 
+Route: D 7 16 T1 18 15 T1 D 
+Route: D 1 19 T1 11 5 T2 D 
+Route: D 6 9 T1 12 T1 D 
+Route: D 13 4 T2 3 T2 D 
+Route: D 8 17 T1 D 
 
 ========================================
 
@@ -1043,50 +777,40 @@ Total number of zones: 20
 Total number of Subroutes expected: 8
 ========================================
 
-=== Collection Vehicle Routes Report ===
-
-Configuration:
-  Zones: 20
-  Collection Vehicles: 12
-  Vehicle Capacity: 900 kg
-  Max Route Duration: 8 hours
-  Vehicle Speed: 30 km/h
-
- Route     Zones    Distance      Time      Demand   Subroutes  Path
-----------------------------------------------------------------------
-     1         5       47.04  7h 27min        1362           1  D 11 5 T2 6 13 T2 D 
-     2         5       44.05  6h 45min        1403           1  D 10 20 T2 4 9 T2 D 
-     3         5       61.14  7h 27min        1403           1  D 7 12 T2 17 3 T1 D 
-     4         4       64.54  6h 22min        1111           1  D 2 8 T2 15 T1 D 
-     5         5       48.64  7h 35min        1399           1  D 16 18 T1 1 14 T1 D 
-     6         2       39.64   3h 2min         384           0  D 19 T1 D 
+========================================
+Collection Routes Report:
 
 Summary:
   Total routes: 6
-  Total distance: 305 km
+  Total distance: 305.04 km
   Total demand collected: 7062 kg
-  Total time: 38h 39min
+  Total time: 38h 39min 4s
   Total subroutes: 5
 
-=== Transport Vehicle Routes Report ===
-
-Configuration:
-  Transport Vehicles: 12
-  Vehicle Capacity: 5100 kg
-  Max Route Duration: 8 hours
-  Vehicle Speed: 30 km/h
-
- RouteSWTS Visits    Distance      Time       Waste  Path
-------------------------------------------------------------
-     1         1       28.28  0h 56min        4207  L T2 L 
-     2         1       28.28  0h 56min        2855  L T1 L 
+========================================
+Transport Routes Report:
 
 Summary:
   Total routes: 2
-  Total distance: 57 km
+  Total distance: 56.5685 km
   Total waste transported: 7062 kg
-  Total time: 1h 53min
+  Total time: 1h 53min 8s
   Total SWTS visits: 2
+
+=== GRASP Routes Report ===
+
+
+Best GRASP Routes Report:
+========================================
+Best GRASP Distance: 294.428
+Best GRASP Time: 38h 17min 51s
+Best GRASP Routes:
+Route: D 10 20 T2 6 13 T2 D 
+Route: D 11 7 T2 9 4 T2 D 
+Route: D 5 12 T2 17 3 T1 D 
+Route: D 2 19 T1 14 1 T1 D 
+Route: D 16 18 T1 15 T1 D 
+Route: D 8 T2 D 
 
 ========================================
 
@@ -1107,50 +831,40 @@ Total number of zones: 20
 Total number of Subroutes expected: 8
 ========================================
 
-=== Collection Vehicle Routes Report ===
-
-Configuration:
-  Zones: 20
-  Collection Vehicles: 12
-  Vehicle Capacity: 900 kg
-  Max Route Duration: 8 hours
-  Vehicle Speed: 30 km/h
-
- Route     Zones    Distance      Time      Demand   Subroutes  Path
-----------------------------------------------------------------------
-     1         5       41.31  6h 55min        1434           1  D 18 11 T2 19 20 T2 D 
-     2         5       61.54  7h 50min        1364           1  D 9 5 T2 7 2 T2 D 
-     3         4       40.54  6h 18min         945           1  D 10 14 T1 6 T1 D 
-     4         5       52.03  6h 23min        1436           1  D 1 3 T1 17 15 T1 D 
-     5         4       53.86  7h 12min         990           1  D 8 13 T1 12 T2 D 
-     6         3       48.47  4h 57min         701           0  D 16 4 T2 D 
+========================================
+Collection Routes Report:
 
 Summary:
   Total routes: 6
-  Total distance: 298 km
+  Total distance: 297.741 km
   Total demand collected: 6870 kg
-  Total time: 39h 37min
+  Total time: 39h 37min 28s
   Total subroutes: 5
 
-=== Transport Vehicle Routes Report ===
-
-Configuration:
-  Transport Vehicles: 12
-  Vehicle Capacity: 5100 kg
-  Max Route Duration: 8 hours
-  Vehicle Speed: 30 km/h
-
- RouteSWTS Visits    Distance      Time       Waste  Path
-------------------------------------------------------------
-     1         1       28.28  0h 56min        3058  L T1 L 
-     2         1       28.28  0h 56min        3812  L T2 L 
+========================================
+Transport Routes Report:
 
 Summary:
   Total routes: 2
-  Total distance: 57 km
+  Total distance: 56.5685 km
   Total waste transported: 6870 kg
-  Total time: 1h 53min
+  Total time: 1h 53min 8s
   Total SWTS visits: 2
+
+=== GRASP Routes Report ===
+
+
+Best GRASP Routes Report:
+========================================
+Best GRASP Distance: 284.419
+Best GRASP Time: 39h 10min 50s
+Best GRASP Routes:
+Route: D 18 11 T2 19 2 T2 D 
+Route: D 9 5 T2 20 T2 D 
+Route: D 10 14 T1 6 T1 D 
+Route: D 1 8 T1 17 15 T1 D 
+Route: D 3 13 T1 16 12 T2 D 
+Route: D 4 7 T2 D 
 
 ========================================
 
@@ -1171,50 +885,40 @@ Total number of zones: 20
 Total number of Subroutes expected: 8
 ========================================
 
-=== Collection Vehicle Routes Report ===
-
-Configuration:
-  Zones: 20
-  Collection Vehicles: 12
-  Vehicle Capacity: 900 kg
-  Max Route Duration: 8 hours
-  Vehicle Speed: 30 km/h
-
- Route     Zones    Distance      Time      Demand   Subroutes  Path
-----------------------------------------------------------------------
-     1         5       48.88  7h 24min        1365           1  D 10 6 T2 16 18 T2 D 
-     2         5       41.27   7h 7min        1405           1  D 5 9 T1 14 20 T1 D 
-     3         4       49.59  6h 15min        1013           1  D 15 8 T1 11 T1 D 
-     4         4       59.55  6h 34min        1071           1  D 17 19 T2 1 T2 D 
-     5         4       70.90   7h 0min        1044           1  D 3 2 T1 7 T2 D 
-     6         4       80.90  6h 55min        1081           1  D 12 13 T2 4 T2 D 
+========================================
+Collection Routes Report:
 
 Summary:
   Total routes: 6
-  Total distance: 351 km
+  Total distance: 351.102 km
   Total demand collected: 6979 kg
-  Total time: 41h 18min
+  Total time: 41h 18min 12s
   Total subroutes: 6
 
-=== Transport Vehicle Routes Report ===
-
-Configuration:
-  Transport Vehicles: 12
-  Vehicle Capacity: 5100 kg
-  Max Route Duration: 8 hours
-  Vehicle Speed: 30 km/h
-
- RouteSWTS Visits    Distance      Time       Waste  Path
-------------------------------------------------------------
-     1         1       28.28  0h 56min        3100  L T1 L 
-     2         1       28.28  0h 56min        3879  L T2 L 
+========================================
+Transport Routes Report:
 
 Summary:
   Total routes: 2
-  Total distance: 57 km
+  Total distance: 56.5685 km
   Total waste transported: 6979 kg
-  Total time: 1h 53min
+  Total time: 1h 53min 8s
   Total SWTS visits: 2
+
+=== GRASP Routes Report ===
+
+
+Best GRASP Routes Report:
+========================================
+Best GRASP Distance: 326.523
+Best GRASP Time: 40h 29min 2s
+Best GRASP Routes:
+Route: D 5 3 T1 14 11 T1 D 
+Route: D 6 1 T2 16 T2 D 
+Route: D 15 8 T1 20 9 T1 D 
+Route: D 17 12 T2 2 T1 D 
+Route: D 10 19 T2 18 7 T2 D 
+Route: D 13 4 T2 D 
 
 ========================================
 
@@ -1235,50 +939,40 @@ Total number of zones: 20
 Total number of Subroutes expected: 8
 ========================================
 
-=== Collection Vehicle Routes Report ===
-
-Configuration:
-  Zones: 20
-  Collection Vehicles: 12
-  Vehicle Capacity: 900 kg
-  Max Route Duration: 8 hours
-  Vehicle Speed: 30 km/h
-
- Route     Zones    Distance      Time      Demand   Subroutes  Path
-----------------------------------------------------------------------
-     1         5       33.94  7h 16min        1344           1  D 10 13 T2 16 8 T2 D 
-     2         4       42.51  6h 24min        1042           1  D 20 12 T2 15 T2 D 
-     3         5       47.07  7h 28min        1403           1  D 5 6 T1 9 14 T1 D 
-     4         4       58.10  7h 16min         972           1  D 3 7 T2 18 T2 D 
-     5         5       53.41  7h 19min        1467           1  D 1 19 T1 11 2 T1 D 
-     6         3       40.61  4h 21min         670           0  D 17 4 T1 D 
+========================================
+Collection Routes Report:
 
 Summary:
   Total routes: 6
-  Total distance: 276 km
+  Total distance: 275.651 km
   Total demand collected: 6898 kg
-  Total time: 40h 6min
+  Total time: 40h 6min 18s
   Total subroutes: 5
 
-=== Transport Vehicle Routes Report ===
-
-Configuration:
-  Transport Vehicles: 12
-  Vehicle Capacity: 5100 kg
-  Max Route Duration: 8 hours
-  Vehicle Speed: 30 km/h
-
- RouteSWTS Visits    Distance      Time       Waste  Path
-------------------------------------------------------------
-     1         1       28.28  0h 56min        3358  L T2 L 
-     2         1       28.28  0h 56min        3540  L T1 L 
+========================================
+Transport Routes Report:
 
 Summary:
   Total routes: 2
-  Total distance: 57 km
+  Total distance: 56.5685 km
   Total waste transported: 6898 kg
-  Total time: 1h 53min
+  Total time: 1h 53min 8s
   Total SWTS visits: 2
+
+=== GRASP Routes Report ===
+
+
+Best GRASP Routes Report:
+========================================
+Best GRASP Distance: 281.194
+Best GRASP Time: 40h 17min 23s
+Best GRASP Routes:
+Route: D 20 12 T2 16 8 T2 D 
+Route: D 10 13 T2 18 2 T1 D 
+Route: D 3 7 T2 15 T2 D 
+Route: D 5 6 T1 9 14 T1 D 
+Route: D 1 19 T1 4 17 T1 D 
+Route: D 11 T1 D 
 
 ========================================
 
@@ -1299,50 +993,40 @@ Total number of zones: 20
 Total number of Subroutes expected: 8
 ========================================
 
-=== Collection Vehicle Routes Report ===
-
-Configuration:
-  Zones: 20
-  Collection Vehicles: 12
-  Vehicle Capacity: 900 kg
-  Max Route Duration: 8 hours
-  Vehicle Speed: 30 km/h
-
- Route     Zones    Distance      Time      Demand   Subroutes  Path
-----------------------------------------------------------------------
-     1         5       43.75  7h 35min        1373           1  D 8 1 T1 3 13 T1 D 
-     2         4       47.46   6h 7min        1040           1  D 11 15 T1 14 T1 D 
-     3         5       43.91  7h 12min        1434           1  D 18 9 T2 20 19 T2 D 
-     4         5       61.63  7h 42min        1269           1  D 17 6 T2 4 5 T2 D 
-     5         4       69.83  6h 37min        1134           1  D 12 2 T2 16 T2 D 
-     6         3       47.78  4h 50min         746           0  D 10 7 T2 D 
+========================================
+Collection Routes Report:
 
 Summary:
   Total routes: 6
-  Total distance: 314 km
+  Total distance: 314.354 km
   Total demand collected: 6996 kg
-  Total time: 40h 6min
+  Total time: 40h 6min 42s
   Total subroutes: 5
 
-=== Transport Vehicle Routes Report ===
-
-Configuration:
-  Transport Vehicles: 12
-  Vehicle Capacity: 5100 kg
-  Max Route Duration: 8 hours
-  Vehicle Speed: 30 km/h
-
- RouteSWTS Visits    Distance      Time       Waste  Path
-------------------------------------------------------------
-     1         1       28.28  0h 56min        4583  L T2 L 
-     2         1       28.28  0h 56min        2413  L T1 L 
+========================================
+Transport Routes Report:
 
 Summary:
   Total routes: 2
-  Total distance: 57 km
+  Total distance: 56.5685 km
   Total waste transported: 6996 kg
-  Total time: 1h 53min
+  Total time: 1h 53min 8s
   Total SWTS visits: 2
+
+=== GRASP Routes Report ===
+
+
+Best GRASP Routes Report:
+========================================
+Best GRASP Distance: 304.659
+Best GRASP Time: 39h 47min 19s
+Best GRASP Routes:
+Route: D 11 15 T1 3 T1 D 
+Route: D 8 1 T1 14 13 T1 D 
+Route: D 18 9 T2 19 20 T2 D 
+Route: D 12 5 T2 2 4 T2 D 
+Route: D 17 7 T2 16 T2 D 
+Route: D 6 10 T1 D 
 
 ========================================
 
@@ -1363,73 +1047,62 @@ Total number of zones: 20
 Total number of Subroutes expected: 8
 ========================================
 
-=== Collection Vehicle Routes Report ===
-
-Configuration:
-  Zones: 20
-  Collection Vehicles: 12
-  Vehicle Capacity: 900 kg
-  Max Route Duration: 8 hours
-  Vehicle Speed: 30 km/h
-
- Route     Zones    Distance      Time      Demand   Subroutes  Path
-----------------------------------------------------------------------
-     1         5       39.78  6h 45min        1500           1  D 13 12 T1 10 5 T1 D 
-     2         5       57.45  7h 59min        1242           1  D 16 4 T1 20 19 T1 D 
-     3         4       37.51  6h 17min        1370           2  D 11 17 T2 2 7 T2 D 
-     4         4       57.32   6h 4min        1052           1  D 9 8 T2 6 T2 D 
-     5         4       56.00  7h 12min        1006           1  D 18 1 T1 15 T1 D 
-     6         3       41.99  3h 41min         725           0  D 3 14 T1 D 
+========================================
+Collection Routes Report:
 
 Summary:
   Total routes: 6
-  Total distance: 290 km
+  Total distance: 290.056 km
   Total demand collected: 6895 kg
-  Total time: 38h 1min
+  Total time: 38h 1min 6s
   Total subroutes: 6
 
-=== Transport Vehicle Routes Report ===
-
-Configuration:
-  Transport Vehicles: 12
-  Vehicle Capacity: 5100 kg
-  Max Route Duration: 8 hours
-  Vehicle Speed: 30 km/h
-
- RouteSWTS Visits    Distance      Time       Waste  Path
-------------------------------------------------------------
-     1         1       28.28  0h 56min        4473  L T1 L 
-     2         1       28.28  0h 56min        2422  L T2 L 
+========================================
+Transport Routes Report:
 
 Summary:
   Total routes: 2
-  Total distance: 57 km
+  Total distance: 56.5685 km
   Total waste transported: 6895 kg
-  Total time: 1h 53min
+  Total time: 1h 53min 8s
   Total SWTS visits: 2
 
-Tiempo total de ejecución: 0 segundos
+=== GRASP Routes Report ===
+
+
+Best GRASP Routes Report:
+========================================
+Best GRASP Distance: 274.045
+Best GRASP Time: 37h 29min 5s
+Best GRASP Routes:
+Route: D 16 4 T1 5 20 T1 D 
+Route: D 13 11 T2 2 7 T2 6 T2 D 
+Route: D 9 8 T2 17 T2 D 
+Route: D 18 12 T1 15 19 T1 D 
+Route: D 1 3 T1 10 14 T1 D 
+
+Tiempo total de ejecución: 0.388678 segundos
 
 =============================================
           RESUMEN GENERAL DE EJECUCIÓN
 =============================================
 
-Número total de instancias procesadas: 22
+Número total de instancias procesadas: 20
 
 FASE DE RECOLECCIÓN:
 ---------------------------------------------
-Vehículos promedio:               6.05
-Tiempo promedio:                   40h 23min
-Demanda promedio recolectada:      6996.41 unidades
-Distancia promedio recorrida:      388.38 km
+Vehículos promedio:                6.05
+Tiempo promedio:                   40h 27min 7s
+Demanda promedio recolectada:      6981.05 unidades
+Distancia promedio recorrida:      388.57 km
 
 FASE DE TRANSPORTE:
 ---------------------------------------------
-Vehículos promedio:               2.00
-Tiempo promedio:                   1h 57min
-Residuos promedio transportados:   6996.41 unidades
+Vehículos promedio:                2.00
+Tiempo promedio:                   1h 57min 57s
+Residuos promedio transportados:   6981.05 unidades
 
 GLOBAL:
 ---------------------------------------------
-Tiempo promedio de ejecución:     0.0006 segundos
+Tiempo promedio de ejecución:     0.0193 segundos
 =============================================

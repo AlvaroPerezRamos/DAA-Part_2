@@ -1,16 +1,4 @@
-/**
- * Universidad de La Laguna
- * Escuela Superior de Ingeniería y Tecnología
- * Grado en Ingeniería Informática
- * Curso: 3º
- * Diseño y Análisis de Algoritmos
- * Práctica 5: VRPT-SWTS
- *
- * @file position.h
- * @brief Definition of the Position type
- * @author Álvaro Pérez Ramos - alu0101574042@ull.edu.es
- * @date 22/03/2025
- */
+
 #ifndef POSITION_H
 #define POSITION_H
 
@@ -71,9 +59,6 @@ double EuclideanDistanceService::calculate_distance(const Position& a,
 double EuclideanDistanceService::get_distance(
     int from, int to, const std::vector<std::vector<double>>& distances,
     size_t num_zones) const {
-  const size_t num_swts =
-      distances.size() - num_zones - 2;  // -2 for depot and landfill
-
   size_t from_idx = (from >= 0)    ? static_cast<size_t>(from)
                     : (from == -1) ? num_zones                    // depot
                     : (from <= -2) ? num_zones + 1 + (-from - 2)  // SWTS
@@ -638,7 +623,8 @@ ProblemInstance ProblemReader::read_from_file(const std::string& filename) {
   auto params = read_parameters(file);
   auto tolerances =
       read_tolerances(file);  // Currently unused but read for completeness
-  auto zones = read_zones(file);
+  (void)tolerances;
+      auto zones = read_zones(file);
 
   return ProblemInstance(std::move(params), std::move(zones));
 }
@@ -952,8 +938,8 @@ void CollectionRouteBuilder::build_routes(const ProblemInstance& instance) {
       if (closest_zone == -1) break;  // No more zones to assign
 
       // Calculate time components in minutes (Algorithm 1 line 9)
-      double time_to_zone = (min_distance / vehicle_speed) * 60 + 
-                             zones[closest_zone].getTimeRecolection();
+      double time_to_zone = (min_distance / vehicle_speed) * 60 +
+                            zones[closest_zone].getTimeRecolection();
       int closest_swts = distance_calculator_->get_closest_swts(
           closest_zone, distances, zones.size());
       double time_to_swts =
@@ -1104,7 +1090,7 @@ void CollectionRouteBuilder::print_report(
   std::cout << "\nSummary:\n";
   std::cout << "  Total routes: " << routes.size() << "\n";
   std::cout << "  Total distance: " << total_distance << " km\n";
-  std::cout << "  Total demand collected: " << total_demand << " units\n";
+  std::cout << "  Total demand collected: " << total_demand << " kg\n";
   std::cout << "  Total time: " << format_time(total_time) << "\n";
   std::cout << "  Total subroutes: " << total_subroutes << "\n";
 }
@@ -1114,20 +1100,20 @@ void CollectionRouteBuilder::print_report(
 #define TRANSPORT_ROUTE_BUILDER_H
 
 class TransportRouteBuilder : public RouteBuilder {
-  public:
-   struct TransportRoute {
-     std::vector<int> path;
-     double total_distance = 0;
-     double total_waste = 0;
-     double total_time = 0;
-     double total_transported = 0;
-   };
+ public:
+  struct TransportRoute {
+    std::vector<int> path;
+    double total_distance = 0;
+    double total_waste = 0;
+    double total_time = 0;
+    double total_transported = 0;
+  };
 
-   struct TransportTask {
-     double waste_amount;
-     int swts_id;
-     double arrival_time;
-   };
+  struct TransportTask {
+    double waste_amount;
+    int swts_id;
+    double arrival_time;
+  };
 
   TransportRouteBuilder(std::unique_ptr<DistanceService> calculator)
       : RouteBuilder(std::move(calculator)) {}
@@ -1138,7 +1124,6 @@ class TransportRouteBuilder : public RouteBuilder {
   const std::vector<TransportRoute>& get_routes() const { return routes_; }
 
  private:
-
   std::vector<TransportRoute> routes_;
   std::vector<TransportTask> tasks_;
 
@@ -1146,10 +1131,9 @@ class TransportRouteBuilder : public RouteBuilder {
       const std::vector<CollectionRouteBuilder::Route>& collection_routes,
       const ProblemInstance& instance);
 
-  int select_best_vehicle(
-      const std::vector<TransportRoute>& vehicles, 
-      const TransportTask& task,
-      const ProblemInstance& instance);
+  int select_best_vehicle(const std::vector<TransportRoute>& vehicles,
+                          const TransportTask& task,
+                          const ProblemInstance& instance);
 };
 
 #endif  // TRANSPORT_ROUTE_BUILDER_H
@@ -1161,8 +1145,7 @@ class TransportRouteBuilder : public RouteBuilder {
 // #include "../includes/transportRouteBuilder.h"
 
 int TransportRouteBuilder::select_best_vehicle(
-    const std::vector<TransportRoute>& vehicles, 
-    const TransportTask& task,
+    const std::vector<TransportRoute>& vehicles, const TransportTask& task,
     const ProblemInstance& instance) {
   const auto& params = instance.parameters();
   const auto& distances = instance.distances();
@@ -1191,9 +1174,9 @@ int TransportRouteBuilder::select_best_vehicle(
         (vehicle.total_waste + task.waste_amount <=
          params.transport_vehicle.capacity())) {
       // Calculate return time to landfill for duration check
-      double return_time =
-          distance_calculator_->get_distance(task.swts_id, -1, distances, num_zones) /
-          params.transport_vehicle.speed() * 60;
+      double return_time = distance_calculator_->get_distance(
+                               task.swts_id, -1, distances, num_zones) /
+                           params.transport_vehicle.speed() * 60;
       double total_route_time = vehicle.total_time + travel_time + return_time;
 
       if (total_route_time > params.transport_vehicle.maxDuration()) {
@@ -1217,14 +1200,15 @@ int TransportRouteBuilder::select_best_vehicle(
 }
 
 void TransportRouteBuilder::build_routes(const ProblemInstance& instance) {
-  CollectionRouteBuilder collection_builder(std::make_unique<EuclideanDistanceService>());
-    collection_builder.build_routes(instance);
-    const auto& collection_routes = collection_builder.get_routes();
+  CollectionRouteBuilder collection_builder(
+      std::make_unique<EuclideanDistanceService>());
+  collection_builder.build_routes(instance);
+  const auto& collection_routes = collection_builder.get_routes();
 
   const auto& params = instance.parameters();
   const auto& distances = instance.distances();
   const size_t num_zones = instance.CollectionZones().size();
-  
+
   // 1. Extraer tareas y acumular residuos por SWTS
   auto tasks = extract_tasks(collection_routes, instance);
   if (tasks.empty()) {
@@ -1357,7 +1341,8 @@ TransportRouteBuilder::extract_tasks(
       int to = route.path[i];
 
       // Calcular distancia y tiempo entre paradas
-      double distance = distance_calculator_->get_distance(from, to, distances, num_zones);
+      double distance =
+          distance_calculator_->get_distance(from, to, distances, num_zones);
       double time = distance / vehicle_speed * 60;
       accumulated_time += time;
 
@@ -1648,10 +1633,8 @@ void SummaryReporter::calculate_averages(
   avg_execution_time /= count;
 }
 
-// main.cpp
 #include <iomanip>
 #include <iostream>
-#include <fstream>
 
 // #include "../includes/collectionRouteBuilder.h"
 // #include "../includes/dataVisualizer.h"
@@ -1660,46 +1643,18 @@ void SummaryReporter::calculate_averages(
 // #include "../includes/vehicle.h"
 
 /**
- * @brief Print help message (actualizada)
+ * @brief Print help message
  */
 void print_help() {
   std::cout
       << "Usage:\n"
-      << "  Single file processing: ./program <input_file> [-o output_file]\n"
-      << "  Batch processing:       ./program --batch <directory> [-o "
-         "output_prefix]\n"
+      << "  Single file processing: ./program <input_file> [-o output_prefix]\n"
+      << "  Batch processing:       ./program --batch <directory>\n"
       << "  Help:                   ./program --help\n\n"
       << "Options:\n"
-      << "  -o, --output FILE   Specify output file for results\n"
-      << "  --batch             Process all files in directory\n"
-      << "  --help              Show this help message\n";
-}
-
-/**
- * @brief Process output stream based on arguments
- */
-std::pair<std::ostream*, std::unique_ptr<std::ofstream>> process_output_stream(
-    int argc, char* argv[]) {
-  std::ostream* output_stream = &std::cout;
-  std::unique_ptr<std::ofstream> file_stream;
-
-  for (int i = 1; i < argc; ++i) {
-    std::string arg = argv[i];
-    if (arg == "-o" || arg == "--output") {
-      if (i + 1 >= argc) {
-        throw std::runtime_error("Error: Missing filename after " + arg);
-      }
-      file_stream = std::make_unique<std::ofstream>(argv[i + 1]);
-      if (!file_stream->is_open()) {
-        throw std::runtime_error("Error: Could not open output file: " +
-                                 std::string(argv[i + 1]));
-      }
-      output_stream = file_stream.get();
-      break;
-    }
-  }
-
-  return {output_stream, std::move(file_stream)};
+      << "  -o output_prefix  Specify prefix for output files\n"
+      << "  --batch           Process all files in directory\n"
+      << "  --help            Show this help message\n";
 }
 
 /**
@@ -1744,118 +1699,4 @@ int extract_instance_number(const std::string& filename) {
   } catch (...) {
     return 0;
   }
-}
-
-/**
- * @brief Main function
- */
-int main(int argc, char* argv[]) {
-  if (argc < 2 || std::string(argv[1]) == "--help") {
-    print_help();
-    return 0;
-  }
-
-  SummaryReporter reporter;
-  auto start_time = std::chrono::high_resolution_clock::now();
-
-  try {
-    if (std::string(argv[1]) == "--batch" || std::string(argv[1]) == "-b") {
-      if (argc < 3) {
-        std::cerr << "Error: Please specify directory for batch processing\n";
-        return 1;
-      }
-
-      std::vector<std::string> filenames;
-      auto instances = ProblemReader::read_from_directory(argv[2], filenames);
-
-      for (size_t i = 0; i < instances.size(); ++i) {
-        auto instance_start = std::chrono::high_resolution_clock::now();
-
-        const auto& instance = instances[i];
-        const auto& filename = filenames[i];
-
-        std::cout << "\n========================================\n";
-        std::cout << "\nProcessing file: " << filename << "\n";
-        std::cout << "========================================\n";
-        // print_demand_report(
-        //     instance.CollectionZones(),
-        //     instance.parameters().collection_vehicle.capacity());
-
-        int instance_num = extract_instance_number(filename);
-        std::string prefix = "map_data" + std::to_string(instance_num);
-
-        DataVisualizer::generate_map_data(instance, prefix);
-
-        // std::cout << "\nDistance Matrix:\n";
-        // std::cout << "========================================\n";
-        // instance.print_distance_matrix();
-
-        CollectionRouteBuilder route_builder(std::make_unique<EuclideanDistanceService>());
-        route_builder.build_routes(instance);
-        auto routes = route_builder.get_routes();
-        route_builder.print_report(instance);
-
-        TransportRouteBuilder transport_builder(std::make_unique<EuclideanDistanceService>());
-        transport_builder.build_routes(instance);
-        transport_builder.print_report(instance);
-
-        auto instance_end = std::chrono::high_resolution_clock::now();
-        double instance_time =
-            std::chrono::duration<double>(instance_end - instance_start)
-                .count();
-
-        reporter.record_instance(routes, transport_builder.get_routes(),
-                                 instance_time);
-      }
-    } else {
-      // Single file processing
-      auto instance_start = std::chrono::high_resolution_clock::now();
-
-      std::string filename = argv[1];
-      int instance_num = extract_instance_number(filename);
-      std::string output_prefix = "map_data" + std::to_string(instance_num);
-      
-      auto instance = ProblemReader::read_from_file(filename);
-      // print_demand_report(instance.CollectionZones(),
-      //                     instance.parameters().collection_vehicle.capacity());
-      std::cout << "\nProcessing file: " << filename;
-
-      std::cout << "\n";
-
-      DataVisualizer::generate_map_data(instance, output_prefix);
-
-      // std::cout << "\nDistance Matrix:\n";
-      // std::cout << "========================================\n";
-      // instance.print_distance_matrix();
-
-      CollectionRouteBuilder route_builder(std::make_unique<EuclideanDistanceService>());
-      route_builder.build_routes(instance);
-      auto routes = route_builder.get_routes();
-      route_builder.print_report(instance);
-
-      TransportRouteBuilder transport_builder(std::make_unique<EuclideanDistanceService>());
-      transport_builder.build_routes(instance);
-      auto transport_routes = transport_builder.get_routes();
-      transport_builder.print_report(instance);
-
-      auto instance_end = std::chrono::high_resolution_clock::now();
-      double instance_time =
-          std::chrono::duration<double>(instance_end - instance_start).count();
-
-      reporter.record_instance(routes, transport_builder.get_routes(),
-                               instance_time);
-    }
-  } catch (const std::exception& e) {
-    std::cerr << "Error: " << e.what() << "\n";
-    return 1;
-  }
-
-  auto end_time = std::chrono::high_resolution_clock::now();
-  double total_time =
-      std::chrono::duration<double>(end_time - start_time).count();
-
-  std::cout << "\nTiempo total de ejecución: " << total_time << " segundos\n";
-  reporter.generate_summary_report();
-
-  return 0;
 }

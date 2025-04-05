@@ -204,6 +204,33 @@ src/distanceService.cc.s:
 	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/distanceService.cc.s
 .PHONY : src/distanceService.cc.s
 
+src/grasp.o: src/grasp.cc.o
+
+.PHONY : src/grasp.o
+
+# target to build an object file
+src/grasp.cc.o:
+	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/grasp.cc.o
+.PHONY : src/grasp.cc.o
+
+src/grasp.i: src/grasp.cc.i
+
+.PHONY : src/grasp.i
+
+# target to preprocess a source file
+src/grasp.cc.i:
+	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/grasp.cc.i
+.PHONY : src/grasp.cc.i
+
+src/grasp.s: src/grasp.cc.s
+
+.PHONY : src/grasp.s
+
+# target to generate assembly for a file
+src/grasp.cc.s:
+	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/grasp.cc.s
+.PHONY : src/grasp.cc.s
+
 src/main.o: src/main.cc.o
 
 .PHONY : src/main.o
@@ -230,6 +257,33 @@ src/main.s: src/main.cc.s
 src/main.cc.s:
 	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/main.cc.s
 .PHONY : src/main.cc.s
+
+src/mainFunctions.o: src/mainFunctions.cc.o
+
+.PHONY : src/mainFunctions.o
+
+# target to build an object file
+src/mainFunctions.cc.o:
+	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/mainFunctions.cc.o
+.PHONY : src/mainFunctions.cc.o
+
+src/mainFunctions.i: src/mainFunctions.cc.i
+
+.PHONY : src/mainFunctions.i
+
+# target to preprocess a source file
+src/mainFunctions.cc.i:
+	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/mainFunctions.cc.i
+.PHONY : src/mainFunctions.cc.i
+
+src/mainFunctions.s: src/mainFunctions.cc.s
+
+.PHONY : src/mainFunctions.s
+
+# target to generate assembly for a file
+src/mainFunctions.cc.s:
+	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/mainFunctions.cc.s
+.PHONY : src/mainFunctions.cc.s
 
 src/problemInstance.o: src/problemInstance.cc.o
 
@@ -284,6 +338,33 @@ src/problemReader.s: src/problemReader.cc.s
 src/problemReader.cc.s:
 	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/problemReader.cc.s
 .PHONY : src/problemReader.cc.s
+
+src/routeBuilder.o: src/routeBuilder.cc.o
+
+.PHONY : src/routeBuilder.o
+
+# target to build an object file
+src/routeBuilder.cc.o:
+	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/routeBuilder.cc.o
+.PHONY : src/routeBuilder.cc.o
+
+src/routeBuilder.i: src/routeBuilder.cc.i
+
+.PHONY : src/routeBuilder.i
+
+# target to preprocess a source file
+src/routeBuilder.cc.i:
+	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/routeBuilder.cc.i
+.PHONY : src/routeBuilder.cc.i
+
+src/routeBuilder.s: src/routeBuilder.cc.s
+
+.PHONY : src/routeBuilder.s
+
+# target to generate assembly for a file
+src/routeBuilder.cc.s:
+	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/routeBuilder.cc.s
+.PHONY : src/routeBuilder.cc.s
 
 src/summaryReporter.o: src/summaryReporter.cc.o
 
@@ -357,15 +438,24 @@ help:
 	@echo "... src/distanceService.o"
 	@echo "... src/distanceService.i"
 	@echo "... src/distanceService.s"
+	@echo "... src/grasp.o"
+	@echo "... src/grasp.i"
+	@echo "... src/grasp.s"
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"
+	@echo "... src/mainFunctions.o"
+	@echo "... src/mainFunctions.i"
+	@echo "... src/mainFunctions.s"
 	@echo "... src/problemInstance.o"
 	@echo "... src/problemInstance.i"
 	@echo "... src/problemInstance.s"
 	@echo "... src/problemReader.o"
 	@echo "... src/problemReader.i"
 	@echo "... src/problemReader.s"
+	@echo "... src/routeBuilder.o"
+	@echo "... src/routeBuilder.i"
+	@echo "... src/routeBuilder.s"
 	@echo "... src/summaryReporter.o"
 	@echo "... src/summaryReporter.i"
 	@echo "... src/summaryReporter.s"

@@ -25,10 +25,25 @@ CMakeFiles/VRPT-SWTS.dir/src/distanceService.cc.o: ../includes/distanceService.h
 CMakeFiles/VRPT-SWTS.dir/src/distanceService.cc.o: ../includes/position.h
 CMakeFiles/VRPT-SWTS.dir/src/distanceService.cc.o: ../src/distanceService.cc
 
+CMakeFiles/VRPT-SWTS.dir/src/grasp.cc.o: ../includes/collectionRouteBuilder.h
+CMakeFiles/VRPT-SWTS.dir/src/grasp.cc.o: ../includes/collectionZone.h
+CMakeFiles/VRPT-SWTS.dir/src/grasp.cc.o: ../includes/distanceService.h
+CMakeFiles/VRPT-SWTS.dir/src/grasp.cc.o: ../includes/grasp.h
+CMakeFiles/VRPT-SWTS.dir/src/grasp.cc.o: ../includes/parameters.h
+CMakeFiles/VRPT-SWTS.dir/src/grasp.cc.o: ../includes/position.h
+CMakeFiles/VRPT-SWTS.dir/src/grasp.cc.o: ../includes/problemInstance.h
+CMakeFiles/VRPT-SWTS.dir/src/grasp.cc.o: ../includes/routeBuilder.h
+CMakeFiles/VRPT-SWTS.dir/src/grasp.cc.o: ../includes/soloidWasteTransferesStation.h
+CMakeFiles/VRPT-SWTS.dir/src/grasp.cc.o: ../includes/transportRouteBuilder.h
+CMakeFiles/VRPT-SWTS.dir/src/grasp.cc.o: ../includes/vehicle.h
+CMakeFiles/VRPT-SWTS.dir/src/grasp.cc.o: ../src/grasp.cc
+
 CMakeFiles/VRPT-SWTS.dir/src/main.cc.o: ../includes/collectionRouteBuilder.h
 CMakeFiles/VRPT-SWTS.dir/src/main.cc.o: ../includes/collectionZone.h
 CMakeFiles/VRPT-SWTS.dir/src/main.cc.o: ../includes/dataVisualizer.h
 CMakeFiles/VRPT-SWTS.dir/src/main.cc.o: ../includes/distanceService.h
+CMakeFiles/VRPT-SWTS.dir/src/main.cc.o: ../includes/grasp.h
+CMakeFiles/VRPT-SWTS.dir/src/main.cc.o: ../includes/mainFunctions.h
 CMakeFiles/VRPT-SWTS.dir/src/main.cc.o: ../includes/parameters.h
 CMakeFiles/VRPT-SWTS.dir/src/main.cc.o: ../includes/position.h
 CMakeFiles/VRPT-SWTS.dir/src/main.cc.o: ../includes/problemInstance.h
@@ -39,6 +54,23 @@ CMakeFiles/VRPT-SWTS.dir/src/main.cc.o: ../includes/summaryReporter.h
 CMakeFiles/VRPT-SWTS.dir/src/main.cc.o: ../includes/transportRouteBuilder.h
 CMakeFiles/VRPT-SWTS.dir/src/main.cc.o: ../includes/vehicle.h
 CMakeFiles/VRPT-SWTS.dir/src/main.cc.o: ../src/main.cc
+
+CMakeFiles/VRPT-SWTS.dir/src/mainFunctions.cc.o: ../includes/collectionRouteBuilder.h
+CMakeFiles/VRPT-SWTS.dir/src/mainFunctions.cc.o: ../includes/collectionZone.h
+CMakeFiles/VRPT-SWTS.dir/src/mainFunctions.cc.o: ../includes/dataVisualizer.h
+CMakeFiles/VRPT-SWTS.dir/src/mainFunctions.cc.o: ../includes/distanceService.h
+CMakeFiles/VRPT-SWTS.dir/src/mainFunctions.cc.o: ../includes/grasp.h
+CMakeFiles/VRPT-SWTS.dir/src/mainFunctions.cc.o: ../includes/mainFunctions.h
+CMakeFiles/VRPT-SWTS.dir/src/mainFunctions.cc.o: ../includes/parameters.h
+CMakeFiles/VRPT-SWTS.dir/src/mainFunctions.cc.o: ../includes/position.h
+CMakeFiles/VRPT-SWTS.dir/src/mainFunctions.cc.o: ../includes/problemInstance.h
+CMakeFiles/VRPT-SWTS.dir/src/mainFunctions.cc.o: ../includes/problemReader.h
+CMakeFiles/VRPT-SWTS.dir/src/mainFunctions.cc.o: ../includes/routeBuilder.h
+CMakeFiles/VRPT-SWTS.dir/src/mainFunctions.cc.o: ../includes/soloidWasteTransferesStation.h
+CMakeFiles/VRPT-SWTS.dir/src/mainFunctions.cc.o: ../includes/summaryReporter.h
+CMakeFiles/VRPT-SWTS.dir/src/mainFunctions.cc.o: ../includes/transportRouteBuilder.h
+CMakeFiles/VRPT-SWTS.dir/src/mainFunctions.cc.o: ../includes/vehicle.h
+CMakeFiles/VRPT-SWTS.dir/src/mainFunctions.cc.o: ../src/mainFunctions.cc
 
 CMakeFiles/VRPT-SWTS.dir/src/problemInstance.cc.o: ../includes/collectionZone.h
 CMakeFiles/VRPT-SWTS.dir/src/problemInstance.cc.o: ../includes/parameters.h
@@ -56,6 +88,16 @@ CMakeFiles/VRPT-SWTS.dir/src/problemReader.cc.o: ../includes/problemReader.h
 CMakeFiles/VRPT-SWTS.dir/src/problemReader.cc.o: ../includes/soloidWasteTransferesStation.h
 CMakeFiles/VRPT-SWTS.dir/src/problemReader.cc.o: ../includes/vehicle.h
 CMakeFiles/VRPT-SWTS.dir/src/problemReader.cc.o: ../src/problemReader.cc
+
+CMakeFiles/VRPT-SWTS.dir/src/routeBuilder.cc.o: ../includes/collectionZone.h
+CMakeFiles/VRPT-SWTS.dir/src/routeBuilder.cc.o: ../includes/distanceService.h
+CMakeFiles/VRPT-SWTS.dir/src/routeBuilder.cc.o: ../includes/parameters.h
+CMakeFiles/VRPT-SWTS.dir/src/routeBuilder.cc.o: ../includes/position.h
+CMakeFiles/VRPT-SWTS.dir/src/routeBuilder.cc.o: ../includes/problemInstance.h
+CMakeFiles/VRPT-SWTS.dir/src/routeBuilder.cc.o: ../includes/routeBuilder.h
+CMakeFiles/VRPT-SWTS.dir/src/routeBuilder.cc.o: ../includes/soloidWasteTransferesStation.h
+CMakeFiles/VRPT-SWTS.dir/src/routeBuilder.cc.o: ../includes/vehicle.h
+CMakeFiles/VRPT-SWTS.dir/src/routeBuilder.cc.o: ../src/routeBuilder.cc
 
 CMakeFiles/VRPT-SWTS.dir/src/summaryReporter.cc.o: ../includes/collectionRouteBuilder.h
 CMakeFiles/VRPT-SWTS.dir/src/summaryReporter.cc.o: ../includes/collectionZone.h

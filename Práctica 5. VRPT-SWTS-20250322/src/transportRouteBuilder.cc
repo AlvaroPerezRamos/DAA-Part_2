@@ -268,25 +268,5 @@ void TransportRouteBuilder::print_report(const ProblemInstance& instance,
     os << "\n";
   }
 
-  // Calculate summary statistics
-  double total_distance = 0.0;
-  double total_waste = 0.0;
-  double total_time = 0.0;
-  int total_swts_visits = 0;
-
-  for (const auto& route : routes) {
-    total_distance += route.total_distance;
-    total_waste += route.total_waste;
-    total_time += route.total_time;
-    total_swts_visits +=
-        std::count_if(route.path.begin(), route.path.end(),
-                      [](int stop) { return stop == -2 || stop == -3; });
-  }
-
-  os << "\nSummary:\n";
-  os << "  Total routes: " << routes.size() << "\n";
-  os << "  Total distance: " << total_distance << " km\n";
-  os << "  Total waste transported: " << total_waste << " kg\n";
-  os << "  Total time: " << format_time(total_time) << "\n";
-  os << "  Total SWTS visits: " << total_swts_visits << "\n";
+  print_statistics(routes, os);
 }

@@ -1,0 +1,39 @@
+#ifndef GRASP_CONSTRUCTOR_H
+#define GRASP_CONSTRUCTOR_H
+
+#include <memory>
+#include <random>
+#include <vector>
+
+#include "routeBuilder.h"
+#include "collectionRouteBuilder.h"
+#include "transportRouteBuilder.h"
+#include "distanceService.h"
+#include "problemInstance.h"
+
+class GraspConstructor : public RouteBuilder {
+ public:
+  using Route = CollectionRouteBuilder::Route;
+  GraspConstructor(std::unique_ptr<DistanceService> calculator, int lrc_size)
+      : RouteBuilder(std::move(calculator)), lrc_size_(lrc_size) {}
+
+  void build_routes(const ProblemInstance& instance) override;
+  void print_report(const ProblemInstance& instance,
+                    std::ostream& os = std::cout) const override;
+  const std::vector<Route>& get_routes() const { return routes_; }
+
+ private:
+  std::vector<Route> routes_;
+  int lrc_size_;
+
+  struct CandidateZone {
+    int zone_id;
+    double distance;
+    double demand;
+  };
+  std::vector<CandidateZone> get_lrc(
+      const std::vector<CandidateZone>& candidates) const;
+  std::mt19937 rng{std::random_device{}()};
+};
+
+#endif  // GRASP_CONSTRUCTOR_H

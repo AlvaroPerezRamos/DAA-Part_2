@@ -67,7 +67,7 @@ void SummaryReporter::generate_summary_report(
 
   os << "FASE DE RECOLECCIÓN:\n";
   os << "---------------------------------------------\n";
-  os << std::left << std::setw(35) << "Vehículos promedio:" << std::fixed
+  os << std::left << std::setw(36) << "Vehículos promedio:" << std::fixed
             << std::setprecision(2) << avg_collection_vehicles << "\n";
   os << std::left << std::setw(35)
             << "Tiempo promedio:" << format_time(avg_collection_time) << "\n";
@@ -80,7 +80,7 @@ void SummaryReporter::generate_summary_report(
 
   os << "FASE DE TRANSPORTE:\n";
   os << "---------------------------------------------\n";
-  os << std::left << std::setw(35)
+  os << std::left << std::setw(36)
             << "Vehículos promedio:" << avg_transport_vehicles << "\n";
   os << std::left << std::setw(35)
             << "Tiempo promedio:" << format_time(avg_transport_time) << "\n";
@@ -99,7 +99,9 @@ void SummaryReporter::generate_summary_report(
 std::string SummaryReporter::format_time(double minutes) {
   int hours = static_cast<int>(minutes) / 60;
   int mins = static_cast<int>(minutes) % 60;
-  return std::to_string(hours) + "h " + std::to_string(mins) + "min";
+  int secs = static_cast<int>(minutes * 60) % 60;
+  return std::to_string(hours) + "h " + std::to_string(mins) + "min " +
+         std::to_string(secs) + "s";
 }
 
 void SummaryReporter::calculate_averages(

@@ -33,11 +33,6 @@ void CollectionRouteBuilder::build_routes(const ProblemInstance& instance) {
   // Step 1: Initialize new route (Algorithm 1 lines 3-6)
   while (unassigned_zones > 0) {
     Route current_route;
-    current_route.path.push_back(-1);  // Start at depot
-    current_route.total_distance = 0;
-    current_route.total_demand = 0;
-    current_route.total_time = 0;
-    current_route.subroutes = 0;
 
     double remaining_capacity = vehicle_capacity;
     double remaining_time = max_route_time;
@@ -118,35 +113,13 @@ void CollectionRouteBuilder::build_routes(const ProblemInstance& instance) {
     }
 
     // Step 3: Finalize route (Algorithm 1 lines 26-31)
-    if (current_route.path.back() != -1) {  // If not already at depot
-      // If last stop isn't a SWTS, go to closest SWTS first
-      if (current_route.path.back() != -2 && current_route.path.back() != -3) {
-        int closest_swts = distance_calculator_->get_closest_swts(
-            current_route.path.back(), distances, zones.size());
-        double dist_to_swts = distance_calculator_->get_distance(
-            current_route.path.back(), closest_swts, distances, zones.size());
-        double time_to_swts = (dist_to_swts / vehicle_speed) * 60;
-
-        current_route.path.push_back(closest_swts);
-        current_route.total_distance += dist_to_swts;
-        current_route.total_time += time_to_swts;
-      }
-
-      // Return to depot
-      double dist_to_depot = distance_calculator_->get_distance(
-          current_route.path.back(), -1, distances, zones.size());
-      double time_to_depot = (dist_to_depot / vehicle_speed) * 60;
-
-      current_route.path.push_back(-1);
-      current_route.total_distance += dist_to_depot;
-      current_route.total_time += time_to_depot;
-    }
+    endOfRoute(current_route, instance);
 
     routes.push_back(current_route);
   }
 
   routes_ = std::move(routes);
-  // Removed return statement as the function has a void return type
+  
 }
 
 /**
@@ -199,23 +172,5 @@ void CollectionRouteBuilder::print_report(const ProblemInstance& instance,
     os << "\n";
   }
 
-  // Calculate summary statistics
-  double total_distance = 0.0;
-  double total_demand = 0.0;
-  double total_time = 0.0;
-  int total_subroutes = 0;
-
-  for (const auto& route : routes) {
-    total_distance += route.total_distance;
-    total_demand += route.total_demand;
-    total_time += route.total_time;
-    total_subroutes += route.subroutes;
-  }
-
-  os << "\nSummary:\n";
-  os << "  Total routes: " << routes.size() << "\n";
-  os << "  Total distance: " << total_distance << " km\n";
-  os << "  Total demand collected: " << total_demand << " kg\n";
-  os << "  Total time: " << format_time(total_time) << "\n";
-  os << "  Total subroutes: " << total_subroutes << "\n";
+  print_statistics(routes, os);
 }
