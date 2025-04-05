@@ -1,3 +1,16 @@
+/**
+ * Universidad de La Laguna
+ * Escuela Superior de Ingeniería y Tecnología
+ * Grado en Ingeniería Informática
+ * Curso: 3º
+ * Diseño y Análisis de Algoritmos
+ * Práctica 5: VRPT-SWTS
+ *
+ * @file grasp.cc
+ * @brief Implementation of the GraspConstructor class
+ * @author Álvaro Pérez Ramos - alu0101574042@ull.edu.es
+ * @date 22/03/2025
+ */
 #include "../includes/grasp.h"
 
 #include <algorithm>
@@ -106,7 +119,30 @@ void GraspConstructor::build_routes(const ProblemInstance& instance) {
       }
     }
 
-    endOfRoute(current_route, instance);
+    // Step 3: Finalize route (Algorithm 1 lines 26-31)
+    if (current_route.path.back() != -1) {  // If not already at depot
+      // If last stop isn't a SWTS, go to closest SWTS first
+      if (current_route.path.back() != -2 && current_route.path.back() != -3) {
+        int closest_swts = distance_calculator_->get_closest_swts(
+            current_route.path.back(), distances, zones.size());
+        double dist_to_swts = distance_calculator_->get_distance(
+            current_route.path.back(), closest_swts, distances, zones.size());
+        double time_to_swts = (dist_to_swts / vehicle_speed) * 60;
+
+        current_route.path.push_back(closest_swts);
+        current_route.total_distance += dist_to_swts;
+        current_route.total_time += time_to_swts;
+      }
+      // Return to depot
+      double dist_to_depot = distance_calculator_->get_distance(
+          current_route.path.back(), -1, distances, zones.size());
+      double time_to_depot = (dist_to_depot / vehicle_speed) * 60;
+
+      current_route.path.push_back(-1);
+      current_route.total_distance += dist_to_depot;
+      current_route.total_time += time_to_depot;
+    }
+    
     routes.push_back(current_route);
   }
 

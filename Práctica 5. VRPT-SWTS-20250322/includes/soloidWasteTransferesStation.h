@@ -18,10 +18,28 @@
 
 class SWTS {
  public:
+  /**
+   * @brief Default constructor for SWTS
+   */
   SWTS() = default;
+  
+  /**
+   * @brief Construct a new SWTS object
+   * @param id - Id of the SWTS
+   * @param position - Position of the SWTS
+   */
   SWTS(int id, Position position) : id(id), position(position) {}
 
+  /**
+   * @brief Get the id of the SWTS
+   * @return int - Id of the SWTS
+   */
   int getId() const { return id; }
+
+  /**
+   * @brief Get the position of the SWTS
+   * @return Position - Position of the SWTS
+   */
   Position getPosition() const { return position; }
 
  private:

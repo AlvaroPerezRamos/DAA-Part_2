@@ -12,7 +12,6 @@
  * @author Álvaro Pérez Ramos - alu0101574042@ull.edu.es
  * @date 22/03/2025
  */
-// main.cpp
 #include "../includes/mainFunctions.h"
 
 /**
