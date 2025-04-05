@@ -30,3 +30,23 @@
 *.exe
 *.out
 *.app
+
+# Build directories
+build/
+bin/
+# CMake
+CMakeFiles/
+CMakeCache.txt
+CMakeScripts/
+CMakeOutput.log
+CMakeError.log
+CMakeLists.txt.user
+
+# Program directories generated
+data/
+map/
+
+# test directories
+test/
+test_build/
+PRUEBAS/
