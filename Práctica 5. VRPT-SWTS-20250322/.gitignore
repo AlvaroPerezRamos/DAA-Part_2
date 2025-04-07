@@ -1,0 +1,43 @@
+# 💾 Archivos binarios y ejecutables
+bin/
+obj/
+build/
+*.o
+*.out
+*.exe
+*.a
+*.so
+*.dll
+
+# ⚙️ Archivos generados por CMake y Make
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+compile_commands.json
+
+# 📄 Documentación generada por Doxygen
+docs/
+html/
+latex/
+
+# 🗑️ Archivos de depuración y logs
+*.log
+*.tmp
+*.swp
+*.bak
+*.~*
+
+# 🚀 Archivos específicos de VSCode y CLion
+.vscode/
+.idea/
+*.code-workspace
+
+# 🌐 Archivos de sistema (Windows / macOS / Linux)
+.DS_Store
+Thumbs.db
+
+# 📦 Otros archivos y directorios
+data/
+map/
+PRUEBAS/
