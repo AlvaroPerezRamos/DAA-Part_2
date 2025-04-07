@@ -26,11 +26,25 @@ CMakeFiles/VRPT-SWTS.dir/src/grasp.cc.o
  /home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/transportRouteBuilder.h
  /home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/vehicle.h
  /home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/src/grasp.cc
+CMakeFiles/VRPT-SWTS.dir/src/localSearch.cc.o
+ /home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/collectionZone.h
+ /home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/distanceService.h
+ /home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/grasp.h
+ /home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/localSearch.h
+ /home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/parameters.h
+ /home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/position.h
+ /home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/problemInstance.h
+ /home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/routeBuilder.h
+ /home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/soloidWasteTransferesStation.h
+ /home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/transportRouteBuilder.h
+ /home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/vehicle.h
+ /home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/src/localSearch.cc
 CMakeFiles/VRPT-SWTS.dir/src/main.cc.o
  /home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/collectionZone.h
  /home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/dataVisualizer.h
  /home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/distanceService.h
  /home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/grasp.h
+ /home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/localSearch.h
  /home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/mainFunctions.h
  /home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/parameters.h
  /home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/position.h
@@ -47,6 +61,7 @@ CMakeFiles/VRPT-SWTS.dir/src/mainFunctions.cc.o
  /home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/dataVisualizer.h
  /home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/distanceService.h
  /home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/grasp.h
+ /home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/localSearch.h
  /home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/mainFunctions.h
  /home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/parameters.h
  /home/alvaro/Escritorio/DAA-Practicas/DAA-Part_2/Práctica 5. VRPT-SWTS-20250322/includes/position.h

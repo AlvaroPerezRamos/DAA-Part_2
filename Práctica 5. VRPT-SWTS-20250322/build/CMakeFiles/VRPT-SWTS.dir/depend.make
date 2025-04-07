@@ -26,10 +26,24 @@ CMakeFiles/VRPT-SWTS.dir/src/grasp.cc.o: ../includes/transportRouteBuilder.h
 CMakeFiles/VRPT-SWTS.dir/src/grasp.cc.o: ../includes/vehicle.h
 CMakeFiles/VRPT-SWTS.dir/src/grasp.cc.o: ../src/grasp.cc
 
+CMakeFiles/VRPT-SWTS.dir/src/localSearch.cc.o: ../includes/collectionZone.h
+CMakeFiles/VRPT-SWTS.dir/src/localSearch.cc.o: ../includes/distanceService.h
+CMakeFiles/VRPT-SWTS.dir/src/localSearch.cc.o: ../includes/grasp.h
+CMakeFiles/VRPT-SWTS.dir/src/localSearch.cc.o: ../includes/localSearch.h
+CMakeFiles/VRPT-SWTS.dir/src/localSearch.cc.o: ../includes/parameters.h
+CMakeFiles/VRPT-SWTS.dir/src/localSearch.cc.o: ../includes/position.h
+CMakeFiles/VRPT-SWTS.dir/src/localSearch.cc.o: ../includes/problemInstance.h
+CMakeFiles/VRPT-SWTS.dir/src/localSearch.cc.o: ../includes/routeBuilder.h
+CMakeFiles/VRPT-SWTS.dir/src/localSearch.cc.o: ../includes/soloidWasteTransferesStation.h
+CMakeFiles/VRPT-SWTS.dir/src/localSearch.cc.o: ../includes/transportRouteBuilder.h
+CMakeFiles/VRPT-SWTS.dir/src/localSearch.cc.o: ../includes/vehicle.h
+CMakeFiles/VRPT-SWTS.dir/src/localSearch.cc.o: ../src/localSearch.cc
+
 CMakeFiles/VRPT-SWTS.dir/src/main.cc.o: ../includes/collectionZone.h
 CMakeFiles/VRPT-SWTS.dir/src/main.cc.o: ../includes/dataVisualizer.h
 CMakeFiles/VRPT-SWTS.dir/src/main.cc.o: ../includes/distanceService.h
 CMakeFiles/VRPT-SWTS.dir/src/main.cc.o: ../includes/grasp.h
+CMakeFiles/VRPT-SWTS.dir/src/main.cc.o: ../includes/localSearch.h
 CMakeFiles/VRPT-SWTS.dir/src/main.cc.o: ../includes/mainFunctions.h
 CMakeFiles/VRPT-SWTS.dir/src/main.cc.o: ../includes/parameters.h
 CMakeFiles/VRPT-SWTS.dir/src/main.cc.o: ../includes/position.h
@@ -46,6 +60,7 @@ CMakeFiles/VRPT-SWTS.dir/src/mainFunctions.cc.o: ../includes/collectionZone.h
 CMakeFiles/VRPT-SWTS.dir/src/mainFunctions.cc.o: ../includes/dataVisualizer.h
 CMakeFiles/VRPT-SWTS.dir/src/mainFunctions.cc.o: ../includes/distanceService.h
 CMakeFiles/VRPT-SWTS.dir/src/mainFunctions.cc.o: ../includes/grasp.h
+CMakeFiles/VRPT-SWTS.dir/src/mainFunctions.cc.o: ../includes/localSearch.h
 CMakeFiles/VRPT-SWTS.dir/src/mainFunctions.cc.o: ../includes/mainFunctions.h
 CMakeFiles/VRPT-SWTS.dir/src/mainFunctions.cc.o: ../includes/parameters.h
 CMakeFiles/VRPT-SWTS.dir/src/mainFunctions.cc.o: ../includes/position.h

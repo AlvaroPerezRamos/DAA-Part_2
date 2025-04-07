@@ -1,5 +1,6 @@
 #include "../includes/main-functions.h"
 #include "../includes/localSearch.h"
+#include <ctime>
 
 /**
  * @brief Main function
@@ -27,6 +28,7 @@ int main(int argc, char* argv[]) {
   os << "========================================\n";
 
   SummaryReporter reporter;
+  std::time(0);
   auto start_time = std::chrono::high_resolution_clock::now();
 
   try {

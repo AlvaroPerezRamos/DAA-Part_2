@@ -20,12 +20,13 @@
 #include <iostream>
 #include <stdexcept>
 
-#include "../includes/dataVisualizer.h"
-#include "../includes/grasp.h"
-#include "../includes/problemReader.h"
-#include "../includes/summaryReporter.h"
-#include "../includes/transportRouteBuilder.h"
-#include "../includes/vehicle.h"
+#include "dataVisualizer.h"
+#include "grasp.h"
+#include "problemReader.h"
+#include "summaryReporter.h"
+#include "transportRouteBuilder.h"
+#include "vehicle.h"
+#include "localSearch.h"
 
 constexpr int DEFAULT_GRASP_ITERATIONS = 100;
 constexpr int DEFAULT_LRC_SIZE = 2;

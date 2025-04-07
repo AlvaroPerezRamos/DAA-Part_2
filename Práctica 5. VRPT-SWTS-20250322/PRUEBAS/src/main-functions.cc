@@ -1,4 +1,5 @@
 #include "../includes/main-functions.h"
+#include "../includes/localSearch.h"
 
 /**
  * @brief Print help message
@@ -213,6 +214,34 @@ void process_batch(const std::string& directory, SummaryReporter& reporter,
       os << "\n";
     }
 
+    MultistartSearch local_search(
+        std::make_unique<EuclideanDistanceService>(), DEFAULT_GRASP_ITERATIONS,
+        DEFAULT_GRASP_ITERATIONS);
+    auto local_search_result = local_search.solve(instance);
+    os << "\nLocal Search Result:\n";
+    os << "========================================\n";
+    os << "Best Local Search Distance: "
+       << local_search_result.back().total_distance << "\n";
+    os << "Best Local Search Routes:\n";
+    for (const auto& route : local_search_result) {
+      os << "Route: ";
+      for (int stop : route.path) {
+        if (stop == -1)
+          os << "D ";
+        else if (stop <= -2)
+          os << "T" << (-stop - 1) << " ";  // T0, T1, T2, etc.
+        else
+          os << stop + 1 << " ";  // +1 to match input file numbering
+      }
+      os << route.total_distance << " km\n";
+    }
+    os << "========================================\n";
+    os << "Local Search Execution Time: "
+       << std::floor(local_search_result.back().total_time / 60) << "h "
+       << static_cast<int>(local_search_result.back().total_time) % 60
+       << " min\n";
+    os << "========================================\n";
+    
     auto instance_end = std::chrono::high_resolution_clock::now();
     double instance_time =
         std::chrono::duration<double>(instance_end - instance_start).count();
@@ -273,7 +302,34 @@ void process_single_file(const std::string& filename, SummaryReporter& reporter,
     os << "\n";
   }
 
-  auto instance_end = std::chrono::high_resolution_clock::now();
+  MultistartSearch local_search(
+      std::make_unique<EuclideanDistanceService>(), DEFAULT_GRASP_ITERATIONS,
+      DEFAULT_GRASP_ITERATIONS);
+  auto local_search_result = local_search.solve(instance);
+  os << "\nLocal Search Result:\n";
+  os << "========================================\n";
+  os << "Best Local Search Distance: "
+     << local_search_result.back().total_distance << "\n";
+  os << "Best Local Search Routes:\n";
+  for (const auto& route : local_search_result) {
+    os << "Route: ";
+    for (int stop : route.path) {
+      if (stop == -1)
+        os << "D ";
+      else if (stop <= -2)
+        os << "T" << (-stop - 1) << " ";  // T0, T1, T2, etc.
+      else
+        os << stop + 1 << " ";  // +1 to match input file numbering
+    }
+    os << route.total_distance << " km\n";
+  }
+  os << "========================================\n";
+  os << "Local Search Execution Time: "
+     << std::floor(local_search_result.back().total_time / 60) << "h "
+     << static_cast<int>(local_search_result.back().total_time) % 60 << " min\n";
+  os << "========================================\n";
+  
+  auto instance_end =std::chrono::high_resolution_clock::now();
   double instance_time =
       std::chrono::duration<double>(instance_end - instance_start).count();
 

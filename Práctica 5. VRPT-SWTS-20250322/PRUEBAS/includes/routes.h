@@ -110,7 +110,7 @@ class GraspConstructor : public RouteBuilder {
  public:
   using Route = RouteBuilder::Route;
   GraspConstructor(std::unique_ptr<DistanceService> calculator, int lrc_size,
-                   int randomness = 1)
+                   int randomness = 0)
       : RouteBuilder(std::move(calculator)),
         lrc_size_(lrc_size),
         randomness_(randomness) {}
@@ -132,7 +132,7 @@ class GraspConstructor : public RouteBuilder {
   };
   std::vector<CandidateZone> get_lrc(
       const std::vector<CandidateZone>& candidates) const;
-  std::mt19937 rng{std::random_device{}()};
+  std::mt19937 rng{0};
 };
 
 #endif  // __GRASP_CONSTRUCTOR_H__

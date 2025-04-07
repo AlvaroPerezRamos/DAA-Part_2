@@ -70,7 +70,7 @@ void GraspConstructor::build_routes(const ProblemInstance& instance) {
         selected = &lrc[dist(rng)];
       }
 
-      // Rest of the logic remains the same...
+      // Calculate time to zone, SWTS, and depot
       double time_to_zone = (selected->distance / vehicle_speed) * 60 +
                             zones[selected->zone_id].getTimeRecolection();
       int closest_swts = distance_calculator_->get_closest_swts(

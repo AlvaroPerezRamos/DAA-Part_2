@@ -204,6 +204,33 @@ src/grasp.cc.s:
 	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/grasp.cc.s
 .PHONY : src/grasp.cc.s
 
+src/localSearch.o: src/localSearch.cc.o
+
+.PHONY : src/localSearch.o
+
+# target to build an object file
+src/localSearch.cc.o:
+	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/localSearch.cc.o
+.PHONY : src/localSearch.cc.o
+
+src/localSearch.i: src/localSearch.cc.i
+
+.PHONY : src/localSearch.i
+
+# target to preprocess a source file
+src/localSearch.cc.i:
+	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/localSearch.cc.i
+.PHONY : src/localSearch.cc.i
+
+src/localSearch.s: src/localSearch.cc.s
+
+.PHONY : src/localSearch.s
+
+# target to generate assembly for a file
+src/localSearch.cc.s:
+	$(MAKE) -f CMakeFiles/VRPT-SWTS.dir/build.make CMakeFiles/VRPT-SWTS.dir/src/localSearch.cc.s
+.PHONY : src/localSearch.cc.s
+
 src/main.o: src/main.cc.o
 
 .PHONY : src/main.o
@@ -411,6 +438,9 @@ help:
 	@echo "... src/grasp.o"
 	@echo "... src/grasp.i"
 	@echo "... src/grasp.s"
+	@echo "... src/localSearch.o"
+	@echo "... src/localSearch.i"
+	@echo "... src/localSearch.s"
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"

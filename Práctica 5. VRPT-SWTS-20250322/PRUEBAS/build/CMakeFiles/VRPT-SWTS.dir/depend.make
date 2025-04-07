@@ -6,6 +6,7 @@ CMakeFiles/VRPT-SWTS.dir/src/localSearch.cc.o: ../includes/preparations.h
 CMakeFiles/VRPT-SWTS.dir/src/localSearch.cc.o: ../includes/routes.h
 CMakeFiles/VRPT-SWTS.dir/src/localSearch.cc.o: ../src/localSearch.cc
 
+CMakeFiles/VRPT-SWTS.dir/src/main-functions.cc.o: ../includes/localSearch.h
 CMakeFiles/VRPT-SWTS.dir/src/main-functions.cc.o: ../includes/main-functions.h
 CMakeFiles/VRPT-SWTS.dir/src/main-functions.cc.o: ../includes/preparations.h
 CMakeFiles/VRPT-SWTS.dir/src/main-functions.cc.o: ../includes/routes.h

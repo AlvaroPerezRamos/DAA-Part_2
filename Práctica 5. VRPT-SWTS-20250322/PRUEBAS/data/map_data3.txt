@@ -1,0 +1,23 @@
+0 0 IF0
+20 0 IF1
+10 60 Dumpsite
+15 10 Zone 1
+13 7 Zone 2
+12 7 Zone 3
+3 11 Zone 4
+18 17 Zone 5
+0 16 Zone 6
+19 8 Zone 7
+16 18 Zone 8
+15 0 Zone 9
+0 18 Zone 10
+7 4 Zone 11
+12 8 Zone 12
+11 4 Zone 13
+10 5 Zone 14
+5 15 Zone 15
+18 17 Zone 16
+15 13 Zone 17
+17 13 Zone 18
+15 13 Zone 19
+4 9 Zone 20

@@ -2,6 +2,7 @@ file(REMOVE_RECURSE
   "CMakeFiles/VRPT-SWTS.dir/src/dataVisualizer.cc.o"
   "CMakeFiles/VRPT-SWTS.dir/src/distanceService.cc.o"
   "CMakeFiles/VRPT-SWTS.dir/src/grasp.cc.o"
+  "CMakeFiles/VRPT-SWTS.dir/src/localSearch.cc.o"
   "CMakeFiles/VRPT-SWTS.dir/src/main.cc.o"
   "CMakeFiles/VRPT-SWTS.dir/src/mainFunctions.cc.o"
   "CMakeFiles/VRPT-SWTS.dir/src/problemInstance.cc.o"

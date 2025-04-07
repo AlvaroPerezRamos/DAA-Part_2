@@ -10,18 +10,20 @@
 // #include "graspConstructor.h"
 // #include "problemInstance.h"
 
-class MultistartSearch {
+class MultistartSearch  {
  public:
-  using Route = GraspConstructor::Route;
+  using Route = RouteBuilder::Route;
 
   MultistartSearch(std::unique_ptr<DistanceService> calculator,
                    int grasp_iterations = 10, int local_search_iterations = 5)
       : distance_calculator_(std::move(calculator)),
         grasp_iterations_(grasp_iterations),
         local_search_iterations_(local_search_iterations),
-        rng_{std::random_device{}()} {}
+        rng_{0} {}
 
   std::vector<Route> solve(const ProblemInstance& instance);
+
+  
 
  private:
   std::unique_ptr<DistanceService> distance_calculator_;
