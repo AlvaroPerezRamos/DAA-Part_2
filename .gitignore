@@ -1,52 +1,38 @@
-# Prerequisites
-*.d
-
-# Compiled Object files
-*.slo
-*.lo
+# 💾 Archivos binarios y ejecutables
+bin/
+obj/
+build/
 *.o
-*.obj
-
-# Precompiled Headers
-*.gch
-*.pch
-
-# Compiled Dynamic libraries
+*.out
+*.exe
+*.a
 *.so
-*.dylib
 *.dll
 
-# Fortran module files
-*.mod
-*.smod
+# ⚙️ Archivos generados por CMake y Make
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+compile_commands.json
 
-# Compiled Static libraries
-*.lai
-*.la
-*.a
-*.lib
+# 📄 Documentación generada por Doxygen
+docs/
+html/
+latex/
 
-# Executables
-*.exe
-*.out
-*.app
+# 🗑️ Archivos de depuración y logs
+*.log
+*.tmp
+*.swp
+*.bak
+*.~*
 
-# Build directories
-**/build/
-**/bin/
-# CMake
-**/CMakeFiles/
-**/CMakeCache.txt
-**/CMakeScripts/
-**/CMakeOutput.log
-**/CMakeError.log
-**/CMakeLists.txt.user
+# 🚀 Archivos específicos de VSCode y CLion
+.vscode/
+.idea/
+*.code-workspace
 
-# Program directories generated
-**/data/
-**/map/
-
-# test directories
-test/
-test_build/
-**/PRUEBAS/
+# 🌐 Archivos de sistema (Windows / macOS / Linux)
+.DS_Store
+Thumbs.db
