@@ -128,6 +128,23 @@ GraspResult execute_grasp(const ProblemInstance& instance, std::ostream& os,
   int lrc_size = use_greedy ? 1 : DEFAULT_LRC_SIZE;
   int randomness = use_greedy ? 0 : 1;
 
+  // Vector para almacenar las líneas de la tabla
+  std::vector<std::string> table_lines;
+
+  // Cabecera de la tabla (solo para GRASP)
+  if (!use_greedy) {
+    table_lines.push_back("\nIteration Summary Table:");
+    table_lines.push_back(
+        "+-----------+------------+--------------+-------------------+---------"
+        "-----+");
+    table_lines.push_back(
+        "| Iteration | Num Trucks | Num Subroutes| Total Time        | Total "
+        "Demand |");
+    table_lines.push_back(
+        "+-----------+------------+--------------+-------------------+---------"
+        "-----+");
+  }
+
   for (int i = 0; i < iterations; ++i) {
     GraspConstructor grasp_builder(std::make_unique<EuclideanDistanceService>(),
                                    lrc_size, randomness);
@@ -136,9 +153,14 @@ GraspResult execute_grasp(const ProblemInstance& instance, std::ostream& os,
 
     double current_distance = 0.0;
     double current_time = 0.0;
+    int total_subroutes = 0;
+    double total_demand = 0.0;
+
     for (const auto& route : current_routes) {
       current_distance += route.total_distance;
       current_time += route.total_time;
+      total_subroutes += route.subroutes;
+      total_demand += route.total_demand;
     }
 
     if (current_distance < best_result.best_distance &&
@@ -150,9 +172,20 @@ GraspResult execute_grasp(const ProblemInstance& instance, std::ostream& os,
           grasp_builder.get_time_string(best_result.best_time);
     }
 
+    // Guardar línea de la tabla para esta iteración (solo GRASP)
+    if (!use_greedy) {
+      std::ostringstream line;
+      line << "| " << std::setw(9) << i + 1 << " | " << std::setw(10)
+           << current_routes.size() << " | " << std::setw(12) << total_subroutes
+           << " | " << std::setw(17)
+           << grasp_builder.get_time_string(current_time) << " | "
+           << std::setw(12) << total_demand << " |";
+      table_lines.push_back(line.str());
+    }
+
     if (information) {
       os << (use_greedy
-                 ? "\nGreedy outes Report: \n"
+                 ? "\nGreedy Routes Report: \n"
                  : "\nGRASP Iteration " + std::to_string(i + 1) + ": \n");
       os << "========================================\n";
       grasp_builder.print_report(instance, os);
@@ -162,9 +195,18 @@ GraspResult execute_grasp(const ProblemInstance& instance, std::ostream& os,
     }
   }
 
+  // Imprimir la tabla completa al final (solo GRASP)
+  if (!use_greedy) {
+    table_lines.push_back(
+        "+-----------+------------+--------------+-------------------+---------"
+        "-----+");
+    for (const auto& line : table_lines) {
+      os << line << "\n";
+    }
+  }
+
   return best_result;
 }
-
 void process_batch(const std::string& directory, SummaryReporter& reporter,
                    std::ostream& os, bool information) {
   std::vector<std::string> filenames;
@@ -187,6 +229,14 @@ void process_batch(const std::string& directory, SummaryReporter& reporter,
     int instance_num = extract_instance_number(filename);
     std::string prefix = "map_data" + std::to_string(instance_num);
     DataVisualizer::generate_map_data(instance, prefix);
+
+    if (information) {
+      // Matriz de distancias
+      os << "\n========================================\n";
+      os << "Distance Matrix:\n";
+      instance.print_distance_matrix(os);
+      os << "========================================\n";
+    }
 
     auto greedy_result = execute_grasp(instance, os, information, true);
     TransportRouteBuilder transport_builder(
@@ -273,7 +323,18 @@ void process_single_file(const std::string& filename, SummaryReporter& reporter,
   auto instance = ProblemReader::read_from_file(filename);
   os << "\nProcessing file: " << filename << "\n";
 
+  print_demand_report(instance.CollectionZones(),
+                      instance.parameters().collection_vehicle.capacity(), os);
+
   DataVisualizer::generate_map_data(instance, output_prefix);
+
+  if (information) {
+    // Matriz de distancias
+    os << "\n========================================\n";
+    os << "Distance Matrix:\n";
+    instance.print_distance_matrix(os);
+    os << "========================================\n";
+  }
 
   auto greedy_result = execute_grasp(instance, os, information, true);
 
