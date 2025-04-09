@@ -7,7 +7,7 @@ std::vector<MultistartSearch::Route> MultistartSearch::solve(
 
   for (int i = 0; i < grasp_iterations_; ++i) {
     // 1. Fase constructiva con GRASP
-    GraspConstructor grasp(std::make_unique<EuclideanDistanceService>(), 3);
+    GraspConstructor grasp(std::make_unique<EuclideanDistanceService>(), 2);
     grasp.build_routes(instance);
     std::vector<Route> current_solution = grasp.get_routes();
 
@@ -20,8 +20,25 @@ std::vector<MultistartSearch::Route> MultistartSearch::solve(
     if (current_cost < best_cost) {
       best_cost = current_cost;
       best_solution = current_solution;
-    }
+    } else {
+      break;
+    } 
   }
+
+  // total time y demand
+  double total_time = 0;
+  double total_demand = 0;
+  for (const auto& route : best_solution) {
+    total_time += route.total_time;
+    total_demand += route.total_demand;
+  }
+  std::cout << "Total time: " << total_time << " minutes\n";
+  std::cout << "Total distance: " << best_cost << " km\n";
+  std::cout << "Total demand: " << total_demand << " kg\n";
+  std::cout << "Total subroutes: " << best_solution.back().subroutes
+            << "\n";
+  std::cout << "Total vehicles: " << best_solution.size() << "\n";
+  std::cout << "Total routes: " << best_solution.size() << "\n";
 
   return best_solution;
 }
@@ -34,22 +51,35 @@ void MultistartSearch::local_search(std::vector<Route>& solution,
     std::vector<Route> new_solution = solution;
 
     // Aplicar un movimiento aleatorio
-    std::uniform_int_distribution<int> move_dist(0, 3);
+    std::uniform_int_distribution<int> move_dist(0, 4);
     switch (move_dist(rng_)) {
       case 0:
+        // std::cout << "Reinsertion move\n";
         reinsertion_move(new_solution, instance);
         break;
       case 1:
+        // std::cout << "Swap move\n";
         swap_move(new_solution, instance);
         break;
       case 2:
+        // std::cout << "2-opt move\n";
         two_opt_move(new_solution, instance);
         break;
       case 3:
+        // std::cout << "Exchange move\n";
         exchange_move(new_solution, instance);
         break;
+      // reiseriotn entre rutas
+      case 4:
+        // std::cout << "Reinsertion between routes move\n";
+        reinsertion_between_routes(new_solution, instance);
+        break;
+      default:
+        throw std::runtime_error("Invalid move type");
+        break;  // No hacer nada
     }
 
+    // Evaluar nueva solución
     double new_cost = evaluate_solution(new_solution);
 
     if (new_cost < current_cost) {
@@ -57,6 +87,12 @@ void MultistartSearch::local_search(std::vector<Route>& solution,
       current_cost = new_cost;
       i = -1;  // Reiniciar iteraciones si hay mejora
     }
+  }
+
+  // Tiempo total de la solución
+  double total_time = 0;
+  for (const auto& route : solution) {
+    total_time += route.total_time;
   }
 }
 
@@ -197,6 +233,47 @@ void MultistartSearch::exchange_move(std::vector<Route>& solution,
     // Deshacer si no es factible
     std::swap(solution[route1].path[node1_pos],
               solution[route2].path[node2_pos]);
+  }
+}
+
+// Movimiento de reinserción entre rutas
+void MultistartSearch::reinsertion_between_routes(
+    std::vector<Route>& solution, const ProblemInstance& instance) {
+  if (solution.size() < 2) return;
+
+  // Seleccionar dos rutas diferentes
+  std::uniform_int_distribution<int> route_dist(0, solution.size() - 1);
+  int from_route = route_dist(rng_);
+  int to_route = route_dist(rng_);
+  while (to_route == from_route) {
+    to_route = route_dist(rng_);
+  }
+
+  if (solution[from_route].path.size() < 2) return;
+
+  // Seleccionar nodo a mover (excluyendo depósito/SWTS)
+  std::uniform_int_distribution<int> node_dist(
+      1, solution[from_route].path.size() - 2);
+  int node_pos = node_dist(rng_);
+  int node = solution[from_route].path[node_pos];
+
+  // Insertar en posición aleatoria en ruta destino
+  std::uniform_int_distribution<int> insert_dist(
+      1, solution[to_route].path.size() - 1);
+  int insert_pos = insert_dist(rng_);
+
+  // Realizar movimiento
+  solution[from_route].path.erase(solution[from_route].path.begin() + node_pos);
+  solution[to_route].path.insert(solution[to_route].path.begin() + insert_pos,
+                                 node);
+
+  // Verificar factibilidad
+  if (!is_feasible(solution[from_route], instance) ||
+      !is_feasible(solution[to_route], instance)) {
+    // Deshacer si no es factible
+    solution[to_route].path.erase(solution[to_route].path.begin() + insert_pos);
+    solution[from_route].path.insert(
+        solution[from_route].path.begin() + node_pos, node);
   }
 }
 

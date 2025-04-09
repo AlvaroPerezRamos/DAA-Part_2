@@ -32,13 +32,20 @@ class MultistartSearch  {
   std::mt19937 rng_;
 
   // Movimientos de búsqueda local
+  // Movimiento de reinserción
   void reinsertion_move(std::vector<Route>& solution,
                         const ProblemInstance& instance);
+  // Movimiento de intercambio (swap)
   void swap_move(std::vector<Route>& solution, const ProblemInstance& instance);
+  // Movimiento de 2-opt
   void two_opt_move(std::vector<Route>& solution,
                     const ProblemInstance& instance);
+  // Movimiento de intercambio entre rutas
   void exchange_move(std::vector<Route>& solution,
                      const ProblemInstance& instance);
+  // Movimiento de reinserción entre rutas
+  void reinsertion_between_routes(std::vector<Route>& solution,
+                                  const ProblemInstance& instance);
 
   // Función de evaluación
   double evaluate_solution(const std::vector<Route>& solution) const;

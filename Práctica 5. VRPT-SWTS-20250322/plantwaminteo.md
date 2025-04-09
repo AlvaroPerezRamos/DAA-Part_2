@@ -67,3 +67,9 @@ Random_VMD {
 }
 
  Generar con grasp y mejorar 
+
+
+
+inter rute eval muve 
+
+pera cada 

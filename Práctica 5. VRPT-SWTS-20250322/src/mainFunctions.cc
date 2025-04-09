@@ -129,84 +129,174 @@ GraspResult execute_grasp(const ProblemInstance& instance, std::ostream& os,
   int randomness = use_greedy ? 0 : 1;
 
   // Vector para almacenar las líneas de la tabla
-  std::vector<std::string> table_lines;
 
-  // Cabecera de la tabla (solo para GRASP)
-  if (!use_greedy) {
-    table_lines.push_back("\nIteration Summary Table:");
-    table_lines.push_back(
-        "+-----------+------------+--------------+-------------------+---------"
-        "-----+");
-    table_lines.push_back(
-        "| Iteration | Num Trucks | Num Subroutes| Total Time        | Total "
-        "Demand |");
-    table_lines.push_back(
-        "+-----------+------------+--------------+-------------------+---------"
-        "-----+");
-  }
+  ResultTable table(
+      {"Iteration", "Trucks", "Subroutes", "Total Time", "Demand"});
 
+  int noMejora = 0;
   for (int i = 0; i < iterations; ++i) {
     GraspConstructor grasp_builder(std::make_unique<EuclideanDistanceService>(),
                                    lrc_size, randomness);
     grasp_builder.build_routes(instance);
     auto current_routes = grasp_builder.get_routes();
 
-    double current_distance = 0.0;
-    double current_time = 0.0;
-    int total_subroutes = 0;
-    double total_demand = 0.0;
-
-    for (const auto& route : current_routes) {
-      current_distance += route.total_distance;
-      current_time += route.total_time;
-      total_subroutes += route.subroutes;
-      total_demand += route.total_demand;
+    TransportRouteBuilder transport_builder(
+        std::make_unique<EuclideanDistanceService>(), current_routes);
+    transport_builder.build_routes(instance);
+    auto transport_routes = transport_builder.get_routes();
+    if (transport_routes.empty()) {
+      throw std::runtime_error("Error: No transport routes found");
     }
 
-    if (current_distance < best_result.best_distance &&
-        current_time < best_result.best_time) {
-      best_result.best_distance = current_distance;
-      best_result.best_time = current_time;
+    // Cálculo de métricas
+    auto metrics = calculate_metrics(current_routes, transport_routes);
+
+    double total_transport_time = 0.0;
+    for (const auto& route : transport_routes) {
+      total_transport_time += route.total_time;
+    }
+
+    if (metrics.total_distance < best_result.best_distance &&
+        metrics.total_time < best_result.best_time) {
+      best_result.best_distance = metrics.total_distance;
+      best_result.best_time = metrics.total_time;
       best_result.best_routes = current_routes;
       best_result.best_time_str =
           grasp_builder.get_time_string(best_result.best_time);
+    } else {
+      noMejora++;
+      if (noMejora > 100) {
+        os << "No improvement in the last 10 iterations. Stopping GRASP.\n";
+        break;
+      }
     }
 
     // Guardar línea de la tabla para esta iteración (solo GRASP)
-    if (!use_greedy) {
-      std::ostringstream line;
-      line << "| " << std::setw(9) << i + 1 << " | " << std::setw(10)
-           << current_routes.size() << " | " << std::setw(12) << total_subroutes
-           << " | " << std::setw(17)
-           << grasp_builder.get_time_string(current_time) << " | "
-           << std::setw(12) << total_demand << " |";
-      table_lines.push_back(line.str());
-    }
 
+    // Añadir a la tabla
+    table.add_row({std::to_string(i + 1), std::to_string(current_routes.size()),
+                   std::to_string(metrics.subroutes),
+                    grasp_builder.get_time_string(metrics.total_time),
+                   std::to_string(metrics.total_demand)});
+    
+    // Imprimir tabla
     if (information) {
-      os << (use_greedy
-                 ? "\nGreedy Routes Report: \n"
-                 : "\nGRASP Iteration " + std::to_string(i + 1) + ": \n");
-      os << "========================================\n";
-      grasp_builder.print_report(instance, os);
-    } else {
-      use_greedy ? grasp_builder.print_statistics(best_result.best_routes, os)
-                 : void();
+      os << table.to_string();
+      os << "\n=========================================\n";
     }
-  }
-
-  // Imprimir la tabla completa al final (solo GRASP)
-  if (!use_greedy) {
-    table_lines.push_back(
-        "+-----------+------------+--------------+-------------------+---------"
-        "-----+");
-    for (const auto& line : table_lines) {
-      os << line << "\n";
-    }
+    // Imprimir estadísticas
+    print_reports(grasp_builder, transport_builder, instance, os,
+                 information, use_greedy, i, best_result);
   }
 
   return best_result;
 }
+
+void print_best_grasp_report(const GraspResult& best_grasp, std::ostream& os) {
+  os << "\nBest GRASP Routes Report:\n";
+  os << "========================================\n";
+  os << "Best GRASP Distance: " << best_grasp.best_distance << "\n";
+  os << "Best GRASP Time: " << best_grasp.best_time_str << "\n";
+  os << "Best GRASP Routes:\n";
+  for (const auto& route : best_grasp.best_routes) {
+    os << "Route: ";
+    for (int stop : route.path) {
+      if (stop == -1)
+        os << "D ";
+      else if (stop <= -2)
+        os << "T" << (-stop - 1) << " ";  // T0, T1, T2, etc.
+      else
+        os << stop + 1 << " ";  // +1 to match input file numbering
+    }
+    os << "\n";
+  }
+
+  // toatal time transport
+  double total_demand = 0;
+  double total_distance = 0;
+  for (const auto& route : best_grasp.transport_routes) {
+    total_demand += route.total_waste;
+    total_distance += route.total_distance;
+  }
+
+  os << "==============================\n";
+  os << "Transport Routes Report:\n";
+  os << "========================================\n";
+  os << "Total time: " << best_grasp.transport_time_str << "\n";
+  os << "Total distance: " << total_distance << " km\n";
+  os << "Total demand: " << total_demand << " kg\n";
+  os << "Total vehicles: " << best_grasp.transport_routes.size() << "\n";
+  os << "Total routes: " << best_grasp.transport_routes.size() << "\n";
+  os << "Trasnport routes: \n";
+  for (const auto& route : best_grasp.transport_routes) {
+    os << "Route: ";
+    for (int stop : route.path) {
+      if (stop == -1)
+        os << "L ";
+      else if (stop <= -2)
+        os << "T" << (-stop - 1) << " ";  // T0, T1, T2, etc.
+      else
+        os << stop + 1 << " ";  // +1 to match input file numbering
+    }
+    os << "\n";
+  }
+  os << "========================================\n";
+}
+
+void print_reports(const GraspConstructor& grasp_builder,
+                   const TransportRouteBuilder& transport_builder,
+                   const ProblemInstance& instance, std::ostream& os,
+                   const bool information, const bool use_greedy, const int i,
+                   GraspResult& best_result) {
+  auto current_routes = grasp_builder.get_routes();
+  auto transport_routes = transport_builder.get_routes();
+  if (information) {
+    os << (use_greedy ? "\nGreedy Routes Report: \n"
+                      : "\nGRASP Iteration " + std::to_string(i + 1) + ": \n");
+    os << "========================================\n";
+    grasp_builder.print_report(instance, os);
+    os << "========================================\n";
+    os << "Transport Routes Report:\n";
+    transport_builder.print_report(instance, os);
+    os << "========================================\n";
+  } else {
+    os << (use_greedy ? "\nGreedy Routes Report: \n" : "");
+    use_greedy ? grasp_builder.print_statistics(current_routes, os) : void();
+    os << (use_greedy ? "========================================\n" : "");
+    os << (use_greedy ? "Transport Routes Report:\n" : "");
+    use_greedy ? transport_builder.print_statistics(transport_routes, os)
+               : void();
+  }
+}
+
+void print_best_local_search_report(
+    const std::vector<RouteBuilder::Route>& local_search_result,
+    std::ostream& os) {
+  os << "\nLocal Search Result:\n";
+  os << "========================================\n";
+  os << "Best Local Search Distance: "
+     << local_search_result.back().total_distance << "\n";
+  os << "Best Local Search Routes:\n";
+  for (const auto& route : local_search_result) {
+    os << "Route: ";
+    for (int stop : route.path) {
+      if (stop == -1)
+        os << "D ";
+      else if (stop <= -2)
+        os << "T" << (-stop - 1) << " ";  // T0, T1, T2, etc.
+      else
+        os << stop + 1 << " ";  // +1 to match input file numbering
+    }
+    os << route.total_distance << " km\n";
+  }
+  os << "========================================\n";
+  os << "Local Search Execution Time: "
+     << std::floor(local_search_result.back().total_time / 60) << "h "
+     << static_cast<int>(local_search_result.back().total_time) % 60
+     << " min\n";
+  os << "========================================\n";
+}
+
 void process_batch(const std::string& directory, SummaryReporter& reporter,
                    std::ostream& os, bool information) {
   std::vector<std::string> filenames;
@@ -239,76 +329,30 @@ void process_batch(const std::string& directory, SummaryReporter& reporter,
     }
 
     auto greedy_result = execute_grasp(instance, os, information, true);
-    TransportRouteBuilder transport_builder(
-        std::make_unique<EuclideanDistanceService>());
-    transport_builder.build_routes(instance);
-    auto transport_routes = transport_builder.get_routes();
-
-    if (information) {
-      os << "\n========================================\n";
-      os << "Transport Routes Report:\n";
-      transport_builder.print_report(instance, os);
-    } else {
-      os << "\n========================================\n";
-      os << "Transport Routes Report:\n";
-      transport_builder.print_statistics(transport_routes, os);
-    }
 
     auto best_grasp = execute_grasp(instance, os, information);
     if (best_grasp.best_routes.empty()) {
       throw std::runtime_error("Error: No routes found in GRASP");
     }
-    os << "\nBest GRASP Routes Report:\n";
-    os << "========================================\n";
-    os << "Best GRASP Distance: " << best_grasp.best_distance << "\n";
-    os << "Best GRASP Time: " << best_grasp.best_time_str << "\n";
-    os << "Best GRASP Routes:\n";
-    for (const auto& route : best_grasp.best_routes) {
-      os << "Route: ";
-      for (int stop : route.path) {
-        if (stop == -1)
-          os << "D ";
-        else if (stop <= -2)
-          os << "T" << (-stop - 1) << " ";  // T0, T1, T2, etc.
-        else
-          os << stop + 1 << " ";  // +1 to match input file numbering
-      }
-      os << "\n";
-    }
+
+    print_best_grasp_report(best_grasp, os);
 
     MultistartSearch local_search(std::make_unique<EuclideanDistanceService>(),
                                   DEFAULT_GRASP_ITERATIONS,
                                   DEFAULT_GRASP_ITERATIONS);
     auto local_search_result = local_search.solve(instance);
-    os << "\nLocal Search Result:\n";
-    os << "========================================\n";
-    os << "Best Local Search Distance: "
-       << local_search_result.back().total_distance << "\n";
-    os << "Best Local Search Routes:\n";
-    for (const auto& route : local_search_result) {
-      os << "Route: ";
-      for (int stop : route.path) {
-        if (stop == -1)
-          os << "D ";
-        else if (stop <= -2)
-          os << "T" << (-stop - 1) << " ";  // T0, T1, T2, etc.
-        else
-          os << stop + 1 << " ";  // +1 to match input file numbering
-      }
-      os << route.total_distance << " km\n";
+    
+    if (local_search_result.empty()) {
+      throw std::runtime_error("Error: No routes found in Local Search");
     }
-    os << "========================================\n";
-    os << "Local Search Execution Time: "
-       << std::floor(local_search_result.back().total_time / 60) << "h "
-       << static_cast<int>(local_search_result.back().total_time) % 60
-       << " min\n";
-    os << "========================================\n";
+
+    print_best_local_search_report(local_search_result, os);
 
     auto instance_end = std::chrono::high_resolution_clock::now();
     double instance_time =
         std::chrono::duration<double>(instance_end - instance_start).count();
 
-    reporter.record_instance(greedy_result.best_routes, transport_routes,
+    reporter.record_instance(greedy_result.best_routes, best_grasp.transport_routes,
                              instance_time);
   }
 }
@@ -338,76 +382,29 @@ void process_single_file(const std::string& filename, SummaryReporter& reporter,
 
   auto greedy_result = execute_grasp(instance, os, information, true);
 
-  TransportRouteBuilder transport_builder(
-      std::make_unique<EuclideanDistanceService>());
-  transport_builder.build_routes(instance);
-  auto transport_routes = transport_builder.get_routes();
-  if (information) {
-    os << "\n========================================\n";
-    os << "Transport Routes Report:\n";
-    transport_builder.print_report(instance, os);
-  } else {
-    os << "\n========================================\n";
-    os << "Transport Routes Report:\n";
-    transport_builder.print_statistics(transport_routes, os);
-  }
-
   auto best_grasp = execute_grasp(instance, os, information);
   if (best_grasp.best_routes.empty()) {
     throw std::runtime_error("Error: No routes found in GRASP");
   }
 
-  os << "\nBest GRASP Routes Report:\n";
-  os << "========================================\n";
-  os << "Best GRASP Distance: " << best_grasp.best_distance << "\n";
-  os << "Best GRASP Time: " << best_grasp.best_time_str << "\n";
-  os << "Best GRASP Routes:\n";
-  for (const auto& route : best_grasp.best_routes) {
-    os << "Route: ";
-    for (int stop : route.path) {
-      if (stop == -1)
-        os << "D ";
-      else if (stop <= -2)
-        os << "T" << (-stop - 1) << " ";  // T0, T1, T2, etc.
-      else
-        os << stop + 1 << " ";  // +1 to match input file numbering
-    }
-    os << "\n";
-  }
-
+  print_best_grasp_report(best_grasp, os);
+  
   MultistartSearch local_search(std::make_unique<EuclideanDistanceService>(),
                                 DEFAULT_GRASP_ITERATIONS,
                                 DEFAULT_GRASP_ITERATIONS);
   auto local_search_result = local_search.solve(instance);
-  os << "\nLocal Search Result:\n";
-  os << "========================================\n";
-  os << "Best Local Search Distance: "
-     << local_search_result.back().total_distance << "\n";
-  os << "Best Local Search Routes:\n";
-  for (const auto& route : local_search_result) {
-    os << "Route: ";
-    for (int stop : route.path) {
-      if (stop == -1)
-        os << "D ";
-      else if (stop <= -2)
-        os << "T" << (-stop - 1) << " ";  // T0, T1, T2, etc.
-      else
-        os << stop + 1 << " ";  // +1 to match input file numbering
-    }
-    os << route.total_distance << " km\n";
+  if (local_search_result.empty()) {
+    throw std::runtime_error("Error: No routes found in Local Search");
   }
-  os << "========================================\n";
-  os << "Local Search Execution Time: "
-     << std::floor(local_search_result.back().total_time / 60) << "h "
-     << static_cast<int>(local_search_result.back().total_time) % 60
-     << " min\n";
-  os << "========================================\n";
+  
+  print_best_local_search_report(local_search_result, os);
 
   auto instance_end = std::chrono::high_resolution_clock::now();
   double instance_time =
       std::chrono::duration<double>(instance_end - instance_start).count();
 
-  reporter.record_instance(greedy_result.best_routes, transport_routes,
+  reporter.record_instance(greedy_result.best_routes, 
+                            best_grasp.transport_routes,
                            instance_time);
 }
 

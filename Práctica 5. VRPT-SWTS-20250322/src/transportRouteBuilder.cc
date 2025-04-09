@@ -73,11 +73,8 @@ int TransportRouteBuilder::select_best_vehicle(
 }
 
 void TransportRouteBuilder::build_routes(const ProblemInstance& instance) {
-  GraspConstructor collection_builder(
-      std::make_unique<EuclideanDistanceService>(), 1, 0);
-  collection_builder.build_routes(instance);
-  const auto& collection_routes = collection_builder.get_routes();
-
+  // Obtener rutas de recolección
+  const auto& collection_routes = collection_routes_;
   const auto& params = instance.parameters();
   const auto& distances = instance.distances();
   const size_t num_zones = instance.CollectionZones().size();

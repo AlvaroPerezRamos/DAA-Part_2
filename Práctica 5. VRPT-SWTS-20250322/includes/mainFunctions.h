@@ -27,11 +27,65 @@
 #include "transportRouteBuilder.h"
 #include "vehicle.h"
 #include "localSearch.h"
+#include "resultTable.h"
 
-constexpr int DEFAULT_GRASP_ITERATIONS = 100;
+constexpr int DEFAULT_GRASP_ITERATIONS = 1000;
 constexpr int DEFAULT_LRC_SIZE = 2;
 
 using coutOrFile = std::pair<std::ostream*, std::unique_ptr<std::ofstream>>;
+
+namespace {
+struct Metrics {
+  double total_distance;
+  double total_time;
+  double transport_time;
+  int subroutes;
+  double total_demand;
+};
+
+Metrics calculate_metrics(
+    const std::vector<RouteBuilder::Route>& routes,
+    const std::vector<TransportRouteBuilder::TransportRoute>& transport) {
+  Metrics m{0, 0, 0, 0, 0};
+
+  for (const auto& r : routes) {
+    m.total_distance += r.total_distance;
+    m.total_time += r.total_time;
+    m.subroutes += r.subroutes;
+    m.total_demand += r.total_demand;
+  }
+
+  for (const auto& t : transport) {
+    m.total_distance += t.total_distance;
+    m.transport_time += t.total_time;
+  }
+
+  m.total_time += m.transport_time;
+  return m;
+}
+
+void printt_greedy_info(GraspConstructor& grasp,
+                        TransportRouteBuilder& transport,
+                        const ProblemInstance& instance, std::ostream& os) {
+  os << "\nGreedy Construction:\n";
+  os << "----------------------------\n";
+  grasp.print_report(instance, os);
+  os << "----------------------------\n";
+  transport.print_report(instance, os);
+  os << "----------------------------\n";
+}
+
+void print_iteration_info(int iteration, GraspConstructor& grasp,
+                          TransportRouteBuilder& transport,
+                          const ProblemInstance& instance, std::ostream& os) {
+  os << "\nIteration " << (iteration + 1) << ":\n";
+  os << "----------------------------\n";
+  grasp.print_report(instance, os);
+  os << "----------------------------\n";
+  transport.print_report(instance, os);
+  os << "----------------------------\n";
+}
+}  // namespace
 
 /**
  * @brief structure to hold the result of the GRASP algorithm
@@ -41,6 +95,8 @@ struct GraspResult {
   std::string best_time_str;
   double best_time;
   std::vector<RouteBuilder::Route> best_routes;
+  std::vector<TransportRouteBuilder::TransportRoute> transport_routes;
+  std::string transport_time_str;
 };
 
 /**
@@ -125,5 +181,37 @@ GraspResult execute_grasp(const ProblemInstance& instance,
  * @return program_options - Program options
  */
 program_options process_arguments(int argc, char* argv[]);
+
+/**
+ * @brief Print the reports of the GRASP and transport routes
+ * @param grasp - Grasp constructor
+ * @param transport - Transport route builder
+ * @param instance - Problem instance
+ * @param os - Output stream
+ * @param information - Flag to show detailed information
+ * @param use_greedy - Flag to use greedy algorithm
+ * @param iteration - Current iteration number
+ * @param best_result - Best result of the GRASP algorithm
+ */
+void print_reports(
+    GraspConstructor& grasp, TransportRouteBuilder& transport,
+    const ProblemInstance& instance, std::ostream& os = std::cout,
+    bool information = false, bool use_greedy = false, int iteration = 0,
+    GraspResult& best_result);
+
+/**
+ * @brief Print the best GRASP report
+ * @param best_grasp - Best grasp result
+ * @param os - Output stream
+ */
+void print_best_grasp_report(const GraspResult& best_grasp, std::ostream& os);
+
+/**
+ * @brief Print the best local search report
+ * @param local_search_result - Local search result
+ * @param os - Output stream
+ */
+void print_best_local_search_report(const std::vector<RouteBuilder::Route>& local_search_result,
+                                     std::ostream& os = std::cout);
 
 #endif  // __MAINFUNCTIONS_H__

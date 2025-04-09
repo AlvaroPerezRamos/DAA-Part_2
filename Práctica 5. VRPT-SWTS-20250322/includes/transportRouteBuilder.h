@@ -50,8 +50,10 @@ class TransportRouteBuilder : public RouteBuilder {
    * @brief Constructor for TransportRouteBuilder
    * @param calculator - Distance calculator
    */
-  TransportRouteBuilder(std::unique_ptr<DistanceService> calculator)
-      : RouteBuilder(std::move(calculator)) {}
+  TransportRouteBuilder(std::unique_ptr<DistanceService> calculator, 
+                        std::vector<RouteBuilder::Route> collection_routes)
+      : RouteBuilder(std::move(calculator)), 
+        collection_routes_(std::move(collection_routes)) {}
   
   /**
    * @brief Destructor for TransportRouteBuilder
@@ -89,6 +91,7 @@ class TransportRouteBuilder : public RouteBuilder {
  private:
   std::vector<TransportRoute> routes_;
   std::vector<TransportTask> tasks_;
+  std::vector<RouteBuilder::Route> collection_routes_;
 
   /**
    * @brief Extract the transport tasks from the collection routes
