@@ -6,11 +6,11 @@
 #include <random>
 #include <vector>
 
-#include "routeBuilder.h"
 #include "grasp.h"
 #include "problemInstance.h"
+#include "routeBuilder.h"
 
-class MultistartSearch  {
+class MultistartSearch {
  public:
   using Route = RouteBuilder::Route;
 
@@ -21,11 +21,9 @@ class MultistartSearch  {
         local_search_iterations_(local_search_iterations),
         rng_{0} {}
 
-  std::vector<Route> solve(const ProblemInstance& instance);
+  virtual std::vector<Route> solve(const ProblemInstance& instance);
 
-  
-
- private:
+ protected:
   std::unique_ptr<DistanceService> distance_calculator_;
   int grasp_iterations_;
   int local_search_iterations_;

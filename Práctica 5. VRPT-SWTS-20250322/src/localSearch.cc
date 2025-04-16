@@ -25,21 +25,6 @@ std::vector<MultistartSearch::Route> MultistartSearch::solve(
     } 
   }
 
-  // total time y demand
-  double total_time = 0;
-  double total_demand = 0;
-  for (const auto& route : best_solution) {
-    total_time += route.total_time;
-    total_demand += route.total_demand;
-  }
-  std::cout << "Total time: " << total_time << " minutes\n";
-  std::cout << "Total distance: " << best_cost << " km\n";
-  std::cout << "Total demand: " << total_demand << " kg\n";
-  std::cout << "Total subroutes: " << best_solution.back().subroutes
-            << "\n";
-  std::cout << "Total vehicles: " << best_solution.size() << "\n";
-  std::cout << "Total routes: " << best_solution.size() << "\n";
-
   return best_solution;
 }
 

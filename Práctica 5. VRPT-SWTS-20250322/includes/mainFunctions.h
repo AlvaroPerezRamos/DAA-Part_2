@@ -18,19 +18,22 @@
 #include <cmath>
 #include <iomanip>
 #include <iostream>
+#include <limits>
 #include <stdexcept>
+#include <vector>
 
 #include "dataVisualizer.h"
 #include "grasp.h"
+#include "localSearch.h"
 #include "problemReader.h"
+#include "resultTable.h"
 #include "summaryReporter.h"
 #include "transportRouteBuilder.h"
 #include "vehicle.h"
-#include "localSearch.h"
-#include "resultTable.h"
+#include "gvns.h"
 
 constexpr int DEFAULT_GRASP_ITERATIONS = 1000;
-constexpr int DEFAULT_LRC_SIZE = 2;
+const std::vector<int> DEFAULT_LRC_SIZE = {2, 3, 4, 5};
 
 using coutOrFile = std::pair<std::ostream*, std::unique_ptr<std::ofstream>>;
 
@@ -64,7 +67,7 @@ Metrics calculate_metrics(
   return m;
 }
 
-void printt_greedy_info(GraspConstructor& grasp,
+void print_greedy_info(GraspConstructor& grasp,
                         TransportRouteBuilder& transport,
                         const ProblemInstance& instance, std::ostream& os) {
   os << "\nGreedy Construction:\n";
@@ -85,7 +88,7 @@ void print_iteration_info(int iteration, GraspConstructor& grasp,
   transport.print_report(instance, os);
   os << "----------------------------\n";
 }
-}  // namespace
+}
 
 /**
  * @brief structure to hold the result of the GRASP algorithm
@@ -128,12 +131,11 @@ coutOrFile process_output_stream(int argc, char* argv[]);
 
 /**
  * @brief Print the demand report for the collection zones
- * @param zones - Collection zones
- * @param capacity_vehicle - Capacity of the vehicle
+ * @param instance - Problem instance
  * @param os - Output stream
  */
-void print_demand_report(const std::vector<CollectionZone>& zones,
-                         double capacity_vehicle, std::ostream& os = std::cout);
+void print_demand_report(const ProblemInstance& instance,
+                         std::ostream& os = std::cout);
 
 /**
  * @brief Process a batch of files in a directory
@@ -172,7 +174,8 @@ int extract_instance_number(const std::string& filename);
  */
 GraspResult execute_grasp(const ProblemInstance& instance,
                           std::ostream& os = std::cout,
-                          bool information = false, bool use_greedy = false);
+                          bool information = false, bool use_greedy = false,
+                          int lrc = 2);
 
 /**
  * @brief Process command line arguments
@@ -193,11 +196,11 @@ program_options process_arguments(int argc, char* argv[]);
  * @param iteration - Current iteration number
  * @param best_result - Best result of the GRASP algorithm
  */
-void print_reports(
-    GraspConstructor& grasp, TransportRouteBuilder& transport,
-    const ProblemInstance& instance, std::ostream& os = std::cout,
-    bool information = false, bool use_greedy = false, int iteration = 0,
-    GraspResult& best_result);
+void print_reports(const GraspConstructor& grasp_builder,
+                   const TransportRouteBuilder& transport,
+                   const ProblemInstance& instance,
+                   std::ostream& os = std::cout, bool information = false,
+                   bool use_greedy = false, int i = 0);
 
 /**
  * @brief Print the best GRASP report
@@ -213,5 +216,19 @@ void print_best_grasp_report(const GraspResult& best_grasp, std::ostream& os);
  */
 void print_best_local_search_report(const std::vector<RouteBuilder::Route>& local_search_result,
                                      std::ostream& os = std::cout);
+
+/**
+ * @brief Process a problem instance
+ * @param instance - Problem instance
+ * @param filename - Name of the file
+ * @param reporter - Summary reporter
+ * @param os - Output stream
+ * @param information - Flag to show detailed information
+ * @param greedy_table - Result table for greedy algorithm
+ */
+void process_instance(const ProblemInstance& instance,
+                      const std::string& filename, SummaryReporter& reporter,
+                      std::ostream& os, bool information,
+                      ResultTable& greedy_table, ResultTable& grasp_table);
 
 #endif  // __MAINFUNCTIONS_H__
