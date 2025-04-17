@@ -18,6 +18,7 @@
 #include <string>
 
 #include "problemInstance.h"
+#include "routeBuilder.h"
 
 /**
  * @brief Data visualization generator
@@ -32,6 +33,18 @@ class DataVisualizer {
   static void generate_map_data(
       const ProblemInstance& instance,
       const std::string& filename_prefix = "map_data");
+
+  /**
+   * @brief Generate map data solution for the problem instance
+   * @param instance - Problem instance to generate data for
+   * @param filename_prefix - Prefix for the output files
+   * @param routes - Routes to visualize
+   * 
+   */
+    static void generate_map_data_solution(
+        const ProblemInstance& instance,
+        const std::string& filename_prefix = "map_data_solution",
+        const std::vector<RouteBuilder::Route>& routes = {});
 };
 
 #endif  // __DATA_VISUALIZER_H__
