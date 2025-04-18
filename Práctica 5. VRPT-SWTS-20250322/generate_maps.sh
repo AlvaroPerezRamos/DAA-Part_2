@@ -5,7 +5,7 @@ INPUT_DIR=$1
 
 # Verificar que se ha pasado un argumento
 if [ -z "$INPUT_DIR" ]; then
-    echo "Uso: $0 <directorio_de_entrada>"
+    echo "Uso: $0 <directorio_de_entrada> [directorio_de_salida]"
     exit 1
 fi
 
@@ -24,12 +24,20 @@ if [ ${#FILES[@]} -eq 0 ]; then
     exit 1
 fi
 
-# Ejecutar Gnuplot con cada archivo individualmente
+# Directorio de salida (opcional)
+OUTPUT_DIR=${2:-"${INPUT_DIR}/output"}
+mkdir -p "$OUTPUT_DIR"
+
+# Procesar cada archivo con Gnuplot
 for file in "${FILES[@]}"; do
-    gnuplot -c plot_map.gp "$file"
+    echo "Procesando archivo: $file"
+    
+    # Nombre del archivo de salida
+    filename=$(basename "$file" .txt)
+    output_file="${OUTPUT_DIR}/${filename}.png"
+    
+    # Ejecutar Gnuplot
+    gnuplot -c plot_map.gp "$file" "$output_file"
 done
 
-# Mover los archivos generados a un directorio de salida
-OUTPUT_DIR="map/"
-mkdir -p "$OUTPUT_DIR"
-mv "$INPUT_DIR"*.png "$OUTPUT_DIR"
+echo "Procesamiento completado. Los gráficos se han guardado en: $OUTPUT_DIR"

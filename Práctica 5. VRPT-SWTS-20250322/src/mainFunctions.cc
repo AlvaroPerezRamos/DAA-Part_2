@@ -361,6 +361,9 @@ void process_instance(const ProblemInstance& instance,
          std::to_string(total_demand), std::to_string(greedy_time)});
   }
 
+  std::string prefix2 = "map_data_solve_greedy" + std::to_string(instance_num);
+  DataVisualizer::generate_map_data_solution(instance, prefix2,
+                                             greedy_result.best_routes);
   // Procesamiento GRASP
   for (int lrc_index = 0; lrc_index < DEFAULT_LRC_SIZE.size(); ++lrc_index) {
     int lrc_size = DEFAULT_LRC_SIZE[lrc_index];

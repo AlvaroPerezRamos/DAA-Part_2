@@ -43,7 +43,7 @@ void DataVisualizer::generate_map_data(const ProblemInstance& instance,
   // Write key locations
   for (const auto& swts : params.transfer_stations) {
     out_file << swts.getPosition().first << " " << swts.getPosition().second
-             << " IF" << swts.getId() << " T" + std::to_string(swts.getId() + 1) << "\n";
+             << " IF" << " T" + std::to_string(swts.getId() + 1) << "\n";
   }
   out_file << params.landfill.first << " " << params.landfill.second
            << " Dumpsite L\n";
@@ -61,7 +61,7 @@ void DataVisualizer::generate_map_data_solution(
   namespace fs = std::filesystem;
 
   // Create output directory if it doesn't exist
-  const std::string output_dir = "solved_data";
+  const std::string output_dir = "solve_data";
   if (!fs::exists(output_dir)) {
     fs::create_directory(output_dir);
   }
@@ -82,7 +82,7 @@ void DataVisualizer::generate_map_data_solution(
   // Write key locations
   for (const auto& swts : params.transfer_stations) {
     out_file << swts.getPosition().first << " " << swts.getPosition().second
-             << " IF" << swts.getId() << "T" + std::to_string(swts.getId()) << "\n";
+             << " IF" << " T" + std::to_string(swts.getId() + 1) << "\n";
   }
   out_file << params.landfill.first << " " << params.landfill.second
            << " Dumpsite L\n";
@@ -95,10 +95,11 @@ void DataVisualizer::generate_map_data_solution(
 
   // Write routes
   for (const auto& route : routes) {
+    out_file << "Route: ";
     for (int stop : route.path) {
       if (stop == -1)
         out_file << "D ";
-      else if (stop <= -2)
+      else if (stop <= -2)  // Para todas las estaciones de transferencia
         out_file << "T" << (-stop - 1) << " ";  // T0, T1, T2, etc.
       else
         out_file << stop + 1 << " ";  // +1 to match input file numbering
