@@ -57,7 +57,9 @@ void DataVisualizer::generate_map_data(const ProblemInstance& instance,
 
 void DataVisualizer::generate_map_data_solution(
     const ProblemInstance& instance, const std::string& filename_prefix,
-    const std::vector<RouteBuilder::Route>& routes) {
+    const std::vector<RouteBuilder::Route>& routes,
+    const std::vector<TransportRouteBuilder::TransportRoute>&
+        transport_routes) {
   namespace fs = std::filesystem;
 
   // Create output directory if it doesn't exist
@@ -103,6 +105,18 @@ void DataVisualizer::generate_map_data_solution(
         out_file << "T" << (-stop - 1) << " ";  // T0, T1, T2, etc.
       else
         out_file << stop + 1 << " ";  // +1 to match input file numbering
+    }
+    out_file << "\n";
+  }
+
+  // Write transport routes
+  for (const auto& transport_route : transport_routes) {
+    out_file << "Transport Route: ";
+    for (int stop : transport_route.path) {
+      if (stop == -1)
+        out_file << "L ";
+      else if (stop <= -2)  // Para todas las estaciones de transferencia
+        out_file << "T" << (-stop - 1) << " ";  // T0, T1, T2, etc.
     }
     out_file << "\n";
   }

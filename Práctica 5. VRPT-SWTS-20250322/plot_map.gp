@@ -13,13 +13,16 @@ get_coords(id) = system(sprintf("awk '$4 == \"%s\" {print $1, $2}' '%s'", id, in
 
 # Detección y procesamiento de rutas
 has_routes = 0
+has_transport_routes = 0
 route_data_file = "temp_route_data.dat"
+transport_route_data_file = "temp_transport_route_data.dat"
 
-# Buscar si hay líneas que comienzan con "Route:"
+# Buscar si hay líneas de ruta
 stats input_file using (strcol(1) eq "Route:" ? (has_routes=1, 1/0) : 0) nooutput
+stats input_file using (strcol(1) eq "Transport" && strcol(2) eq "Route:" ? (has_transport_routes=1, 1/0) : 0) nooutput
 
 # Configuración del gráfico
-set title "Mapa de Zonas de Recolección y Puntos Clave"
+set title "Mapa de Zonas de Recolección, Puntos Clave y Rutas"
 set xlabel "Coordenada X"
 set ylabel "Coordenada Y"
 set grid
@@ -43,16 +46,14 @@ plot_cmd = "plot '".input_file."' using (strcol(3) eq \"Depot\" ? \$1 : NaN):(st
      '' using (strstrt(strcol(3), \"Zone\") ? \$1 : NaN):(strstrt(strcol(3), \"Zone\") ? \$2 : NaN) with points ls 4 title \"Zones\", \
      '' using (strstrt(strcol(3), \"Zone\") ? \$1 : NaN):(strstrt(strcol(3), \"Zone\") ? \$2 : NaN):4 with labels offset 0.5,0.5 notitle"
 
-# Procesamiento de rutas con colores aleatorios
+# Procesamiento de rutas de recolección
 if (has_routes) {
-    print "El archivo contiene rutas - procesando..."
+    print "El archivo contiene rutas de recolección - procesando..."
     
     # Extraer líneas de ruta
     system(sprintf("grep '^Route:' '%s' | sed 's/^Route: //' > '%s'", input_file, route_data_file))
     route_count = system(sprintf("wc -l < '%s'", route_data_file)) + 0
-    print "Número de rutas encontradas: ", route_count
-
-    routes_plot_cmd = ""
+    print "Número de rutas de recolección encontradas: ", route_count
 
     do for [i=1:route_count] {
         route_line = system(sprintf("awk 'NR==%d' '%s'", i, route_data_file))
@@ -68,19 +69,51 @@ if (has_routes) {
         }
         system(sprintf("echo '' >> '%s'", route_coords_file))
 
-        # Color aleatorio
+        # Color aleatorio para rutas de recolección (línea continua)
         r = int(rand(0)*256)
         g = int(rand(0)*256)
         b = int(rand(0)*256)
         color = sprintf("#%02X%02X%02X", r, g, b)
         style_id = i + 10
 
-        # Definir estilo directamente (no concatenar)
-        eval(sprintf("set style line %d lc rgb '%s' lw 2", style_id, color))
-        routes_plot_cmd = routes_plot_cmd.sprintf(", '%s' using 1:2 with lines ls %d title 'Ruta %d'", route_coords_file, style_id, i)
+        eval(sprintf("set style line %d lc rgb '%s' lw 2 dt 1", style_id, color))
+        plot_cmd = plot_cmd.sprintf(", '%s' using 1:2 with lines ls %d title 'Ruta recolección %d'", route_coords_file, style_id, i)
     }
+}
 
-    plot_cmd = plot_cmd.routes_plot_cmd
+# Procesamiento de rutas de transporte
+if (has_transport_routes) {
+    print "El archivo contiene rutas de transporte - procesando..."
+    
+    # Extraer líneas de ruta de transporte
+    system(sprintf("grep '^Transport Route:' '%s' | sed 's/^Transport Route: //' > '%s'", input_file, transport_route_data_file))
+    transport_route_count = system(sprintf("wc -l < '%s'", transport_route_data_file)) + 0
+    print "Número de rutas de transporte encontradas: ", transport_route_count
+
+    do for [i=1:transport_route_count] {
+        route_line = system(sprintf("awk 'NR==%d' '%s'", i, transport_route_data_file))
+        route_coords_file = sprintf("temp_transport_route_coords_%d.dat", i)
+        system(sprintf("> '%s'", route_coords_file))
+
+        do for [j=1:words(route_line)] {
+            id = word(route_line, j)
+            coords = get_coords(id)
+            if (strlen(coords) > 0) {
+                system(sprintf("echo '%s' >> '%s'", coords, route_coords_file))
+            }
+        }
+        system(sprintf("echo '' >> '%s'", route_coords_file))
+
+        # Color aleatorio para rutas de transporte (línea punteada)
+        r = int(rand(0)*256)
+        g = int(rand(0)*256)
+        b = int(rand(0)*256)
+        color = sprintf("#%02X%02X%02X", r, g, b)
+        style_id = i + 50  # Usamos un rango diferente de style IDs
+
+        eval(sprintf("set style line %d lc rgb '%s' lw 2 dt 2", style_id, color))
+        plot_cmd = plot_cmd.sprintf(", '%s' using 1:2 with lines ls %d title 'Ruta transporte %d'", route_coords_file, style_id, i)
+    }
 }
 
 # Ejecutar el comando de gráfico
@@ -92,4 +125,11 @@ if (has_routes) {
         system(sprintf("rm -f 'temp_route_coords_%d.dat'", i))
     }
     system(sprintf("rm -f '%s'", route_data_file))
+}
+
+if (has_transport_routes) {
+    do for [i=1:transport_route_count] {
+        system(sprintf("rm -f 'temp_transport_route_coords_%d.dat'", i))
+    }
+    system(sprintf("rm -f '%s'", transport_route_data_file))
 }

@@ -19,6 +19,7 @@
 
 #include "problemInstance.h"
 #include "routeBuilder.h"
+#include "transportRouteBuilder.h"
 
 /**
  * @brief Data visualization generator
@@ -44,7 +45,8 @@ class DataVisualizer {
     static void generate_map_data_solution(
         const ProblemInstance& instance,
         const std::string& filename_prefix = "map_data_solution",
-        const std::vector<RouteBuilder::Route>& routes = {});
+        const std::vector<RouteBuilder::Route>& routes = {},
+        const std::vector<TransportRouteBuilder::TransportRoute>& transport_routes = {});
 };
 
 #endif  // __DATA_VISUALIZER_H__
