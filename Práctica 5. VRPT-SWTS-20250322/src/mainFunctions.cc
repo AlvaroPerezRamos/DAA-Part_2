@@ -18,20 +18,14 @@
  */
 void print_help(std::ostream& os) {
   os << "Usage:\n"
-     << "  Single file processing: ./program -s <input_file> [options]\n"
-     << "  Batch processing:       ./program --batch <directory> [options]\n\n"
-     << "  Help:                   ./program --help\n"
+     << "  ./program -s <input_file> [options]\n\n"
      << "Options:\n"
-     << "  -b | --batch             Process all files in directory\n"
-     << " -s | --single            Process a single file\n"
-     << "  -h | --help              Show this help message\n"
-     << "  Optional arguments:\n"
-     << "    -o | --output FILE   Specify output file for results\n"
-     << "    -i | --information  Show detailed information during processing\n"
-     << "  No implementado aun: \n"
-     << "    -l | --limit <int>  Limit the number of iterations for GRASP\n"
-     << "    -r | --random <int> Number of zones to randomly select for "
-        "GRASP\n";
+     << "  -b | --batch  <directory>  Process all files in directory\n"
+     << "  -s | --single <input_file> Process a single file\n"
+     << "  -h | --help                Show this help message\n\n"
+     << "Optional options:\n"
+     << "  -o | --output <output_file>   Specify output file for results\n"
+     << "  -i | --information  Show detailed information during processing\n";
 }
 
 /**

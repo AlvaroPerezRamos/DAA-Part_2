@@ -38,8 +38,11 @@ latex/
 Thumbs.db
 
 # 📦 Otros archivos y directorios
-data/
-map/
-PRUEBAS/
-solve_data/
-solve_map/
+*data/
+*map/
+*PRUEBAS/
+
+*.tar.xz
+*.tar.gz
+*.zip
+*.rar

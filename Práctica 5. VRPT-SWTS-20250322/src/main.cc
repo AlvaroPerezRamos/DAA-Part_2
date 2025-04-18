@@ -18,10 +18,6 @@
  * @brief Main function
  */
 int main(int argc, char* argv[]) {
-  if (argc < 2 || std::string(argv[1]) == "--help" || std::string(argv[1]) == "-h") {
-    print_help();
-    return 0;
-  }
 
   // Procesar argumentos de línea de comandos
   program_options options = process_arguments(argc, argv);
