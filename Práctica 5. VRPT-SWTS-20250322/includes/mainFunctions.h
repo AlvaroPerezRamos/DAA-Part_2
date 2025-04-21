@@ -34,6 +34,7 @@
 
 constexpr int DEFAULT_GRASP_ITERATIONS = 1000;
 const std::vector<int> DEFAULT_LRC_SIZE = {2, 3, 4, 5};
+const std::vector<int> DEFAULT_KMAX_SIZE = {2, 3, 4, 5};
 
 using coutOrFile = std::pair<std::ostream*, std::unique_ptr<std::ofstream>>;
 
@@ -229,6 +230,13 @@ void print_best_local_search_report(const std::vector<RouteBuilder::Route>& loca
 void process_instance(const ProblemInstance& instance,
                       const std::string& filename, SummaryReporter& reporter,
                       std::ostream& os, bool information,
-                      ResultTable& greedy_table, ResultTable& grasp_table);
+                      ResultTable& greedy_table, ResultTable& grasp_table, ResultTable& gvns_table);
 
+/**
+ * @brief Print the GVNS report
+ * @param gvns_result - GVNS result
+ * @param os - Output stream
+ */
+void print_gvns_report(const std::vector<RouteBuilder::Route>& gvns_result,
+                       std::ostream& os = std::cout);
 #endif  // __MAINFUNCTIONS_H__

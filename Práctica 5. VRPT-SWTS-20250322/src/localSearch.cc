@@ -5,25 +5,20 @@ std::vector<MultistartSearch::Route> MultistartSearch::solve(
   std::vector<Route> best_solution;
   double best_cost = std::numeric_limits<double>::max();
 
-  for (int i = 0; i < grasp_iterations_; ++i) {
-    // 1. Fase constructiva con GRASP
-    GraspConstructor grasp(std::make_unique<EuclideanDistanceService>(), 2);
-    grasp.build_routes(instance);
-    std::vector<Route> current_solution = grasp.get_routes();
+  // 2. Fase de mejora con búsqueda local
+  local_search(collection_routes_, instance);
 
-    // 2. Fase de mejora con búsqueda local
-    local_search(current_solution, instance);
+  // 3. Evaluar solución
+  double current_cost = evaluate_solution(collection_routes_);
 
-    // 3. Evaluar solución
-    double current_cost = evaluate_solution(current_solution);
-
-    if (current_cost < best_cost) {
-      best_cost = current_cost;
-      best_solution = current_solution;
-    } else {
-      break;
-    } 
-  }
+  if (current_cost < best_cost) {
+    best_cost = current_cost;
+    best_solution = collection_routes_;
+  } else {
+    // Si la solución no mejora, se reinicia
+    collection_routes_.clear();
+    collection_routes_ = best_solution;
+  } 
 
   return best_solution;
 }
@@ -72,12 +67,6 @@ void MultistartSearch::local_search(std::vector<Route>& solution,
       current_cost = new_cost;
       i = -1;  // Reiniciar iteraciones si hay mejora
     }
-  }
-
-  // Tiempo total de la solución
-  double total_time = 0;
-  for (const auto& route : solution) {
-    total_time += route.total_time;
   }
 }
 

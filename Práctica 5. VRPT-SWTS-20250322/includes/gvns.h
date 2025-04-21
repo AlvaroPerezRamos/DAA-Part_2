@@ -8,12 +8,25 @@ class GeneralVariableNeighborhoodSearch : public MultistartSearch {
   using Route = RouteBuilder::Route;
   using MultistartSearch::MultistartSearch;
   GeneralVariableNeighborhoodSearch(std::unique_ptr<DistanceService> calculator,
-                                    int kmax = 5, int grasp_iterations = 10,
+                                    int kmax = 5, std::vector<Route> collection_routes = {},
                                     int local_search_iterations = 5)
-      : MultistartSearch(std::move(calculator), grasp_iterations,
+      : MultistartSearch(std::move(calculator), std::move(collection_routes),
                          local_search_iterations), kmax_(kmax) {}
 
   std::vector<Route> solve(const ProblemInstance& instance) override;
+  
+  std::string get_time_string(double time) const {
+    int hours = static_cast<int>(time / 60);
+    int mins = static_cast<int>(time) % 60;
+    int secs = static_cast<int>(time * 60) % 60;
+
+    // Format the time string 00h 00min 00s
+    std::ostringstream oss;
+    oss << std::setw(2) << std::setfill('0') << hours << "h " << std::setw(2)
+        << std::setfill('0') << mins << "min " << std::setw(2)
+        << std::setfill('0') << secs << "s";
+    return oss.str();
+  }
 
  protected:
   int kmax_;

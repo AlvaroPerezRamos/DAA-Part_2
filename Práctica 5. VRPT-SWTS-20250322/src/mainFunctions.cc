@@ -67,8 +67,8 @@ void print_demand_report(const ProblemInstance& instance, std::ostream& os) {
      << instance.parameters().collection_vehicle.maxDuration() << " min\n";
   os << "Vehicle capacity: "
      << instance.parameters().collection_vehicle.capacity() << " kg\n";
-  os << "Vehicle speed: "
-     << instance.parameters().collection_vehicle.speed() << " km/h\n";
+  os << "Vehicle speed: " << instance.parameters().collection_vehicle.speed()
+     << " km/h\n";
 
   os << "========================================\n";
   os << "\n=== Transport Vehicle ===\n";
@@ -76,8 +76,8 @@ void print_demand_report(const ProblemInstance& instance, std::ostream& os) {
      << instance.parameters().transport_vehicle.maxDuration() << " min\n";
   os << "Vehicle capacity: "
      << instance.parameters().transport_vehicle.capacity() << " kg\n";
-  os << "Vehicle speed: "
-     << instance.parameters().transport_vehicle.speed() << " km/h\n";
+  os << "Vehicle speed: " << instance.parameters().transport_vehicle.speed()
+     << " km/h\n";
   os << "========================================\n";
   os << "\n=== Collection Zones ===\n";
 
@@ -172,7 +172,8 @@ GraspResult execute_grasp(const ProblemInstance& instance, std::ostream& os,
       best_result.best_time = metrics.total_time;
       best_result.best_routes = current_routes;
       best_result.transport_routes = transport_routes;
-      best_result.transport_time_str = grasp_builder.get_time_string(total_transport_time);
+      best_result.transport_time_str =
+          grasp_builder.get_time_string(total_transport_time);
       best_result.best_time_str =
           grasp_builder.get_time_string(best_result.best_time);
     } else {
@@ -188,16 +189,16 @@ GraspResult execute_grasp(const ProblemInstance& instance, std::ostream& os,
     // Añadir a la tabla
     table.add_row({std::to_string(i + 1), std::to_string(current_routes.size()),
                    std::to_string(metrics.subroutes),
-                    grasp_builder.get_time_string(metrics.total_time),
+                   grasp_builder.get_time_string(metrics.total_time),
                    std::to_string(metrics.total_demand),
                    std::to_string(lrc_size)});
-    
+
     // Imprimir estadísticas
     if (information) {
-      use_greedy ? print_greedy_info(grasp_builder,
-                                                transport_builder, instance, os)
-                 : print_iteration_info(
-                       i, grasp_builder, transport_builder, instance, os);
+      use_greedy
+          ? print_greedy_info(grasp_builder, transport_builder, instance, os)
+          : print_iteration_info(i, grasp_builder, transport_builder, instance,
+                                 os);
     } else {
       os << (use_greedy ? "\nGreedy Routes Report: \n" : "");
       use_greedy ? grasp_builder.print_statistics(current_routes, os) : void();
@@ -237,7 +238,7 @@ void print_best_grasp_report(const GraspResult& best_grasp, std::ostream& os) {
   }
 
   // toatal time transport
-  double total_demand = 0;
+  int total_demand = 0;
   double total_distance = 0;
   for (const auto& route : best_grasp.transport_routes) {
     total_demand += route.total_waste;
@@ -273,7 +274,7 @@ void print_best_local_search_report(
     std::ostream& os) {
   // total time y demand
   double total_time = 0;
-  double total_demand = 0;
+  int total_demand = 0;
   for (const auto& route : local_search_result) {
     total_time += route.total_time;
     total_demand += route.total_demand;
@@ -301,17 +302,50 @@ void print_best_local_search_report(
     os << route.total_distance << " km\n";
   }
   os << "========================================\n";
-  os << "Local Search Execution Time: "
+  os << "Local Search Time: "
      << std::floor(local_search_result.back().total_time / 60) << "h "
      << static_cast<int>(local_search_result.back().total_time) % 60
      << " min\n";
   os << "========================================\n";
 }
 
+void print_gvns_report(const std::vector<RouteBuilder::Route>& gvns_result,
+                       std::ostream& os) {
+  // total time y demand
+  double total_time = 0;
+  int total_demand = 0;
+  for (const auto& route : gvns_result) {
+    total_time += route.total_time;
+    total_demand += route.total_demand;
+  }
+
+  os << "\nGVNS Result:\n";
+  os << "========================================\n";
+  os << "Total Time: " << std::floor(total_time / 60) << "h "
+     << static_cast<int>(total_time) % 60 << " min "
+     << static_cast<int>((total_time / 60) * 60) % 60 << " s\n";
+  os << "Total Demand: " << total_demand << " kg\n";
+  os << "Best GVNS Distance: " << gvns_result.back().total_distance << "\n";
+  os << "Best GVNS Routes:\n";
+  for (const auto& route : gvns_result) {
+    os << "Route: ";
+    for (int stop : route.path) {
+      if (stop == -1)
+        os << "D ";
+      else if (stop <= -2)
+        os << "T" << (-stop - 1) << " ";  // T0, T1, T2, etc.
+      else
+        os << stop + 1 << " ";  // +1 to match input file numbering
+    }
+    os << route.total_distance << " km\n";
+  }
+}
+
 void process_instance(const ProblemInstance& instance,
                       const std::string& filename, SummaryReporter& reporter,
                       std::ostream& os, bool information,
-                      ResultTable& greedy_table, ResultTable& grasp_table) {
+                      ResultTable& greedy_table, ResultTable& grasp_table,
+                      ResultTable& gvns_table) {
   auto instance_start = std::chrono::high_resolution_clock::now();
 
   os << "\n========================================\n";
@@ -336,12 +370,13 @@ void process_instance(const ProblemInstance& instance,
   auto greedy_result = execute_grasp(instance, os, information, true);
   auto greedy_end = std::chrono::steady_clock::now();
   auto greedy_time = std::chrono::duration_cast<std::chrono::microseconds>(
-                         greedy_end - greedy_start).count();
+                         greedy_end - greedy_start)
+                         .count();
   os << "Greedy Execution Time: " << greedy_time << " microseconds\n";
   os << "========================================\n";
 
   if (!greedy_table.is_empty()) {
-    double total_demand = 0;
+    int total_demand = 0;
     for (const auto& route : greedy_result.best_routes) {
       total_demand += route.total_demand;
     }
@@ -359,7 +394,9 @@ void process_instance(const ProblemInstance& instance,
   DataVisualizer::generate_map_data_solution(instance, prefix2,
                                              greedy_result.best_routes,
                                              greedy_result.transport_routes);
+
   // Procesamiento GRASP
+  std::vector<GraspResult> grasp_results;
   for (int lrc_index = 0; lrc_index < DEFAULT_LRC_SIZE.size(); ++lrc_index) {
     int lrc_size = DEFAULT_LRC_SIZE[lrc_index];
 
@@ -379,7 +416,7 @@ void process_instance(const ProblemInstance& instance,
       print_best_grasp_report(best_grasp, os);
 
       if (!grasp_table.is_empty()) {
-        double total_demand = 0;
+        int total_demand = 0;
         for (const auto& route : best_grasp.best_routes) {
           total_demand += route.total_demand;
         }
@@ -395,28 +432,76 @@ void process_instance(const ProblemInstance& instance,
              std::to_string(best_grasp.best_distance),
              std::to_string(total_demand), std::to_string(grasp_time)});
       }
+      grasp_results.push_back(best_grasp);
     }
   }
 
-  // Búsqueda local
-  auto local_search_start = std::chrono::steady_clock::now();
-  MultistartSearch local_search(std::make_unique<EuclideanDistanceService>(),
-                                DEFAULT_GRASP_ITERATIONS,
-                                DEFAULT_GRASP_ITERATIONS);
-  auto local_search_result = local_search.solve(instance);
-  if (local_search_result.empty()) {
-    throw std::runtime_error("Error: No routes found in Local Search");
+  for (const auto& best_grasp : grasp_results) {
+    // Búsqueda local
+    auto local_search_start = std::chrono::steady_clock::now();
+    MultistartSearch local_search(std::make_unique<EuclideanDistanceService>(),
+                                  best_grasp.best_routes,
+                                  DEFAULT_GRASP_ITERATIONS);
+    auto local_search_result = local_search.solve(instance);
+    if (local_search_result.empty()) {
+      throw std::runtime_error("Error: No routes found in Local Search");
+    }
+    auto local_search_end = std::chrono::steady_clock::now();
+    auto local_search_time =
+        std::chrono::duration_cast<std::chrono::microseconds>(
+            local_search_end - local_search_start)
+            .count();
+            print_best_local_search_report(local_search_result, os);
+    os << "Local Search Execution Time: " << local_search_time
+       << " microseconds\n";
+    os << "========================================\n";
   }
-  auto local_search_end = std::chrono::steady_clock::now();
-  auto local_search_time =
-      std::chrono::duration_cast<std::chrono::microseconds>(
-          local_search_end - local_search_start)
-          .count();
-  os << "Local Search Execution Time: " << local_search_time
-     << " microseconds\n";
-  os << "========================================\n";
-  print_best_local_search_report(local_search_result, os);
 
+  // Procesamiento GVNS
+  for (int i = 0; i < DEFAULT_KMAX_SIZE.size(); ++i) {
+    int kmax = DEFAULT_KMAX_SIZE[i];
+    
+    for (int execution = 1; execution <= 3; ++execution) {          
+      GeneralVariableNeighborhoodSearch gvns(
+          std::make_unique<EuclideanDistanceService>(), kmax,
+          greedy_result.best_routes, DEFAULT_GRASP_ITERATIONS);
+      auto gvns_start = std::chrono::steady_clock::now();
+      auto gvns_result = gvns.solve(instance);
+      if (gvns_result.empty()) {
+        throw std::runtime_error("Error: No routes found in GVNS");
+      }
+      auto gvns_end = std::chrono::steady_clock::now();
+      auto gvns_time = std::chrono::duration_cast<std::chrono::microseconds>(
+                          gvns_end - gvns_start)
+                          .count();
+      print_gvns_report(gvns_result, os);
+      os << "GVNS Execution Time: " << gvns_time << " microseconds\n";
+      os << "========================================\n";
+
+      if (!gvns_table.is_empty()) {
+        int total_demand = 0;
+        double total_time = 0;
+        for (const auto& route : gvns_result) {
+          total_demand += route.total_demand;
+          total_time += route.total_time;
+        }
+
+        gvns_table.add_row(
+            {std::to_string(instance_num),
+            std::to_string(instance.CollectionZones().size()),
+            std::to_string(kmax),
+            std::to_string(execution),  // Número de ejecución (1, 2, 3)
+            std::to_string(greedy_result.best_routes.size()),
+            std::to_string(greedy_result.transport_routes.size()),
+            gvns.get_time_string(total_time),
+            greedy_result.transport_time_str,
+            std::to_string(greedy_result.best_distance),
+            std::to_string(total_demand), 
+            std::to_string(greedy_time)});
+      }
+    }
+  }
+  
   auto instance_end = std::chrono::high_resolution_clock::now();
   double instance_time =
       std::chrono::duration<double>(instance_end - instance_start).count();
@@ -438,9 +523,13 @@ void process_batch(const std::string& directory, SummaryReporter& reporter,
                            "TV", "Collection Time", "Transport Time",
                            "Total Distance", "Total Demand",
                            "Execution Time (μs)"});
+
+  ResultTable gvns_table({"Instance", "Zones", "kmax", "Ejecution", "CV", "TV",
+                          "Collection Time", "Transport Time", "Total Distance",
+                          "Total Demand", "Execution Time (μs)"});
   for (size_t i = 0; i < instances.size(); ++i) {
     process_instance(instances[i], filenames[i], reporter, os, information,
-                     greedy_table, grasp_table);
+                     greedy_table, grasp_table, gvns_table);
   }
 
   os << "Greedy Routes Table:\n";
@@ -452,13 +541,19 @@ void process_batch(const std::string& directory, SummaryReporter& reporter,
   os << "\n========================================\n";
   os << grasp_table.to_string();
   os << "\n========================================\n";
+
+  os << "GVNS Routes Table:\n";
+  os << "\n========================================\n";
+  os << gvns_table.to_string();
+  os << "\n========================================\n";
 }
 
 void process_single_file(const std::string& filename, SummaryReporter& reporter,
                          std::ostream& os, bool information) {
   auto instance = ProblemReader::read_from_file(filename);
   ResultTable dummy_table({});
-  process_instance(instance, filename, reporter, os, information, dummy_table, dummy_table);
+  process_instance(instance, filename, reporter, os, information, dummy_table,
+                   dummy_table, dummy_table);
 }
 
 program_options process_arguments(int argc, char* argv[]) {

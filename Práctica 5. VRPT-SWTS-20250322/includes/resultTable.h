@@ -51,7 +51,7 @@ class ResultTable {
     // Encontrar el índice de la columna [LRC] si existe
     int lrc_index = -1;
     for (size_t i = 0; i < headers_.size(); ++i) {
-      if (headers_[i] == "[LRC]") {
+      if (headers_[i] == "[LRC]" || headers_[i] == "kmax") {
         lrc_index = i;
         break;
       }

@@ -15,17 +15,18 @@ class MultistartSearch {
   using Route = RouteBuilder::Route;
 
   MultistartSearch(std::unique_ptr<DistanceService> calculator,
-                   int grasp_iterations = 10, int local_search_iterations = 5)
+                   std::vector<Route> collection_routes,
+                   int local_search_iterations = 1000)
       : distance_calculator_(std::move(calculator)),
-        grasp_iterations_(grasp_iterations),
-        local_search_iterations_(local_search_iterations),
+        collection_routes_(std::move(collection_routes)),
+        local_search_iterations_(local_search_iterations),      
         rng_{0} {}
 
   virtual std::vector<Route> solve(const ProblemInstance& instance);
 
  protected:
   std::unique_ptr<DistanceService> distance_calculator_;
-  int grasp_iterations_;
+  std::vector<Route> collection_routes_;
   int local_search_iterations_;
   std::mt19937 rng_;
 
