@@ -397,7 +397,7 @@ void process_instance(const ProblemInstance& instance,
 
   // Procesamiento GRASP
   std::vector<GraspResult> grasp_results;
-  for (int lrc_index = 0; lrc_index < DEFAULT_LRC_SIZE.size(); ++lrc_index) {
+  for (size_t lrc_index = 0; lrc_index < DEFAULT_LRC_SIZE.size(); ++lrc_index) {
     int lrc_size = DEFAULT_LRC_SIZE[lrc_index];
 
     for (int execution = 1; execution <= 3; ++execution) {
@@ -433,6 +433,14 @@ void process_instance(const ProblemInstance& instance,
              std::to_string(total_demand), std::to_string(grasp_time)});
       }
       grasp_results.push_back(best_grasp);
+
+      std::string prefix3 = "map_data_solve_grasp" +
+                            std::to_string(instance_num) + "_" +
+                            std::to_string(lrc_size) + "_" +
+                            std::to_string(execution);
+      DataVisualizer::generate_map_data_solution(
+          instance, prefix3, best_grasp.best_routes,
+          best_grasp.transport_routes);
     }
   }
 
@@ -458,7 +466,8 @@ void process_instance(const ProblemInstance& instance,
   }
 
   // Procesamiento GVNS
-  for (int i = 0; i < DEFAULT_KMAX_SIZE.size(); ++i) {
+  bool visualizate = true;
+  for (size_t i = 0; i < DEFAULT_KMAX_SIZE.size(); ++i) {
     int kmax = DEFAULT_KMAX_SIZE[i];
     
     for (int execution = 1; execution <= 3; ++execution) {          
@@ -481,23 +490,34 @@ void process_instance(const ProblemInstance& instance,
       if (!gvns_table.is_empty()) {
         int total_demand = 0;
         double total_time = 0;
+        double total_distance = 0;
         for (const auto& route : gvns_result) {
           total_demand += route.total_demand;
           total_time += route.total_time;
+          total_distance += route.total_distance;
         }
 
         gvns_table.add_row(
             {std::to_string(instance_num),
-            std::to_string(instance.CollectionZones().size()),
-            std::to_string(kmax),
-            std::to_string(execution),  // Número de ejecución (1, 2, 3)
-            std::to_string(greedy_result.best_routes.size()),
-            std::to_string(greedy_result.transport_routes.size()),
-            gvns.get_time_string(total_time),
-            greedy_result.transport_time_str,
-            std::to_string(greedy_result.best_distance),
-            std::to_string(total_demand), 
-            std::to_string(greedy_time)});
+             std::to_string(instance.CollectionZones().size()),
+             std::to_string(kmax),
+             std::to_string(execution),  // Número de ejecución (1, 2, 3)
+             std::to_string(gvns_result.size()),
+             std::to_string(greedy_result.transport_routes.size()),
+             gvns.get_time_string(total_time), greedy_result.transport_time_str,
+             std::to_string(total_distance), std::to_string(total_demand),
+             std::to_string(gvns_time)});
+      }
+
+      if (visualizate) {
+        std::string prefix5 = "map_data_solve_gvns" +
+                              std::to_string(instance_num) + "_" +
+                              std::to_string(kmax) + "_" +
+                              std::to_string(execution);
+        DataVisualizer::generate_map_data_solution(
+            instance, prefix5, gvns_result,
+            greedy_result.transport_routes);
+        visualizate = false;
       }
     }
   }
