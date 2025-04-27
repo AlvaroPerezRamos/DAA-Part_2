@@ -46,34 +46,7 @@ class DistanceMatrix {
    * @return Matriz de distancias
    */
   Matrix calculate_distance_matrix(
-      const std::vector<Element>& elements) {
-    int n = elements.size();
-    if (n == 0) return matrix_;
-
-    int dimension = elements[0].size();  // Obtenemos la dimensión de los puntos
-
-    // Calcular la matriz de distancias
-    for (int i = 0; i < n; ++i) {
-      for (int j = i + 1; j < n; ++j) {
-        double distance = 0.0;
-        // Verificar que ambos puntos tienen la misma dimensión
-        if (elements[i].size() != dimension ||
-            elements[j].size() != dimension) {
-          std::cerr << "Error: Puntos con dimensiones inconsistentes\n";
-          continue;
-        }
-
-        for (int k = 0; k < dimension; ++k) {  // Usar dimension en lugar de n
-          double diff = elements[i][k] - elements[j][k];
-          distance += diff * diff;
-        }
-        distance = std::sqrt(distance);
-        set_distance(i, j, distance);
-      }
-    }
-
-    return matrix_;
-  }
+      const std::vector<Element>& elements);
 
   /**
    * @brief Sobrecarga del operador de salida para imprimir la matriz

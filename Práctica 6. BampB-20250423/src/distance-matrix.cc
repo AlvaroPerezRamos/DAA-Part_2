@@ -1,4 +1,4 @@
-#include "distance-matrix.h"
+#include "../include/distance-matrix.h"
 
 /**
  * @brief Constructor de la clase DistanceMatrix
@@ -50,7 +50,7 @@ Matrix DistanceMatrix::calculate_distance_matrix(
  * @brief Imprime la matriz de distancias con formato
  * @param os - Flujo de salida
  */
-void DistanceMatrix::print_distance_matrix(std::ostream& os = std::cout) const {
+void DistanceMatrix::print_distance_matrix(std::ostream& os) const {
   const size_t n = matrix_.size();
 
   os << "\nMatriz (" << n << "x" << n << "):\n";
@@ -98,7 +98,7 @@ void DistanceMatrix::print_distance_matrix(std::ostream& os = std::cout) const {
  * @param os - Flujo de salida
  */
 void DistanceMatrix::print_divisor_lines(size_t n,
-                                         std::ostream& os = std::cout) const {
+                                         std::ostream& os) const {
   // Línea divisoria
   os << "+" << std::string(10, '-') << "+";
   for (size_t j = 0; j < n; ++j) {
