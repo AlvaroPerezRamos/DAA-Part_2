@@ -48,8 +48,12 @@ class Problem {
   int getSize(void) const { return size_; }
   int getDimension(void) const { return dimension_; }
   int getSubDimension(void) const { return sub_dimension_; }
-  std::unique_ptr<DistanceMatrix> getDistanceMatrix(void) const {
-    return std::make_unique<DistanceMatrix>(distance_matrix_->getMatrix());
+  double getDistanceMatrix(int i, int j) const {
+    return distance_matrix_->get_distance(i, j);
+  }
+  double getDistanceMatrix(const std::string& point_name1,
+                           const std::string& point_name2) const {
+    return distance_matrix_->get_distance(point_name1, point_name2);
   }
   const ElementMap& getElements(void) const { return elements_; }
   const Element& getElement(const std::string& point_name) const {

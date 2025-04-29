@@ -77,7 +77,7 @@ std::vector<std::vector<std::string>> ResultTable::get_sorted_rows() const {
   // Encontrar el índice de la columna [LRC] si existe
   int lrc_index = -1;
   for (size_t i = 0; i < headers_.size(); ++i) {
-    if (headers_[i] == "[LRC]" || headers_[i] == "sub_dim") {
+    if (headers_[i] == "[LRC]" || headers_[i] == "m") {
       lrc_index = i;
       break;
     }

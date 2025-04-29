@@ -27,20 +27,25 @@ int main(int argc, char* argv[]) {
     auto [output_stream, file_stream] = process_output_stream(argc, argv);
     std::ostream& os = *output_stream;
 
-    ResultTable table({"Problema", "size", "dimension", "sub_dim", "cost",
-                       "sub_constraints", "CPU_time"});
+    ResultTable greedy_table({"Problema", "n", "K", "m", "cost",
+                       "subset", "CPU_time"});
+    ResultTable grasp_table({"Problema", "n", "K", "m", "itr", "[LRC]", "cost",
+                       "subset", "CPU_time"});
+
+    ResultTables tables = {greedy_table, grasp_table};
     if (options.batch_mode) {
-      process_batch(options, table, os);
+      process_batch(options, tables, os);
     } else if (options.single_file_mode) {
-      process_single(options, table, os);
+      process_single(options, tables, os);
     } else {
       print_help(argv[0], os);
       return 1;
     }
 
     os << "\n========================================\n";
-    os << table << "\n";
+    os << tables.greedy_table;
     os << "========================================\n";
+    os << tables.grasp_table;
 
   } catch (const std::exception& e) {
     std::cerr << "\nError: " << e.what() << "\n\n";

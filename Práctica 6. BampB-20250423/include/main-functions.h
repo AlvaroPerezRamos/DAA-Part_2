@@ -21,13 +21,19 @@
 #include <memory>
 
 #include "../include/distance-matrix.h"
-#include "../include/problem.h"
 #include "../include/program-arguments.h"
 #include "../include/result-table.h"
+#include "../include/greedy.h"
+#include "../include/grasp.h"
 
 typedef std::vector<double> Element;
 
 typedef std::pair<std::ostream*, std::unique_ptr<std::ofstream>> coutOrFile;
+
+struct ResultTables {
+  ResultTable greedy_table;
+  ResultTable grasp_table;
+};
 
 /**
  * @brief Processes the command line arguments and returns the output stream
@@ -49,7 +55,7 @@ coutOrFile process_output_stream(int argc, char* argv[]);
  * @param information - A boolean flag to indicate whether to print additional
  */
 void process_instance(const std::string& filename, const int& sub_dim,
-                      ResultTable& table, std::ostream& os, bool information);
+                      ResultTables& table, std::ostream& os, bool information);
 
 /**
  * @brief Processes a batch of instances from a directory.
@@ -58,7 +64,7 @@ void process_instance(const std::string& filename, const int& sub_dim,
  * @param table - The ResultTable object to store the results.
  * @param os - The output stream to write the results to.
  */
-void process_batch(const ProgramOptions& options, ResultTable& table,
+void process_batch(const ProgramOptions& options, ResultTables& table,
                    std::ostream& os = std::cout);
 
 /**
@@ -68,7 +74,7 @@ void process_batch(const ProgramOptions& options, ResultTable& table,
  * @param table - The ResultTable object to store the results.
  * @param os - The output stream to write the results to.
  */
-void process_single(const ProgramOptions& options, ResultTable& table,
+void process_single(const ProgramOptions& options, ResultTables& table,
                     std::ostream& os = std::cout);
 
 /**

@@ -45,6 +45,22 @@ coutOrFile process_output_stream(int argc, char* argv[]) {
   return {output_stream, std::move(file_stream)};
 }
 
+void convert_solution_to_subset(const Solution& solution,
+                            std::string& subset_str) {
+  std::vector<int> point_numbers;
+  // Convert point names to numbers(Point_09->9) std::vector<int> point_numbers;
+  for (const auto& point_name : solution.getPointNames()) {
+    point_numbers.push_back(
+        std::stoi(point_name.substr(point_name.find('_') + 1)));
+  }
+  std::sort(point_numbers.begin(), point_numbers.end());
+
+  // Create subset string
+  for (int num : point_numbers) {
+    subset_str += std::to_string(num) + " ";
+  }
+}
+
 /**
  * @brief Processes a single instance of the problem.
  * @param filename - The name of the file containing the problem data.
@@ -54,12 +70,12 @@ coutOrFile process_output_stream(int argc, char* argv[]) {
  * @param information - A boolean flag to indicate whether to print additional
  */
 void process_instance(const std::string& filename, const int& sub_dim,
-                      ResultTable& table, std::ostream& os, bool information) {
+                      ResultTables& table, std::ostream& os, bool information) {
   os << "\n========================================\n";
   
   bool frist_time = true;
-  for (int i = 2; i <= sub_dim; ++i) {
-    Problem data(filename, i);
+  for (int current_dim = 2; current_dim <= sub_dim; ++current_dim) {
+    Problem data(filename, current_dim);
     DistanceMatrix dist_matrix(data.getElements());
 
     if (information && frist_time) {
@@ -68,11 +84,54 @@ void process_instance(const std::string& filename, const int& sub_dim,
       os << "Dimension: " << data.getDimension() << "\n";
       os << data << "\n";
       os << dist_matrix << "\n";
+
       frist_time = false;
     }
-    table.add_row({filename, std::to_string(data.getSize()),
+
+    // Run the algorithm
+    Greedy greedy_algorithm;
+    Solution solution = greedy_algorithm.Run(data);
+    double total_distance =
+        Algorithm::CalculateTotalDistance(solution, dist_matrix);
+    double distance_to_centroid =
+        Algorithm::CalculateDistanceToCentroid(solution, dist_matrix);
+    double cpu_time = greedy_algorithm.getExecutionTime();
+
+    // Mostrar solución encontrada
+    os << "\nGreedy Solution:\n";
+    os << solution << "\n";
+    os << "Total distance: " << total_distance << "\n";
+    os << "Distance to centroid: " << distance_to_centroid << "\n";
+    os << "Execution time: " << cpu_time << " seconds\n";
+
+    std::string subset_str; 
+    convert_solution_to_subset(solution, subset_str);
+
+    table.greedy_table.add_row({filename, std::to_string(data.getSize()),
+                                std::to_string(data.getDimension()),
+                                std::to_string(data.getSubDimension()),
+                                std::to_string(total_distance), subset_str,
+                                std::to_string(cpu_time)});
+    os << "========================================\n";
+
+    // Run the GRASP algorithm
+    GRASP grasp_algorithm(10, {2, 3, 4, 5});  // 10 iteraciones, LRC 2-5
+    solution = grasp_algorithm.Run(data);
+    total_distance = Algorithm::CalculateTotalDistance(solution, dist_matrix);
+    cpu_time = grasp_algorithm.getExecutionTime();
+
+    // Mostrar solución encontrada
+    os << "\nGRASP Solution (m=" << current_dim << "):\n";
+    os << "Selected points: " << subset_str << "\n";
+    os << "Total distance: " << total_distance << "\n";
+    os << "Execution time: " << cpu_time << " seconds\n";
+    os << "========================================\n";
+
+    // Add to results table
+    table.grasp_table.add_row({filename, std::to_string(data.getSize()),
                    std::to_string(data.getDimension()),
-                   std::to_string(data.getSubDimension()), "0.0", "0", "0.0"});
+                   std::to_string(current_dim), "", "", std::to_string(total_distance),
+                   subset_str, std::to_string(cpu_time)});
   }
 }
 
@@ -80,10 +139,10 @@ void process_instance(const std::string& filename, const int& sub_dim,
  * @brief Processes a batch of instances from a directory.
  * @param options - The ProgramOptions object containing the command line
  *                  arguments.
- * @param table - The ResultTable object to store the results.
+ * @param table - The ResultTables object to store the results.
  * @param os - The output stream to write the results to.
  */
-void process_batch(const ProgramOptions& options, ResultTable& table,
+void process_batch(const ProgramOptions& options, ResultTables& table,
                    std::ostream& os) {
   os << "Processing batch directory: " << options.batch_directory << "\n";
 
@@ -112,7 +171,7 @@ void process_batch(const ProgramOptions& options, ResultTable& table,
  * @param table - The ResultTable object to store the results.
  * @param os - The output stream to write the results to.
  */
-void process_single(const ProgramOptions& options, ResultTable& table,
+void process_single(const ProgramOptions& options, ResultTables& table,
                     std::ostream& os) {
   os << "Processing single file: " << options.input_file << "\n";
 

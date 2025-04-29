@@ -64,6 +64,30 @@ class DistanceMatrix {
                       const std::string& point2) const {
     return named_matrix_.at(point1).at(point2);
   }
+  /**
+   * @brief Gets the distance from a point to the centroid
+   * @param point_name Name of the point
+   * @return Distance to centroid
+   * @throws std::out_of_range if point_name or centroid doesn't exist
+   */
+  double get_distance_to_centroid(const std::string& point_name) const {
+    return get_distance(point_name, "Centroid");
+  }
+
+  /**
+   * @brief Gets the distance from a point (by index) to the centroid
+   * @param index Index of the point
+   * @return Distance to centroid
+   * @throws std::out_of_range if index is invalid or centroid doesn't exist
+   */
+  double get_distance_to_centroid(int index) const {
+    if (index < 0 || index >= size_) {
+      throw std::out_of_range("Invalid point index");
+    }
+    return get_distance(
+        index, point_names_.size() -
+                   1);  // Asumiendo que el centroide es el último elemento
+  }
 
   int size() const { return size_; }
 
