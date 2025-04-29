@@ -1,49 +1,58 @@
+/**
+ * Universidad de La Laguna
+ * Escuela Superior de Ingeniería y Tecnología
+ * Grado en Ingeniería Informática
+ * Diseño y Análisis de Algoritmos
+ * Práctica 6: Branch and Bound
+ *
+ * @file distance-matrix.cc
+ * @brief This file contains the implementation of the DistanceMatrix class,
+ *
+ * @author Álvaro Pérez Ramos - alu0101574042@ull.edu.es
+ * @date 24 APR 2025
+ */
+
 #include "../include/distance-matrix.h"
 
+#include <cmath>
+#include <iomanip>
+
 /**
- * @brief Constructor de la clase DistanceMatrix
- * @param size - Tamaño de la matriz
- * @throws std::invalid_argument si el tamaño es menor o igual a cero
+ * @brief Calcula la matriz de distancias
+ * @param elements - Mapa de elementos
  */
-DistanceMatrix::DistanceMatrix(int size) : size_(size) {
-  if (size <= 0) {
-    throw std::invalid_argument("Matrix size must be positive");
+void DistanceMatrix::calculate_distance_matrix(
+    const ElementMap& elements) {
+  size_ = elements.size();
+  matrix_.resize(size_, std::vector<double>(size_, 0.0));
+
+  // Store point names in order
+  for (const auto& [point_name, _] : elements) {
+    point_names_.push_back(point_name);
   }
-  matrix_.resize(size, Element(size, 0.0));
-}
 
-/**
- * @brief Calcula la distancia entre dos puntos y la almacena en la matriz
- * @param elements - Vector de puntos
- * @return Matriz de distancias
- */
-Matrix DistanceMatrix::calculate_distance_matrix(
-    const std::vector<Element>& elements) {
-  int n = elements.size();
-  if (n == 0) return matrix_;
-
-  int dimension = elements[0].size();  // Obtenemos la dimensión de los puntos
-
-  // Calcular la matriz de distancias
-  for (int i = 0; i < n; ++i) {
-    for (int j = i + 1; j < n; ++j) {
-      double distance = 0.0;
-      // Verificar que ambos puntos tienen la misma dimensión
-      if (elements[i].size() != dimension || elements[j].size() != dimension) {
-        std::cerr << "Error: Puntos con dimensiones inconsistentes\n";
-        continue;
+  // Calculate distances
+  int i = 0;
+  for (const auto& [point1, elem1] : elements) {
+    int j = 0;
+    for (const auto& [point2, elem2] : elements) {
+      if (i < j) {
+        double distance = 0.0;
+        for (size_t k = 0; k < elem1.size(); k++) {
+          distance += std::pow(elem1[k] - elem2[k], 2);
+        }
+        distance = std::sqrt(distance);
+        matrix_[i][j] = matrix_[j][i] = distance;
+        named_matrix_[point1][point2] = named_matrix_[point2][point1] =
+            distance;
+      } else if (i == j) {
+        matrix_[i][j] = 0.0;
+        named_matrix_[point1][point1] = 0.0;
       }
-
-      for (int k = 0; k < dimension; ++k) {  // Usar dimension en lugar de n
-        double diff = elements[i][k] - elements[j][k];
-        distance += diff * diff;
-      }
-      distance = std::sqrt(distance);
-      set_distance(i, j, distance);
+      j++;
     }
+    i++;
   }
-
-  return matrix_;
 }
 
 /**
@@ -51,44 +60,23 @@ Matrix DistanceMatrix::calculate_distance_matrix(
  * @param os - Flujo de salida
  */
 void DistanceMatrix::print_distance_matrix(std::ostream& os) const {
-  const size_t n = matrix_.size();
-
-  os << "\nMatriz (" << n << "x" << n << "):\n";
-
-  // Cabecera
-  os << "           |";
-  for (size_t j = 0; j < n; ++j) {
-    if (j < 9) {
-      os << " Point_0" << j + 1 << " |";
-    } else {
-      os << " Point_" << j + 1 << " |";
-    }
+  os << "\nDistance Matrix:\n";
+  print_divisor_lines(size_, os);
+  os << "| " << std::setw(10) << " " << " |";
+  for (const auto& point_name : point_names_) {
+    os << std::setw(10) << point_name << " |";
   }
   os << "\n";
+  print_divisor_lines(size_, os);
 
-  print_divisor_lines(n, os);
-
-  // Filas de datos
-  for (size_t i = 0; i < n; ++i) {
-    // Etiqueta de la fila
-    if (i < 9) {
-      os << " Point_0" << i + 1 << "  |";
-    } else {
-      os << " Point_" << i + 1 << "  |";
-    }
-
-    // Contenido de la fila
-    for (size_t j = 0; j < n; ++j) {
-      if (i == j) {
-        os << " " << std::setw(8) << "0.0" << " |";
-      } else {
-        os << " " << std::setw(8) << std::fixed << std::setprecision(4)
-           << get_distance(i, j) << " |";
-      }
+  for (int i = 0; i < size_; ++i) {
+    os << "| " << std::setw(10) << point_names_[i] << " |";
+    for (int j = 0; j < size_; ++j) {
+      os << std::setw(10) << std::fixed << std::setprecision(4)
+         << get_distance(i, j) << " |";
     }
     os << "\n";
-
-    print_divisor_lines(n, os);
+    print_divisor_lines(size_, os);
   }
 }
 
@@ -97,12 +85,11 @@ void DistanceMatrix::print_distance_matrix(std::ostream& os) const {
  * @param n - Tamaño de la matriz
  * @param os - Flujo de salida
  */
-void DistanceMatrix::print_divisor_lines(size_t n,
-                                         std::ostream& os) const {
+void DistanceMatrix::print_divisor_lines(size_t n, std::ostream& os) const {
   // Línea divisoria
-  os << "+" << std::string(10, '-') << "+";
+  os << "+" << std::string(12, '-') << "+";
   for (size_t j = 0; j < n; ++j) {
-    os << std::string(10, '-') << "+";
+    os << std::string(11, '-') << "+";
   }
   os << "\n";
 }

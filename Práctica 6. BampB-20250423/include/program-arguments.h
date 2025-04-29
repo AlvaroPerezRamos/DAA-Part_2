@@ -1,3 +1,17 @@
+/**
+ * Universidad de La Laguna
+ * Escuela Superior de Ingeniería y Tecnología
+ * Grado en Ingeniería Informática
+ * Diseño y Análisis de Algoritmos
+ * Práctica 6: Branch and Bound
+ * 
+ * @file program-arguments.h
+ * @brief This file contains the definition of the ProgramOptions struct and
+ *        the ArgumentParser clas.
+ * @author Álvaro Pérez Ramos - alu0101574042@ull.edu.es
+ * @date 24 APR 2025
+ */
+
 #ifndef __PROGRAM_ARGUMENTS_H__
 #define __PROGRAM_ARGUMENTS_H__
 
@@ -5,6 +19,9 @@
 #include <string>
 #include <stdexcept>
 
+/**
+ * @brief Struct to hold the program options.
+ */
 struct ProgramOptions {
   bool batch_mode = false;
   std::string batch_directory;
@@ -17,40 +34,26 @@ struct ProgramOptions {
   std::string algorithm;
 };
 
+/**
+ * @brief Class to parse command-line arguments for the program.
+ */
 class ArgumentParser {
  public:
+  /**
+   * @brief Constructor for ArgumentParser.
+   * @param argc Number of command-line arguments.
+   * @param argv Array of command-line arguments.
+   */
   ArgumentParser(int argc, char* argv[]) : argc(argc), argv(argv) {}
 
-  ProgramOptions parse() {
-    if (argc < 2) {
-      options.help = true;
-      return options;
-    }
-
-    for (int i = 1; i < argc; ++i) {
-      std::string arg = argv[i];
-      if (arg == "--batch" || arg == "-b") {
-        handle_batch(i);
-      } else if (arg == "--single" || arg == "-s") {
-        handle_single(i);
-      } else if (arg == "--dimension" || arg == "-d") {
-        handle_dimension(i);
-      } else if (arg == "--algorithm" || arg == "-a") {
-        handle_algorithm(i);
-      } else if (arg == "--output" || arg == "-o") {
-        handle_output(i);
-      } else if (arg == "--verbose" || arg == "-v") {
-        handle_verbose();
-      } else if (arg == "--help" || arg == "-h") {
-        handle_help();
-      } else {
-        throw std::runtime_error("Error: Unknown argument: " + arg);
-      }
-    }
-
-    validate_options();
-    return options;
-  }
+  /**
+   * @brief Parses the command-line arguments and populates the ProgramOptions
+   *        struct.
+   * @return ProgramOptions struct with the parsed options.
+   * @throws std::invalid_argument if any required argument is missing or
+   *         invalid.
+   */
+  ProgramOptions parse();
 
  private:
   int argc;
@@ -61,105 +64,75 @@ class ArgumentParser {
        algorithm_set = false, output_set = false, verbose_set = false,
        help_set = false;
 
-  void handle_batch(int& i) {
-    if (batch_set)
-      throw std::runtime_error("Error: --batch/-b specified multiple times.");
-    batch_set = true;
-    options.batch_mode = true;
-    options.batch_directory = read_next_arg(i, "directory after --batch/-b");
-  }
+  /**
+   * @brief Handles the batch mode argument. (directory)
+   * @param i - The index of the current argument in argv.
+   * @throws std::invalid_argument if the batch directory is not provided.
+   */
+  void handle_batch(int& i);
 
-  void handle_single(int& i) {
-    if (single_set)
-      throw std::runtime_error("Error: --single/-s specified multiple times.");
-    single_set = true;
-    options.single_file_mode = true;
-    options.input_file = read_next_arg(i, "input file after --single/-s");
-  }
+  /**
+   * @brief Handles the single file mode argument. (file)
+   * @param i - The index of the current argument in argv.
+   * @throws std::invalid_argument if the input file is not provided.
+   */
+  void handle_single(int& i);
 
-  void handle_dimension(int& i) {
-    if (dimension_set)
-      throw std::runtime_error(
-          "Error: --dimension/-d specified multiple times.");
-    dimension_set = true;
-    options.dimension =
-        std::stoi(read_next_arg(i, "dimension after --dimension/-d"));
-  }
+  /**
+   * @brief Handles the dimension argument. (dimension)
+   * @param i - The index of the current argument in argv.
+   * @throws std::invalid_argument if the dimension is not provided or is
+   *         invalid.
+   */
+  void handle_dimension(int& i);
 
-  void handle_algorithm(int& i) {
-    if (algorithm_set)
-      throw std::runtime_error(
-          "Error: --algorithm/-a specified multiple times.");
-    algorithm_set = true;
-    options.algorithm = normalize_algorithm_name(
-        read_next_arg(i, "algorithm after --algorithm/-a"));
-    if (options.algorithm != "greedy" && options.algorithm != "grasp" &&
-        options.algorithm != "ls" && options.algorithm != "bnb") {
-      throw std::runtime_error(
-          "Error: Invalid algorithm. Valid options are: greedy, grasp, ls "
-          "(local-search), bnb.");
-    }
-  }
+  /**
+   * @brief Handles the algorithm argument. (algorithm)
+   * @param i - The index of the current argument in argv.
+   * @throws std::invalid_argument if the algorithm is not provided or is
+   *         invalid.
+   */
+  void handle_algorithm(int& i);
 
-  void handle_output(int& i) {
-    if (output_set)
-      throw std::runtime_error("Error: --output/-o specified multiple times.");
-    output_set = true;
-    options.output_file = read_next_arg(i, "output file after --output/-o");
-  }
+  /**
+   * @brief Handles the output file argument. (output)
+   * @param i - The index of the current argument in argv.
+   * @throws std::invalid_argument if the output file is not provided.
+   */
+  void handle_output(int& i);
 
-  void handle_verbose() {
-    if (verbose_set)
-      throw std::runtime_error("Error: --verbose/-v specified multiple times.");
-    verbose_set = true;
-    options.verbose = true;
-  }
+  /**
+   * @brief Handles the verbose argument. (verbose)
+   * @param i - The index of the current argument in argv.
+   */
+  void handle_verbose();
 
-  void handle_help() {
-    if (help_set)
-      throw std::runtime_error("Error: --help/-h specified multiple times.");
-    help_set = true;
-    options.help = true;
-  }
+  /**
+   * @brief Handles the help argument. (help)
+   * @param i - The index of the current argument in argv.
+   */
+  void handle_help();
 
-  std::string read_next_arg(int& i, const std::string& missing_message) {
-    if (i + 1 >= argc) {
-      throw std::runtime_error("Error: Missing " + missing_message);
-    }
-    return argv[++i];
-  }
+  /**
+   * @brief Handles the unknown argument.
+   * @param i - The index of the current argument in argv.
+   * @throws std::invalid_argument if an unknown argument is encountered.
+   */
+  std::string read_next_arg(int& i, const std::string& missing_message);
 
-  void validate_options() {
-    if (options.batch_mode && options.single_file_mode) {
-      throw std::runtime_error(
-          "Error: Cannot use both --batch and --single mode.");
-    }
-    if (!options.batch_mode && !options.single_file_mode && !options.help) {
-      throw std::runtime_error(
-          "Error: Either --batch or --single must be specified.");
-    }
-    if (!options.help) {
-      if (options.dimension == -1) {
-        throw std::runtime_error(
-            "Error: Dimension (--dimension) must be specified.");
-      }
-      if (options.algorithm.empty()) {
-        throw std::runtime_error(
-            "Error: Algorithm (--algorithm) must be specified.");
-      }
-    }
-  }
+  /**
+   * @brief Validates the parsed options.
+   * @throws std::invalid_argument if any required option is missing or
+   *         invalid.
+   */
+  void validate_options();
 
-  std::string normalize_algorithm_name(const std::string& name) {
-    std::string normalized;
-    for (char c : name) {
-      if (c != '-') {
-        normalized += std::tolower(c);
-      }
-    }
-    if (normalized == "localsearch") return "ls";
-    return normalized;
-  }
+  /**
+   * @brief Normalizes the algorithm name to lowercase or use alias.
+   * @param name - The algorithm name to normalize.
+   * @return The normalized algorithm name.
+   */
+  std::string normalize_algorithm_name(const std::string& name);
 };
 
 #endif // __PROGRAM_ARGUMENTS_H__

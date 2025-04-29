@@ -1,3 +1,17 @@
+/**
+ * Universidad de La Laguna
+ * Escuela Superior de Ingeniería y Tecnología
+ * Grado en Ingeniería Informática
+ * Diseño y Análisis de Algoritmos
+ * Práctica 6: Branch and Bound
+ *
+ * @file main.cc
+ * @brief This file contains the main function for the program.
+ *
+ * @author Álvaro Pérez Ramos - alu0101574042@ull.edu.es
+ * @date 24 APR 2025
+ */
+
 #include "../include/main-functions.h"
 
 int main(int argc, char* argv[]) {
@@ -6,21 +20,28 @@ int main(int argc, char* argv[]) {
     ProgramOptions options = parser.parse();
 
     if (options.help) {
-      print_help(argv[0]);
+      print_help(argv[0], std::cout);
       return 0;
     }
 
     auto [output_stream, file_stream] = process_output_stream(argc, argv);
     std::ostream& os = *output_stream;
 
+    ResultTable table({"Problema", "size", "dimension", "sub_dim", "cost",
+                       "sub_constraints", "CPU_time"});
     if (options.batch_mode) {
-      process_batch(options, os);
+      process_batch(options, table, os);
     } else if (options.single_file_mode) {
-      process_single(options, os);
+      process_single(options, table, os);
     } else {
       print_help(argv[0], os);
       return 1;
     }
+
+    os << "\n========================================\n";
+    os << table << "\n";
+    os << "========================================\n";
+
   } catch (const std::exception& e) {
     std::cerr << "\nError: " << e.what() << "\n\n";
     print_help(argv[0], std::cerr);
