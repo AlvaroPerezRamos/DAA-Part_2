@@ -89,49 +89,103 @@ void process_instance(const std::string& filename, const int& sub_dim,
     }
 
     // Run the algorithm
-    Greedy greedy_algorithm;
-    Solution solution = greedy_algorithm.Run(data);
-    double total_distance =
-        Algorithm::CalculateTotalDistance(solution, dist_matrix);
-    double distance_to_centroid =
-        Algorithm::CalculateDistanceToCentroid(solution, dist_matrix);
-    double cpu_time = greedy_algorithm.getExecutionTime();
-
-    // Mostrar solución encontrada
-    os << "\nGreedy Solution:\n";
-    os << solution << "\n";
-    os << "Total distance: " << total_distance << "\n";
-    os << "Distance to centroid: " << distance_to_centroid << "\n";
-    os << "Execution time: " << cpu_time << " seconds\n";
-
-    std::string subset_str; 
-    convert_solution_to_subset(solution, subset_str);
-
-    table.greedy_table.add_row({filename, std::to_string(data.getSize()),
-                                std::to_string(data.getDimension()),
-                                std::to_string(data.getSubDimension()),
-                                std::to_string(total_distance), subset_str,
-                                std::to_string(cpu_time)});
-    os << "========================================\n";
+    greedy_algorithm(data, filename, dist_matrix, table, os, information);
 
     // Run the GRASP algorithm
-    GRASP grasp_algorithm(10, {2, 3, 4, 5});  // 10 iteraciones, LRC 2-5
-    solution = grasp_algorithm.Run(data);
-    total_distance = Algorithm::CalculateTotalDistance(solution, dist_matrix);
-    cpu_time = grasp_algorithm.getExecutionTime();
+    grasp_algorithm(data, filename, dist_matrix, table, os, information);
 
-    // Mostrar solución encontrada
-    os << "\nGRASP Solution (m=" << current_dim << "):\n";
-    os << "Selected points: " << subset_str << "\n";
-    os << "Total distance: " << total_distance << "\n";
-    os << "Execution time: " << cpu_time << " seconds\n";
+    // Run the Local Search algorithm
+    LocalSearch local_search(100);  // 100 iterations
+    Solution local_search_solution = local_search.Run(data);
+    double local_search_distance =
+        Algorithm::CalculateTotalDistance(local_search_solution, dist_matrix);
+    double local_search_cpu_time = local_search.getExecutionTime();
+    std::string local_search_subset_str;
+    convert_solution_to_subset(local_search_solution, local_search_subset_str);
+
+    os << "\nLocal Search Solution (m=" << data.getSubDimension() << "):\n";
+    os << local_search_solution << "\n";
+    os << "Total distance: " << local_search_distance << "\n";
+    os << "Execution time: " << local_search_cpu_time << " seconds\n";
     os << "========================================\n";
 
     // Add to results table
-    table.grasp_table.add_row({filename, std::to_string(data.getSize()),
-                   std::to_string(data.getDimension()),
-                   std::to_string(current_dim), "", "", std::to_string(total_distance),
-                   subset_str, std::to_string(cpu_time)});
+    table.local_search_table.add_row({filename, std::to_string(data.getSize()),
+                                       std::to_string(data.getDimension()),
+                                       std::to_string(data.getSubDimension()),
+                                       std::to_string(local_search_distance),
+                                       local_search_subset_str,
+                                       std::to_string(local_search_cpu_time)});
+  }
+}
+
+void greedy_algorithm(const Problem& data, const std::string& filename,
+                      const DistanceMatrix& dist_matrix, ResultTables& table,
+                      std::ostream& os, const bool& information) {
+  os << "\n========================================\n";
+  os << "Greedy Algorithm:\n";
+  os << "========================================\n";
+
+  // Run the algorithm
+  GRASP greedy_algorithm(1, 1);  // 1 iteracion, LRC 1
+  Solution solution = greedy_algorithm.Run(data);
+  double total_distance =
+      Algorithm::CalculateTotalDistance(solution, dist_matrix);
+  double distance_to_centroid =
+      Algorithm::CalculateDistanceToCentroid(solution, dist_matrix);
+  double cpu_time = greedy_algorithm.getExecutionTime();
+
+  // Mostrar solución encontrada
+  os << "\nGreedy Solution (m=" << data.getSubDimension() << "):\n";
+  os << solution << "\n";
+  os << "Total distance: " << total_distance << "\n";
+  os << "Distance to centroid: " << distance_to_centroid << "\n";
+  os << "Execution time: " << cpu_time << " seconds\n";
+
+  std::string subset_str; 
+  convert_solution_to_subset(solution, subset_str);
+
+  table.greedy_table.add_row({filename, std::to_string(data.getSize()),
+                              std::to_string(data.getDimension()),
+                              std::to_string(data.getSubDimension()),
+                              std::to_string(total_distance), subset_str,
+                              std::to_string(cpu_time)});
+}
+
+void grasp_algorithm(const Problem& data, const std::string& filename,
+                      const DistanceMatrix& dist_matrix, ResultTables& table,
+                      std::ostream& os, const bool& information) {
+  os << "\n========================================\n";
+  os << "GRASP Algorithm:\n";
+  os << "========================================\n";
+
+  for (const auto max_iter : MAX_ITERATIONS) {
+    for (const auto lrc : LRC_SIZES) {
+      GRASP grasp_algorithm(lrc, max_iter);  // 10 iteraciones, LRC 2-5
+      Solution solution = grasp_algorithm.Run(data);
+      double total_distance =
+          Algorithm::CalculateTotalDistance(solution, dist_matrix);
+      double cpu_time = grasp_algorithm.getExecutionTime();
+
+      std::string subset_str;
+      convert_solution_to_subset(solution, subset_str);
+
+      if (information) {
+        os << "\nGRASP Solution (m=" << data.getSubDimension() << "):\n";
+        os << solution << "\n";
+        os << "Total distance: " << total_distance << "\n";
+        os << "Execution time: " << cpu_time << " seconds\n";
+        os << "========================================\n";
+      }
+
+      // Add to results table
+      table.grasp_table.add_row({filename, std::to_string(data.getSize()),
+                                 std::to_string(data.getDimension()),
+                                 std::to_string(data.getSubDimension()),
+                                 std::to_string(max_iter), std::to_string(lrc),
+                                 std::to_string(total_distance), subset_str,
+                                 std::to_string(cpu_time)});
+    }
   }
 }
 

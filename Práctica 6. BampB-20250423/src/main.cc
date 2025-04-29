@@ -29,10 +29,11 @@ int main(int argc, char* argv[]) {
 
     ResultTable greedy_table({"Problema", "n", "K", "m", "cost",
                        "subset", "CPU_time"});
-    ResultTable grasp_table({"Problema", "n", "K", "m", "itr", "[LRC]", "cost",
-                       "subset", "CPU_time"});
-
-    ResultTables tables = {greedy_table, grasp_table};
+    ResultTable grasp_table({"Problema", "n", "K", "m", "Iterations", "[LRC]",
+                             "cost", "subset", "CPU_time"});
+    ResultTable local_search_table({"Problema", "n", "K", "m", "cost",
+                                     "subset", "CPU_time"});
+    ResultTables tables = {greedy_table, grasp_table, local_search_table};
     if (options.batch_mode) {
       process_batch(options, tables, os);
     } else if (options.single_file_mode) {
@@ -46,6 +47,9 @@ int main(int argc, char* argv[]) {
     os << tables.greedy_table;
     os << "========================================\n";
     os << tables.grasp_table;
+    os << "========================================\n";
+    os << tables.local_search_table;
+    os << "========================================\n";
 
   } catch (const std::exception& e) {
     std::cerr << "\nError: " << e.what() << "\n\n";

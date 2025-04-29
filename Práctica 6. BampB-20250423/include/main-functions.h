@@ -7,7 +7,7 @@
  *
  * @file main-functions.h
  * @brief This file contains the definition of the main functions for the
- *        program. 
+ *        program.
  *
  * @author Álvaro Pérez Ramos - alu0101574042@ull.edu.es
  * @date 24 APR 2025
@@ -21,18 +21,19 @@
 #include <memory>
 
 #include "../include/distance-matrix.h"
+#include "../include/grasp.h"
+#include "../include/local-search.h"
 #include "../include/program-arguments.h"
 #include "../include/result-table.h"
-#include "../include/greedy.h"
-#include "../include/grasp.h"
-
-typedef std::vector<double> Element;
 
 typedef std::pair<std::ostream*, std::unique_ptr<std::ofstream>> coutOrFile;
 
+const std::vector<int> LRC_SIZES = {2, 3, 4, 5};   // LRC sizes for GRASP
+const std::vector<int> MAX_ITERATIONS = {10, 20};  // Max iterations for GRASP
 struct ResultTables {
   ResultTable greedy_table;
   ResultTable grasp_table;
+  ResultTable local_search_table;
 };
 
 /**
@@ -45,6 +46,21 @@ struct ResultTables {
  */
 coutOrFile process_output_stream(int argc, char* argv[]);
 
+/**
+ * @brief Converts a solution to a subset string.
+ * @param solution - The solution to convert.
+ * @param subset_str - The string representation of the subset.
+ */
+void convert_solution_to_subset(const Solution& solution,
+                                std::string& subset_str);
+
+void greedy_algorithm(const Problem& data, const std::string& filename,
+                      const DistanceMatrix& dist_matrix, ResultTables& table,
+                      std::ostream& os, const bool& information);
+
+void grasp_algorithm(const Problem& data, const std::string& filename,
+                     const DistanceMatrix& dist_matrix, ResultTables& table,
+                     std::ostream& os, const bool& information);
 
 /**
  * @brief Processes a single instance of the problem.
@@ -52,7 +68,8 @@ coutOrFile process_output_stream(int argc, char* argv[]);
  * @param sub_dim - The sub-dimension of the problem.
  * @param table - The ResultTable object to store the results.
  * @param os - The output stream to write the results to.
- * @param information - A boolean flag to indicate whether to print additional
+ * @param information - A boolean flag to indicate whether to print
+ * additional
  */
 void process_instance(const std::string& filename, const int& sub_dim,
                       ResultTables& table, std::ostream& os, bool information);

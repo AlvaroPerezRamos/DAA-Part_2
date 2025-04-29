@@ -74,46 +74,59 @@ void ResultTable::update_column_widths(const std::vector<std::string>& row) {
 std::vector<std::vector<std::string>> ResultTable::get_sorted_rows() const {
   auto sorted_rows = rows_;
 
-  // Encontrar el índice de la columna [LRC] si existe
+  // Índices relevantes
+  int m_index = -1;
   int lrc_index = -1;
+  int iter_index = -1;
+
   for (size_t i = 0; i < headers_.size(); ++i) {
-    if (headers_[i] == "[LRC]" || headers_[i] == "m") {
-      lrc_index = i;
-      break;
-    }
+    std::string h = headers_[i];
+    if (h == "m" || h == "[m]") m_index = i;
+    if (h == "Iterations" || h == "[Iterations]") iter_index = i;
+    if (h == "[LRC]") lrc_index = i;
   }
 
   std::sort(sorted_rows.begin(), sorted_rows.end(),
-            [lrc_index, this](const auto& a, const auto& b) {
-              // Primero ordenar por Instance (columna 0)
-              try {
-                int instance_a = std::stoi(a[0]);
-                int instance_b = std::stoi(b[0]);
-                if (instance_a != instance_b) {
-                  return instance_a < instance_b;
-                }
-              } catch (const std::exception&) {
-                if (a[0] != b[0]) {
-                  return a[0] < b[0];
+            [&](const auto& a, const auto& b) {
+              // 1. Por nombre de archivo (columna 0)
+              if (a[0] != b[0]) return a[0] < b[0];
+
+              // 2. Por subdimensión m
+              if (m_index != -1) {
+                try {
+                  int m_a = std::stoi(a[m_index]);
+                  int m_b = std::stoi(b[m_index]);
+                  if (m_a != m_b) return m_a < m_b;
+                } catch (...) {
+                  if (a[m_index] != b[m_index]) return a[m_index] < b[m_index];
                 }
               }
 
-              // Si hay columna [LRC], ordenar por ella como segundo criterio
-              if (lrc_index != -1 && lrc_index < static_cast<int>(a.size())) {
+              // 3. Por iteraciones
+              if (iter_index != -1) {
+                try {
+                  int it_a = std::stoi(a[iter_index]);
+                  int it_b = std::stoi(b[iter_index]);
+                  if (it_a != it_b) return it_a < it_b;
+                } catch (...) {
+                  if (a[iter_index] != b[iter_index])
+                    return a[iter_index] < b[iter_index];
+                }
+              }
+
+              // 4. Por índice LRC
+              if (lrc_index != -1) {
                 try {
                   int lrc_a = std::stoi(a[lrc_index]);
                   int lrc_b = std::stoi(b[lrc_index]);
-                  if (lrc_a != lrc_b) {
-                    return lrc_a < lrc_b;
-                  }
-                } catch (const std::exception&) {
-                  if (a[lrc_index] != b[lrc_index]) {
+                  if (lrc_a != lrc_b) return lrc_a < lrc_b;
+                } catch (...) {
+                  if (a[lrc_index] != b[lrc_index])
                     return a[lrc_index] < b[lrc_index];
-                  }
                 }
               }
 
-              // Si todo es igual, mantener el orden original
+              // Mantener orden original si todo es igual
               return false;
             });
 
