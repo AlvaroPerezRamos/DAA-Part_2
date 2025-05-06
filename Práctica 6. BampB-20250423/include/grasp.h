@@ -1,55 +1,42 @@
-#ifndef __GRASP_H__
-#define __GRASP_H__
+/**
+ * Universidad de La Laguna
+ * Escuela Superior de Ingeniería y Tecnología
+ * Grado en Ingeniería Informática
+ * Diseño y Análisis de Algoritmos
+ * Práctica 6: Maximum Diversity Problem
+ *
+ * @file grasp.h
+ * @brief Contains the GRASP algorithm for the Maximum Diversity Problem
+ *
+ * @author Álvaro Pérez Ramos - alu0101574042@ull.edu.es
+ * @date 24 APR 2025
+ */
+
+#ifndef GRASP_H_
+#define GRASP_H_
 
 #include <random>
 
 #include "algorithm.h"
-#include "distance-matrix.h"
 
 /**
  * @class GRASP
- * @brief Class that implements a GRASP algorithm with configurable LRC
+ * @brief GRASP algorithm for the Maximum Diversity Problem
  */
 class GRASP : public Algorithm {
  public:
-  /**
-   * @brief Construct a new GRASP object
-   * @param lrc_size Size of the Restricted Candidate List (default = 3)
-   * @param iterations Number of GRASP iterations (default = 10)
-   * @param seed Random seed (default = current time)
-   */
-  GRASP(int lrc_size = 3, int iterations = 10,
-        unsigned seed = (0));
+  GRASP(int lrc_size, int max_iterations)
+      : lrc_size_(lrc_size), max_iterations_(max_iterations) {}
 
-  ~GRASP() = default;
-
-  /**
-   * @brief Runs the GRASP algorithm
-   * @param problem The problem instance to solve
-   * @return Solution Best solution found
-   */
   Solution Run(const Problem& problem) override;
 
-  /**
-   * @brief Sets the size of the Restricted Candidate List
-   * @param lrc_size New LRC size
-   */
-  void setLrcSize(int lrc_size) { lrc_size_ = lrc_size; }
-
-  /**
-   * @brief Sets the number of GRASP iterations
-   * @param iterations New number of iterations
-   */
-  void setIterations(int iterations) { iterations_ = iterations; }
-
  private:
-  Solution ConstructGreedyRandomizedSolution(const Problem& problem);
-  std::string selectFromLRC(
-      const std::vector<std::pair<std::string, double>>& candidates);
+  Solution ConstructivePhase(const Problem& problem);
+  Solution LocalSearch(const Problem& problem, Solution solution);
 
   int lrc_size_;
-  int iterations_;
-  std::mt19937 rng_;
+  int max_iterations_;
+  std::mt19937 rng_{std::random_device{}()};
 };
 
-#endif  // __GRASP_H__
+#endif  // GRASP_H_

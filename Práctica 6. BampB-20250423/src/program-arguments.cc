@@ -14,8 +14,6 @@ ProgramOptions ArgumentParser::parse() {
       handle_single(i);
     } else if (arg == "--dimension" || arg == "-d") {
       handle_dimension(i);
-    } else if (arg == "--algorithm" || arg == "-a") {
-      handle_algorithm(i);
     } else if (arg == "--output" || arg == "-o") {
       handle_output(i);
     } else if (arg == "--verbose" || arg == "-v") {
@@ -63,20 +61,6 @@ void ArgumentParser::handle_dimension(int& i) {
   }
 }
 
-void ArgumentParser::handle_algorithm(int& i) {
-  if (algorithm_set)
-    throw std::runtime_error("Error: --algorithm/-a specified multiple times.");
-  algorithm_set = true;
-  options.algorithm = normalize_algorithm_name(
-      read_next_arg(i, "algorithm after --algorithm/-a"));
-  if (options.algorithm != "greedy" && options.algorithm != "grasp" &&
-      options.algorithm != "ls" && options.algorithm != "bnb") {
-    throw std::runtime_error(
-        "Error: Invalid algorithm. Valid options are: greedy, grasp, ls "
-        "(local-search), bnb.");
-  }
-}
-
 void ArgumentParser::handle_output(int& i) {
   if (output_set)
     throw std::runtime_error("Error: --output/-o specified multiple times.");
@@ -119,10 +103,6 @@ void ArgumentParser::validate_options() {
     if (options.dimension == -1) {
       throw std::runtime_error(
           "Error: Dimension (--dimension) must be specified.");
-    }
-    if (options.algorithm.empty()) {
-      throw std::runtime_error(
-          "Error: Algorithm (--algorithm) must be specified.");
     }
   }
 }

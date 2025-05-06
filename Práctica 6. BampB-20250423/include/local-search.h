@@ -1,50 +1,34 @@
-#ifndef __LOCAL_SEARCH_H__
-#define __LOCAL_SEARCH_H__
+/**
+ * Universidad de La Laguna
+ * Escuela Superior de Ingeniería y Tecnología
+ * Grado en Ingeniería Informática
+ * Diseño y Análisis de Algoritmos
+ * Práctica 6: Maximum Diversity Problem
+ *
+ * @file local-search.h
+ * @brief Contains the Local Search algorithm for the Maximum Diversity Problem
+ *
+ * @author Álvaro Pérez Ramos - alu0101574042@ull.edu.es
+ * @date 24 APR 2025
+ */
+
+#ifndef LOCAL_SEARCH_H_
+#define LOCAL_SEARCH_H_
 
 #include "algorithm.h"
-#include "distance-matrix.h"
 
 /**
  * @class LocalSearch
- * @brief Class that implements a local search algorithm with swap neighborhood
+ * @brief Local Search algorithm for the Maximum Diversity Problem
  */
 class LocalSearch : public Algorithm {
  public:
-  /**
-   * @brief Construct a new Local Search object
-   * @param max_iterations Maximum number of iterations without improvement
-   */
-  LocalSearch(int max_iterations = 100);
+  explicit LocalSearch(int max_iterations) : max_iterations_(max_iterations) {}
 
-  ~LocalSearch() = default;
-
-  /**
-   * @brief Runs the local search algorithm
-   * @param problem The problem instance to solve
-   * @return Solution Best solution found
-   */
   Solution Run(const Problem& problem) override;
 
  private:
-  /**
-   * @brief Generates an initial solution using greedy approach
-   * @param problem The problem instance
-   * @return Solution Initial solution
-   */
-  Solution generateInitialSolution(const Problem& problem);
-
-  /**
-   * @brief Explores the swap neighborhood
-   * @param current_solution Current solution to improve
-   * @param problem The problem instance
-   * @param dist_matrix Distance matrix for fast calculations
-   * @return Solution Improved solution if found, otherwise current solution
-   */
-  Solution exploreSwapNeighborhood(Solution current_solution,
-                                   const Problem& problem,
-                                   const DistanceMatrix& dist_matrix);
-
   int max_iterations_;
 };
 
-#endif  // __LOCAL_SEARCH_H__
+#endif  // LOCAL_SEARCH_H_

@@ -20,20 +20,23 @@
 #include <fstream>
 #include <memory>
 
-#include "../include/distance-matrix.h"
+// #include "../include/distance-matrix.h"
+#include "../include/greedy.h"
 #include "../include/grasp.h"
 #include "../include/local-search.h"
+#include "../include/branch-bound.h"
 #include "../include/program-arguments.h"
 #include "../include/result-table.h"
 
 typedef std::pair<std::ostream*, std::unique_ptr<std::ofstream>> coutOrFile;
 
-const std::vector<int> LRC_SIZES = {2, 3, 4, 5};   // LRC sizes for GRASP
+const std::vector<int> LRC_SIZES = {2, 3};         // LRC sizes for GRASP
 const std::vector<int> MAX_ITERATIONS = {10, 20};  // Max iterations for GRASP
 struct ResultTables {
   ResultTable greedy_table;
   ResultTable grasp_table;
   ResultTable local_search_table;
+  ResultTable branch_and_bound_table;
 };
 
 /**
@@ -55,12 +58,21 @@ void convert_solution_to_subset(const Solution& solution,
                                 std::string& subset_str);
 
 void greedy_algorithm(const Problem& data, const std::string& filename,
-                      const DistanceMatrix& dist_matrix, ResultTables& table,
-                      std::ostream& os, const bool& information);
+                      ResultTables& table, std::ostream& os,
+                      const bool& information);
 
 void grasp_algorithm(const Problem& data, const std::string& filename,
-                     const DistanceMatrix& dist_matrix, ResultTables& table,
-                     std::ostream& os, const bool& information);
+                     ResultTables& table, std::ostream& os,
+                     const bool& information);
+
+void local_search_algoritm(const Problem& data, const std::string& filename,
+                           ResultTables& table, std::ostream& os,
+                           const bool& information);
+
+void bound_and_branch_algorithm(const Problem& data,
+                                 const std::string& filename,
+                                 ResultTables& table, std::ostream& os,
+                                 const bool& information);
 
 /**
  * @brief Processes a single instance of the problem.
@@ -72,7 +84,8 @@ void grasp_algorithm(const Problem& data, const std::string& filename,
  * additional
  */
 void process_instance(const std::string& filename, const int& sub_dim,
-                      ResultTables& table, std::ostream& os, bool information);
+                      ResultTables& table, std::ostream& os,
+                      bool information);
 
 /**
  * @brief Processes a batch of instances from a directory.

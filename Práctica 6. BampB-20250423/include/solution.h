@@ -3,57 +3,55 @@
  * Escuela Superior de Ingeniería y Tecnología
  * Grado en Ingeniería Informática
  * Diseño y Análisis de Algoritmos
- * Práctica 6: Branch and Bound
+ * Práctica 6: Maximum Diversity Problem
  *
- * @file problem.h
- * @brief This file contains the definition of the Problem class.
+ * @file solution.h
+ * @brief Contains the Solution class for the Maximum Diversity Problem
+ *
  * @author Álvaro Pérez Ramos - alu0101574042@ull.edu.es
  * @date 24 APR 2025
  */
 
-#ifndef __SOLUTION_H__
-#define __SOLUTION_H__
+#ifndef SOLUTION_H_
+#define SOLUTION_H_
 
-#include <map>
 #include <string>
 #include <vector>
 
-#include "distance-matrix.h"
+#include "point.h"
+#include "problem.h"
 
-typedef std::vector<double> Element;
-typedef std::map<std::string, Element> ElementMap;
-
+/**
+ * @class Solution
+ * @brief Represents a solution to the Maximum Diversity Problem
+ */
 class Solution {
  public:
-  // Element access
-  const std::vector<std::string>& getPointNames() const { return point_names_; }
-  const ElementMap& getElements() const { return elements_; }
-  const Element& getElement(const std::string& point_name) const;
+  Solution() = default;
+  explicit Solution(const std::vector<Point>& selected_points);
 
-  // Capacity
-  bool empty() const { return point_names_.empty(); }
-  size_t size() const { return point_names_.size(); }
-
-  // Modifiers
-  void addElement(const std::string& point_name, const Element& element);
-  void removeElement(const std::string& point_name);
-  void clear();
-
-  // Operations
-  bool contains(const std::string& point_name) const;
-  void swapElements(size_t index1, size_t index2);
-
-  // Print
-  friend std::ostream& operator<<(std::ostream& os, const Solution& solution) {
-    os << "Solution: ";
-    for (const auto& point_name : solution.point_names_) {
-      os << point_name << " ";
-    }
-    return os;
+  void addPoint(const Point& point);
+  const std::vector<Point>& getSelectedPoints() const {
+    return selected_points_;
   }
+
+  std::vector<Point>& getSelectedPoints() { return selected_points_; }
+  const std::vector<std::string>& getPointNames() const { return point_names_; }
+  size_t size() const { return selected_points_.size(); }
+
+  friend std::ostream& operator<<(std::ostream& os, const Solution& solution);
+
  private:
-  ElementMap elements_;
-  std::vector<std::string> point_names_;  // Maintains insertion order
+  std::vector<Point> selected_points_;
+  std::vector<std::string> point_names_;
 };
 
-#endif  // __SOLUTION_H__
+/**
+ * @brief Overloads the << operator to print the solution.
+ * @param os The output stream to print the solution to.
+ * @param solution The solution to be printed.
+ * @return The output stream.
+ */
+std::ostream& operator<<(std::ostream& os, const Solution& solution);
+
+#endif  // SOLUTION_H_

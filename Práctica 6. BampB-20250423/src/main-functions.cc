@@ -6,7 +6,8 @@
  * Práctica 6: Branch and Bound
  *
  * @file main-functions.cc
- * @brief This file contains the implementation of the main functions for the program.
+ * @brief This file contains the implementation of the main functions for the
+ * program.
  *
  * @author Álvaro Pérez Ramos - alu0101574042@ull.edu.es
  * @date 24 APR 2025
@@ -46,7 +47,7 @@ coutOrFile process_output_stream(int argc, char* argv[]) {
 }
 
 void convert_solution_to_subset(const Solution& solution,
-                            std::string& subset_str) {
+                                std::string& subset_str) {
   std::vector<int> point_numbers;
   // Convert point names to numbers(Point_09->9) std::vector<int> point_numbers;
   for (const auto& point_name : solution.getPointNames()) {
@@ -72,67 +73,47 @@ void convert_solution_to_subset(const Solution& solution,
 void process_instance(const std::string& filename, const int& sub_dim,
                       ResultTables& table, std::ostream& os, bool information) {
   os << "\n========================================\n";
-  
+
   bool frist_time = true;
   for (int current_dim = 2; current_dim <= sub_dim; ++current_dim) {
     Problem data(filename, current_dim);
-    DistanceMatrix dist_matrix(data.getElements());
 
     if (information && frist_time) {
       os << "Instance information:\n";
       os << "Size: " << data.getSize() << "\n";
       os << "Dimension: " << data.getDimension() << "\n";
       os << data << "\n";
-      os << dist_matrix << "\n";
 
       frist_time = false;
     }
 
     // Run the algorithm
-    greedy_algorithm(data, filename, dist_matrix, table, os, information);
+    greedy_algorithm(data, filename, table, os, information);
 
     // Run the GRASP algorithm
-    grasp_algorithm(data, filename, dist_matrix, table, os, information);
+    grasp_algorithm(data, filename, table, os, information);
 
     // Run the Local Search algorithm
-    LocalSearch local_search(100);  // 100 iterations
-    Solution local_search_solution = local_search.Run(data);
-    double local_search_distance =
-        Algorithm::CalculateTotalDistance(local_search_solution, dist_matrix);
-    double local_search_cpu_time = local_search.getExecutionTime();
-    std::string local_search_subset_str;
-    convert_solution_to_subset(local_search_solution, local_search_subset_str);
+    local_search_algoritm(data, filename, table, os, information);
 
-    os << "\nLocal Search Solution (m=" << data.getSubDimension() << "):\n";
-    os << local_search_solution << "\n";
-    os << "Total distance: " << local_search_distance << "\n";
-    os << "Execution time: " << local_search_cpu_time << " seconds\n";
-    os << "========================================\n";
-
-    // Add to results table
-    table.local_search_table.add_row({filename, std::to_string(data.getSize()),
-                                       std::to_string(data.getDimension()),
-                                       std::to_string(data.getSubDimension()),
-                                       std::to_string(local_search_distance),
-                                       local_search_subset_str,
-                                       std::to_string(local_search_cpu_time)});
+    // Run the Branch and Bound algorithm
+    bound_and_branch_algorithm(data, filename, table, os, information);
   }
 }
 
 void greedy_algorithm(const Problem& data, const std::string& filename,
-                      const DistanceMatrix& dist_matrix, ResultTables& table,
-                      std::ostream& os, const bool& information) {
+                      ResultTables& table, std::ostream& os,
+                      const bool& information) {
   os << "\n========================================\n";
   os << "Greedy Algorithm:\n";
   os << "========================================\n";
 
   // Run the algorithm
-  GRASP greedy_algorithm(1, 1);  // 1 iteracion, LRC 1
+  Greedy greedy_algorithm;
   Solution solution = greedy_algorithm.Run(data);
-  double total_distance =
-      Algorithm::CalculateTotalDistance(solution, dist_matrix);
+  double total_distance = Algorithm::CalculateTotalDistance(solution);
   double distance_to_centroid =
-      Algorithm::CalculateDistanceToCentroid(solution, dist_matrix);
+      Algorithm::CalculateDistanceToCentroid(solution);
   double cpu_time = greedy_algorithm.getExecutionTime();
 
   // Mostrar solución encontrada
@@ -142,7 +123,7 @@ void greedy_algorithm(const Problem& data, const std::string& filename,
   os << "Distance to centroid: " << distance_to_centroid << "\n";
   os << "Execution time: " << cpu_time << " seconds\n";
 
-  std::string subset_str; 
+  std::string subset_str;
   convert_solution_to_subset(solution, subset_str);
 
   table.greedy_table.add_row({filename, std::to_string(data.getSize()),
@@ -153,8 +134,8 @@ void greedy_algorithm(const Problem& data, const std::string& filename,
 }
 
 void grasp_algorithm(const Problem& data, const std::string& filename,
-                      const DistanceMatrix& dist_matrix, ResultTables& table,
-                      std::ostream& os, const bool& information) {
+                     ResultTables& table, std::ostream& os,
+                     const bool& information) {
   os << "\n========================================\n";
   os << "GRASP Algorithm:\n";
   os << "========================================\n";
@@ -163,8 +144,7 @@ void grasp_algorithm(const Problem& data, const std::string& filename,
     for (const auto lrc : LRC_SIZES) {
       GRASP grasp_algorithm(lrc, max_iter);  // 10 iteraciones, LRC 2-5
       Solution solution = grasp_algorithm.Run(data);
-      double total_distance =
-          Algorithm::CalculateTotalDistance(solution, dist_matrix);
+      double total_distance = Algorithm::CalculateTotalDistance(solution);
       double cpu_time = grasp_algorithm.getExecutionTime();
 
       std::string subset_str;
@@ -189,6 +169,62 @@ void grasp_algorithm(const Problem& data, const std::string& filename,
   }
 }
 
+void local_search_algoritm(const Problem& data, const std::string& filename,
+                           ResultTables& table, std::ostream& os,
+                           const bool& information) {
+  os << "\n========================================\n";
+  os << "Local Search Algorithm:\n";
+  os << "========================================\n";
+  LocalSearch local_search(100);  // 100 iterations
+  Solution local_search_solution = local_search.Run(data);
+  double local_search_distance =
+      Algorithm::CalculateTotalDistance(local_search_solution);
+  double local_search_cpu_time = local_search.getExecutionTime();
+  std::string local_search_subset_str;
+  convert_solution_to_subset(local_search_solution, local_search_subset_str);
+
+  os << "\nLocal Search Solution (m=" << data.getSubDimension() << "):\n";
+  os << local_search_solution << "\n";
+  os << "Total distance: " << local_search_distance << "\n";
+  os << "Execution time: " << local_search_cpu_time << " seconds\n";
+  os << "========================================\n";
+
+  // Add to results table
+  table.local_search_table.add_row({filename, std::to_string(data.getSize()),
+                                    std::to_string(data.getDimension()),
+                                    std::to_string(data.getSubDimension()),
+                                    std::to_string(local_search_distance),
+                                    local_search_subset_str,
+                                    std::to_string(local_search_cpu_time)});
+}
+
+void bound_and_branch_algorithm(const Problem& data,
+                                const std::string& filename,
+                                ResultTables& table, std::ostream& os,
+                                const bool& information) {
+  BranchBound branch_and_bound;
+  Solution branch_and_bound_solution = branch_and_bound.Run(data);
+  double branch_and_bound_distance =
+      Algorithm::CalculateTotalDistance(branch_and_bound_solution);
+  double branch_and_bound_cpu_time = branch_and_bound.getExecutionTime();
+  std::string branch_and_bound_subset_str;
+  convert_solution_to_subset(branch_and_bound_solution,
+                             branch_and_bound_subset_str);
+  os << "\nBranch and Bound Solution (m=" << data.getSubDimension() << "):\n";
+  os << branch_and_bound_solution << "\n";
+  os << "Total distance: " << branch_and_bound_distance << "\n";
+  os << "Execution time: " << branch_and_bound_cpu_time << " seconds\n";
+  os << "========================================\n";
+  // Add to results table
+  table.branch_and_bound_table.add_row(
+      {filename, std::to_string(data.getSize()),
+       std::to_string(data.getDimension()),
+       std::to_string(data.getSubDimension()),
+       std::to_string(branch_and_bound_distance), branch_and_bound_subset_str,
+       std::to_string(branch_and_bound_cpu_time),
+       std::to_string(branch_and_bound.getNodesVisited())});
+}
+
 /**
  * @brief Processes a batch of instances from a directory.
  * @param options - The ProgramOptions object containing the command line
@@ -197,7 +233,7 @@ void grasp_algorithm(const Problem& data, const std::string& filename,
  * @param os - The output stream to write the results to.
  */
 void process_batch(const ProgramOptions& options, ResultTables& table,
-                   std::ostream& os) {
+                       std::ostream& os) {
   os << "Processing batch directory: " << options.batch_directory << "\n";
 
   for (const auto& entry :
@@ -251,8 +287,6 @@ void print_help(const std::string& program_name, std::ostream& os) {
   os << "Mandatory parameters:\n";
   os << "  -d, --dimension <dimension>    Set the max dimension of the "
         "problem\n";
-  os << "  -a, --algorithm <algorithm>    Algorithm to use (see list "
-        "below)\n\n";
 
   os << "Optional parameters:\n";
   os << "  -o, --output <output_file>     Output file name (default: "
@@ -263,8 +297,7 @@ void print_help(const std::string& program_name, std::ostream& os) {
 
   os << "Available algorithms:\n";
   os << "  greedy                         Greedy construction algorithm\n";
-  os << "  GRASP                          Greedy Randomized Adaptive "
-        "Search Procedure\n";
+  os << "  GRASP                          Greedy Randomized Adaptive Search Procedure\n";
   os << "  LS                             Local Search\n";
   os << "  BnB                            Branch and Bound\n";
 }

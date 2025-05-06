@@ -3,102 +3,50 @@
  * Escuela Superior de Ingeniería y Tecnología
  * Grado en Ingeniería Informática
  * Diseño y Análisis de Algoritmos
- * Práctica 6: Branch and Bound
+ * Práctica 6: Maximum Diversity Problem
  *
  * @file problem.h
- * @brief This file contains the definition of the Problem class.
+ * @brief Contains the Problem class for the Maximum Diversity Problem
+ *
  * @author Álvaro Pérez Ramos - alu0101574042@ull.edu.es
  * @date 24 APR 2025
  */
 
-#ifndef __PROBLEM_H__
-#define __PROBLEM_H__
+#ifndef PROBLEM_H_
+#define PROBLEM_H_
 
-#include <iostream>
-#include <map>
+#include <fstream>
+#include <sstream>
+#include <stdexcept>
 #include <string>
-#include <utility>  // for std::pair
 #include <vector>
 
-#include "distance-matrix.h"
-
-typedef std::vector<double> Element;
-typedef std::map<std::string, Element> ElementMap;
+#include "point.h"
 
 /**
  * @class Problem
- * @brief Class that represents a problem.
+ * @brief Represents an instance of the Maximum Diversity Problem
  */
 class Problem {
  public:
-  /**
-   * @brief Default constructor for the Problem class.
-   */
   Problem() = default;
+  Problem(const std::string& filename, int sub_dimension);
 
-  /**
-   * @brief Constructor for the Problem class that reads a problem from a file.
-   * @param filename The name of the file containing the problem data.
-   * @param sub_dimension The sub-dimension of the problem.
-   */
-  Problem(const std::string& filename, const int& sub_dimension);
-  ~Problem() = default;
+  size_t getSize() const { return elements_.size(); }
+  size_t getDimension() const { return dimension_; }
+  size_t getSubDimension() const { return sub_dimension_; }
+  const std::vector<Point>& getElements() const { return elements_; }
+  const Point& getElement(size_t index) const { return elements_[index]; }
 
-  // Getters
-  int getSize(void) const { return size_; }
-  int getDimension(void) const { return dimension_; }
-  int getSubDimension(void) const { return sub_dimension_; }
-  double getDistanceMatrix(int i, int j) const {
-    return distance_matrix_->get_distance(i, j);
-  }
-  double getDistanceMatrix(const std::string& point_name1,
-                           const std::string& point_name2) const {
-    return distance_matrix_->get_distance(point_name1, point_name2);
-  }
-  const ElementMap& getElements(void) const { return elements_; }
-  const Element& getElement(const std::string& point_name) const {
-    return elements_.at(point_name);
-  }
-
-  /**
-   * @brief Reads a problem from a file.
-   * @param point_name - The name of the point. 
-   * @param element - The element to be added. 
-   */
-  void addElement(const std::string& point_name, const Element& element) {
-    elements_[point_name] = element;
-  }
-
-  /**
-   * @brief Calculates the distance matrix for the problem.
-   * @param distance_type - The type of distance to be calculated.
-   */
-  void removeElement(const std::string& point_name) {
-    elements_.erase(point_name);
-  }
-
-  /**
-   * @brief Calculates the distance matrix for the problem.
-   * @param distance_type - The type of distance to be calculated.
-   * @return The output stream.
-   */
   friend std::ostream& operator<<(std::ostream& os, const Problem& problem);
 
  private:
-  int size_;
-  int dimension_;
-  int sub_dimension_;
-  ElementMap elements_;
-  std::unique_ptr<DistanceMatrix> distance_matrix_;
+  void loadFromFile(const std::string& filename);
 
-  /**
-   * @brief Calculates the centroid of the elements.
-   * @param elements - The map of elements.
-   * @return The centroid of the elements.
-   */
-  Element calculate_centroid(ElementMap& elements);
+  std::vector<Point> elements_;
+  size_t size_ = 0;
+  size_t dimension_ = 0;
+  size_t sub_dimension_ = 0;
 };
 
-std::ostream& operator<<(std::ostream& os, const Problem& problem);
-
-#endif  // __PROBLEM_H__
+#endif  // PROBLEM_H_

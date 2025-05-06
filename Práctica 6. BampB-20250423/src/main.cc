@@ -27,13 +27,16 @@ int main(int argc, char* argv[]) {
     auto [output_stream, file_stream] = process_output_stream(argc, argv);
     std::ostream& os = *output_stream;
 
-    ResultTable greedy_table({"Problema", "n", "K", "m", "cost",
-                       "subset", "CPU_time"});
+    ResultTable greedy_table(
+        {"Problema", "n", "K", "m", "cost", "subset", "CPU_time"});
     ResultTable grasp_table({"Problema", "n", "K", "m", "Iterations", "[LRC]",
                              "cost", "subset", "CPU_time"});
-    ResultTable local_search_table({"Problema", "n", "K", "m", "cost",
-                                     "subset", "CPU_time"});
-    ResultTables tables = {greedy_table, grasp_table, local_search_table};
+    ResultTable local_search_table(
+        {"Problema", "n", "K", "m", "cost", "subset", "CPU_time"});
+    ResultTable bnb_table({"Problema", "n", "K", "m", "cost", "subset",
+                           "CPU_time", "nodes_generated"});
+    ResultTables tables = {greedy_table, grasp_table, local_search_table,
+                           bnb_table};
     if (options.batch_mode) {
       process_batch(options, tables, os);
     } else if (options.single_file_mode) {
@@ -44,11 +47,17 @@ int main(int argc, char* argv[]) {
     }
 
     os << "\n========================================\n";
+    os << "Greedy Algorithm Results:\n";
     os << tables.greedy_table;
     os << "========================================\n";
+    os << "GRASP Algorithm Results:\n";
     os << tables.grasp_table;
     os << "========================================\n";
+    os << "Local Search Algorithm Results:\n";
     os << tables.local_search_table;
+    os << "========================================\n";
+    os << "Branch and Bound Algorithm Results:\n";
+    os << tables.branch_and_bound_table;
     os << "========================================\n";
 
   } catch (const std::exception& e) {

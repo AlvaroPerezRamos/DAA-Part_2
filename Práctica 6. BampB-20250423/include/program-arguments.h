@@ -31,7 +31,6 @@ struct ProgramOptions {
   bool verbose = false;
   std::string output_file = "salida.log";
   int dimension = -1;
-  std::string algorithm;
 };
 
 /**

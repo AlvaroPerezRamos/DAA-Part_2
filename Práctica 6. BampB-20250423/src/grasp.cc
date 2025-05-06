@@ -1,89 +1,142 @@
+#include <algorithm>
+#include <random>
+
 #include "../include/grasp.h"
 
-#include <algorithm>
-#include <chrono>
+Solution GRASP::ConstructivePhase(const Problem& problem) {
+  Solution solution;
+  const auto& elements = problem.getElements();
+  size_t m = problem.getSubDimension();
 
-GRASP::GRASP(int lrc_size, int iterations, unsigned seed)
-    : lrc_size_(lrc_size), iterations_(iterations), rng_(seed) {}
-
-Solution GRASP::Run(const Problem& problem) {
-  startTimer();
-
-  DistanceMatrix dist_matrix(problem.getElements());
-  Solution best_solution;
-  double best_distance = -1.0;
-
-  for (int i = 0; i < iterations_; ++i) {
-    Solution current_solution = ConstructGreedyRandomizedSolution(problem);
-    double current_distance =
-        Algorithm::CalculateTotalDistance(current_solution, dist_matrix);
-
-    if (current_distance > best_distance || best_distance < 0) {
-      best_solution = current_solution;
-      best_distance = current_distance;
-    }
+  if (elements.empty() || m == 0) {
+    return solution;
   }
 
-  stopTimer();
-  return best_solution;
-}
+  // Create candidate list
+  std::vector<size_t> candidates;
+  for (size_t i = 0; i < elements.size(); ++i) {
+    candidates.push_back(i);
+  }
 
-Solution GRASP::ConstructGreedyRandomizedSolution(const Problem& problem) {
-  DistanceMatrix dist_matrix(problem.getElements());
-  Solution solution;
-  ElementMap remaining_elements = problem.getElements();
+  // Select first point randomly
+  std::uniform_int_distribution<size_t> dist(0, elements.size() - 1);
+  size_t first_point = dist(rng_);
+  solution.addPoint(elements[first_point]);
+  candidates.erase(
+      std::remove(candidates.begin(), candidates.end(), first_point),
+      candidates.end());
 
-  // Remove centroid if exists
-  remaining_elements.erase("Centroid");
-
-  // 1. Initial solution with farthest point from centroid
-  auto farthest =
-      std::max_element(remaining_elements.begin(), remaining_elements.end(),
-                       [&dist_matrix](const auto& a, const auto& b) {
-                         return dist_matrix.get_distance_to_centroid(a.first) <
-                                dist_matrix.get_distance_to_centroid(b.first);
-                       });
-
-  solution.addElement(farthest->first, farthest->second);
-  remaining_elements.erase(farthest->first);
-
-  // 2. Greedy randomized construction
-  while (solution.size() < static_cast<size_t>(problem.getSubDimension())) {
-    std::vector<std::pair<std::string, double>> candidates;
-
-    // Evaluate all candidates
-    for (const auto& [point_name, element] : remaining_elements) {
-      double min_dist = std::numeric_limits<double>::max();
-
-      // Find minimum distance to solution points
-      for (const auto& sol_point : solution.getPointNames()) {
-        double dist = dist_matrix.get_distance(point_name, sol_point);
-        if (dist < min_dist) min_dist = dist;
+  // Greedy randomized construction
+  while (solution.size() < m) {
+    // Calculate distances to current solution
+    std::vector<double> distances;
+    std::vector<double> current_centroid(problem.getDimension(), 0.0);
+    const auto& selected_points = solution.getSelectedPoints();
+    for (const auto& point : selected_points) {
+      const auto& coords = point.getCoordinates();
+      for (size_t i = 0; i < coords.size(); ++i) {
+        current_centroid[i] += coords[i];
       }
-      candidates.emplace_back(point_name, min_dist);
+    }
+    for (auto& coord : current_centroid) {
+      coord /= selected_points.size();
+    }
+    Point current_centroid_point("current_centroid", current_centroid);
+
+    for (size_t i : candidates) {
+      distances.push_back(elements[i].distanceTo(current_centroid_point));
     }
 
-    // Sort candidates by distance (descending)
-    std::sort(candidates.begin(), candidates.end(),
-              [](const auto& a, const auto& b) { return a.second > b.second; });
+    // Create Restricted Candidate List (RCL)
+    double max_dist = *std::max_element(distances.begin(), distances.end());
+    double min_dist = *std::min_element(distances.begin(), distances.end());
+    double threshold = max_dist - 0.3 * (max_dist - min_dist);  // Alpha = 0.3
 
-    // Select from LRC if candidates exist
-    if (!candidates.empty()) {
-      std::string selected_point = selectFromLRC(candidates);
-      solution.addElement(selected_point, remaining_elements[selected_point]);
-      remaining_elements.erase(selected_point);
+    std::vector<size_t> rcl_indices;
+    for (size_t i = 0; i < distances.size(); ++i) {
+      if (distances[i] >= threshold) {
+        rcl_indices.push_back(i);
+      }
+    }
+
+    // Randomly select from RCL
+    if (!rcl_indices.empty()) {
+      std::uniform_int_distribution<size_t> rcl_dist(0, rcl_indices.size() - 1);
+      size_t selected_candidate_index = rcl_indices[rcl_dist(rng_)];
+      size_t selected_element_index = candidates[selected_candidate_index];
+      solution.addPoint(elements[selected_element_index]);
+      candidates.erase(candidates.begin() + selected_candidate_index);
+    } else {
+      // Fallback: select the farthest
+      auto max_it = std::max_element(distances.begin(), distances.end());
+      size_t selected_candidate_index =
+          std::distance(distances.begin(), max_it);
+      size_t selected_element_index = candidates[selected_candidate_index];
+      solution.addPoint(elements[selected_element_index]);
+      candidates.erase(candidates.begin() + selected_candidate_index);
     }
   }
 
   return solution;
 }
 
-std::string GRASP::selectFromLRC(
-    const std::vector<std::pair<std::string, double>>& candidates) {
-  // Determine actual LRC size
-  int actual_lrc = std::min(lrc_size_, static_cast<int>(candidates.size()));
+Solution GRASP::LocalSearch(const Problem& problem, Solution solution) {
+  double current_diversity = CalculateTotalDistance(solution);
+  bool improved = true;
 
-  // Uniform random selection from LRC
-  std::uniform_int_distribution<int> dist(0, actual_lrc - 1);
-  return candidates[dist(rng_)].first;
+  while (improved) {
+    improved = false;
+
+    // Try all possible swaps
+    for (size_t i = 0; i < solution.size(); ++i) {
+      for (size_t j = 0; j < problem.getSize(); ++j) {
+        // Check if point j is not already in the solution
+        bool already_in_solution = false;
+        for (const auto& point : solution.getSelectedPoints()) {
+          if (problem.getElement(j).getName() == point.getName()) {
+            already_in_solution = true;
+            break;
+          }
+        }
+
+        if (!already_in_solution) {
+          // Create neighbor solution by swapping
+          Solution neighbor = solution;
+          neighbor.getSelectedPoints()[i] = problem.getElement(j);
+
+          double neighbor_diversity = CalculateTotalDistance(neighbor);
+          if (neighbor_diversity > current_diversity) {
+            solution = neighbor;
+            current_diversity = neighbor_diversity;
+            improved = true;
+            break;  // First improvement strategy
+          }
+        }
+      }
+      if (improved) break;
+    }
+  }
+
+  return solution;
+}
+
+Solution GRASP::Run(const Problem& problem) {
+  startTimer();
+
+  Solution best_solution;
+  double best_diversity = 0.0;
+
+  for (int iter = 0; iter < max_iterations_; ++iter) {
+    Solution solution = ConstructivePhase(problem);
+    solution = LocalSearch(problem, solution);
+
+    double current_diversity = CalculateTotalDistance(solution);
+    if (current_diversity > best_diversity) {
+      best_solution = solution;
+      best_diversity = current_diversity;
+    }
+  }
+
+  stopTimer();
+  return best_solution;
 }
