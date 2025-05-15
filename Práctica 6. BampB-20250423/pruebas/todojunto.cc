@@ -1,18 +1,1309 @@
-#include "../include/distance-matrix.h"
+#ifndef __POINT_H__
+#define __POINT_H__
+
+#include <cmath>
+#include <stdexcept>
+#include <string>
+#include <vector>
+
+/**
+ * @class Point
+ * @brief Represents a point in K-dimensional space
+ */
+class Point {
+ public:
+  Point() = default;
+  explicit Point(const std::vector<double>& coordinates)
+      : coordinates_(coordinates) {}
+  Point(const std::string& name, const std::vector<double>& coordinates)
+      : name_(name), coordinates_(coordinates) {}
+
+  size_t getDimension() const { return coordinates_.size(); }
+  const std::vector<double>& getCoordinates() const { return coordinates_; }
+  const std::string& getName() const { return name_; }
+  double getCoordinate(size_t index) const { return coordinates_[index]; }
+
+  double distanceTo(const Point& other) const {
+    if (coordinates_.size() != other.coordinates_.size()) {
+      throw std::runtime_error("Points have different dimensions");
+    }
+    double sum = 0.0;
+    for (size_t i = 0; i < coordinates_.size(); ++i) {
+      double diff = coordinates_[i] - other.coordinates_[i];
+      sum += diff * diff;
+    }
+    return std::sqrt(sum);
+  }
+
+ private:
+  std::string name_;
+  std::vector<double> coordinates_;
+};
+
+#endif  // __POINT_H__
+
+#ifndef PROBLEM_H_
+#define PROBLEM_H_
+
+#include <fstream>
+#include <sstream>
+#include <stdexcept>
+#include <string>
+#include <vector>
+
+#include "point.h"
+
+/**
+ * @class Problem
+ * @brief Represents an instance of the Maximum Diversity Problem
+ */
+class Problem {
+ public:
+  Problem() = default;
+  Problem(const std::string& filename, int sub_dimension);
+
+  size_t getSize() const { return elements_.size(); }
+  size_t getDimension() const { return dimension_; }
+  size_t getSubDimension() const { return sub_dimension_; }
+  const std::vector<Point>& getElements() const { return elements_; }
+  const Point& getElement(size_t index) const { return elements_[index]; }
+
+  friend std::ostream& operator<<(std::ostream& os, const Problem& problem);
+
+ private:
+  void loadFromFile(const std::string& filename);
+
+  std::vector<Point> elements_;
+  size_t size_ = 0;
+  size_t dimension_ = 0;
+  size_t sub_dimension_ = 0;
+};
+
+#endif  // PROBLEM_H_
+
+#ifndef SOLUTION_H_
+#define SOLUTION_H_
+
+#include <string>
+#include <vector>
+
+#include "point.h"
+#include "problem.h"
+
+/**
+ * @class Solution
+ * @brief Represents a solution to the Maximum Diversity Problem
+ */
+class Solution {
+ public:
+  Solution() = default;
+  explicit Solution(const std::vector<Point>& selected_points);
+
+  void addPoint(const Point& point);
+  const std::vector<Point>& getSelectedPoints() const {
+    return selected_points_;
+  }
+
+  std::vector<Point>& getSelectedPoints() { return selected_points_; }
+  const std::vector<std::string>& getPointNames() const { return point_names_; }
+  size_t size() const { return selected_points_.size(); }
+
+  friend std::ostream& operator<<(std::ostream& os, const Solution& solution);
+
+ private:
+  std::vector<Point> selected_points_;
+  std::vector<std::string> point_names_;
+};
+
+/**
+ * @brief Overloads the << operator to print the solution.
+ * @param os The output stream to print the solution to.
+ * @param solution The solution to be printed.
+ * @return The output stream.
+ */
+std::ostream& operator<<(std::ostream& os, const Solution& solution);
+
+#endif  // SOLUTION_H_
+
+#ifndef ALGORITHM_H_
+#define ALGORITHM_H_
+
+#include <chrono>
+
+#include "problem.h"
+#include "solution.h"
+
+/**
+ * @class Algorithm
+ * @brief Abstract base class for Maximum Diversity Problem algorithms
+ */
+class Algorithm {
+ public:
+  Algorithm() : execution_time_(0) {}
+  virtual ~Algorithm() = default;
+
+  virtual Solution Run(const Problem& problem) = 0;
+  double getExecutionTime() const { return execution_time_; }
+
+  static double CalculateTotalDistance(const Solution& solution);
+  static double CalculateDistanceToCentroid(const Solution& solution);
+
+ protected:
+  void startTimer();
+  void stopTimer();
+
+  std::chrono::time_point<std::chrono::high_resolution_clock> start_time_;
+  double execution_time_;
+};
+
+#endif  // ALGORITHM_H_
+
+
+#ifndef __DISTANCE_MATRIX_H__
+#define __DISTANCE_MATRIX_H__
 
 #include <cmath>
 #include <iomanip>
+#include <iostream>
+#include <map>
+#include <string>
+#include <vector>
 
-DistanceMatrix::DistanceMatrix(const std::map<std::string, Element>& elements) {
-  calculate_distance_matrix(elements);
+// Define a type alias for DistanceMatrix
+typedef std::vector<double> Element;
+typedef std::vector<std::vector<double>> Matrix;
+typedef std::map<std::string, Element> ElementMap;
+typedef std::map<std::string, std::map<std::string, double>>
+    NamedDistanceMatrix;
+
+/**
+ * @brief Clase que representa una matriz de distancias
+ */
+class DistanceMatrix {
+ public:
+  /**
+   * @brief Default constructor for the DistanceMatrix class.
+   */
+  DistanceMatrix() = default;
+
+  /**
+   * @brief Constructor for the DistanceMatrix class that initializes the matrix
+   *        with a given size.
+   * @param size The size of the distance matrix.
+   */
+  DistanceMatrix(const Matrix& matrix)
+      : size_(matrix.size()), matrix_(matrix) {}
+
+  /**
+   * @brief Constructor for the DistanceMatrix class that initializes the matrix
+   *        with a given map of elements.
+   * @param elements The map of elements to initialize the distance matrix.
+   */
+  DistanceMatrix(const ElementMap& elements) {
+    calculate_distance_matrix(elements);
+  }
+  ~DistanceMatrix() = default;
+
+  // Access by index
+  double get_distance(int i, int j) const { return matrix_[i][j]; }
+
+  // Access by point name
+  double get_distance(const std::string& point1,
+                      const std::string& point2) const {
+    return named_matrix_.at(point1).at(point2);
+  }
+  /**
+   * @brief Gets the distance from a point to the centroid
+   * @param point_name Name of the point
+   * @return Distance to centroid
+   * @throws std::out_of_range if point_name or centroid doesn't exist
+   */
+  double get_distance_to_centroid(const std::string& point_name) const {
+    return get_distance(point_name, "Centroid");
+  }
+
+  /**
+   * @brief Gets the distance from a point (by index) to the centroid
+   * @param index Index of the point
+   * @return Distance to centroid
+   * @throws std::out_of_range if index is invalid or centroid doesn't exist
+   */
+  double get_distance_to_centroid(int index) const {
+    if (index < 0 || index >= size_) {
+      throw std::out_of_range("Invalid point index");
+    }
+    return get_distance(
+        index, point_names_.size() -
+                   1);  // Asumiendo que el centroide es el último elemento
+  }
+
+  int size() const { return size_; }
+
+  void set_distance(int i, int j, double distance) {
+    matrix_[i][j] = matrix_[j][i] = distance;
+  }
+
+  void set_distance(const std::string& point1, const std::string& point2,
+                    double distance) {
+    named_matrix_[point1][point2] = named_matrix_[point2][point1] = distance;
+  }
+
+  const NamedDistanceMatrix& getNamedMatrix() const { return named_matrix_; }
+  const Matrix& getMatrix() const { return matrix_; }
+
+  friend std::ostream& operator<<(std::ostream& os,
+                                  const DistanceMatrix& distance_matrix) {
+    distance_matrix.print_distance_matrix(os);
+    return os;
+  }
+
+ private:
+  int size_;
+  Matrix matrix_;
+  NamedDistanceMatrix named_matrix_;
+  std::vector<std::string> point_names_;
+
+  /**
+   * @brief Calculates the distance matrix based on the given elements.
+   * @param elements - The map of elements to calculate distances from.
+   */
+  void calculate_distance_matrix(const ElementMap& elements);
+  /**
+   * @brief Prints the distance matrix in a formatted way.
+   * @param os - The output stream to print to.
+   */
+  void print_distance_matrix(std::ostream& os = std::cout) const;
+  /**
+   * @brief Prints the divisor lines for the distance matrix.
+   * @param n - The size of the distance matrix.
+   * @param os - The output stream to print to.
+   */
+  void print_divisor_lines(size_t n, std::ostream& os = std::cout) const;
+};
+
+#endif  // __DISTANCE_MATRIX_H__
+
+#ifndef GREEDY_H_
+#define GREEDY_H_
+
+#include "algorithm.h"
+
+/**
+ * @class Greedy
+ * @brief Greedy algorithm for the Maximum Diversity Problem
+ */
+class Greedy : public Algorithm {
+ public:
+  Solution Run(const Problem& problem) override;
+};
+
+#endif  // GREEDY_H_
+
+#ifndef GRASP_H_
+#define GRASP_H_
+
+#include <random>
+
+#include "algorithm.h"
+
+/**
+ * @class GRASP
+ * @brief GRASP algorithm for the Maximum Diversity Problem
+ */
+class GRASP : public Algorithm {
+ public:
+  GRASP(int lrc_size, int max_iterations)
+      : lrc_size_(lrc_size), max_iterations_(max_iterations) {}
+
+  Solution Run(const Problem& problem) override;
+
+ private:
+  Solution ConstructivePhase(const Problem& problem);
+  Solution LocalSearch(const Problem& problem, Solution solution);
+
+  int lrc_size_;
+  int max_iterations_;
+  std::mt19937 rng_{std::random_device{}()};
+};
+
+#endif  // GRASP_H_
+
+#ifndef LOCAL_SEARCH_H_
+#define LOCAL_SEARCH_H_
+
+#include "algorithm.h"
+
+/**
+ * @class LocalSearch
+ * @brief Local Search algorithm for the Maximum Diversity Problem
+ */
+class LocalSearch : public Algorithm {
+ public:
+  explicit LocalSearch(int max_iterations) : max_iterations_(max_iterations) {}
+
+  Solution Run(const Problem& problem) override;
+
+ private:
+  int max_iterations_;
+};
+
+#endif  // LOCAL_SEARCH_H_
+
+#ifndef RESULTTABLE_H_
+#define RESULTTABLE_H_
+
+#include <algorithm>
+#include <iomanip>
+#include <iostream>
+#include <sstream>
+#include <stdexcept>
+#include <string>
+#include <vector>
+
+/**
+ * @class ResultTable
+ * @brief Class that represents a table of results.
+ */
+class ResultTable {
+ public:
+  /**
+   * @brief Default constructor for the ResultTable class.
+   */
+  ResultTable() = default;
+
+  /**
+   * @brief Constructor for the ResultTable class that initializes the table
+   *        with headers.
+   * @param headers The headers for the table.
+   */
+  explicit ResultTable(const std::vector<std::string>& headers)
+      : headers_(headers), column_widths_(headers.size(), 0) {
+    update_column_widths(headers);
+  }
+
+  /**
+   * @brief Destructor for the ResultTable class.
+   */
+  ~ResultTable() = default;
+
+  /**
+   * @brief Adds a row to the table.
+   * @param row The row to be added.
+   */
+  void add_row(const std::vector<std::string>& row);
+
+  /**
+   * @brief Adds a new row to the table with a string representation.
+   * @param row The string representation of the row to be added.
+   */
+  void add_row(const std::string& row);
+
+  /**
+   * @brief Removes a row from the table.
+   * @param row The string representation of the row to be removed.
+   */
+  void remove_row(std::string row);
+
+  /**
+   * @brief Removes a row from the table.
+   * @param row The row to be removed.
+   */
+  bool is_empty() const { return headers_.size() == 0; }
+
+  /**
+   * @brief Prints the table to the specified output stream.
+   * @param os The output stream to print the table to.
+   */
+  friend std::ostream& operator<<(std::ostream& os, const ResultTable& table) {
+    if (table.is_empty()) {
+      os << "Table is empty." << std::endl;
+      return os;
+    }
+    os << table.to_string();
+    return os;
+  }
+
+ private:
+  std::vector<std::string> headers_;
+  std::vector<std::vector<std::string>> rows_;
+  std::vector<size_t> column_widths_;
+
+  /**
+   * @brief Converts the table to a string representation.
+   * @return The string representation of the table.
+   */
+  std::string to_string() const;
+
+  /**
+   * @brief Updates the column widths based on the current rows in the table.
+   */
+  void update_column_widths(const std::vector<std::string>& row);
+
+  /**
+   * @brief Updates the column widths based on the current rows in the table.
+   */
+  std::vector<std::vector<std::string>> get_sorted_rows() const;
+
+  /**
+   * @brief Prints the table to the specified output stream.
+   * @param os The output stream to print the table to.
+   * @param rows The rows to be printed.
+   */
+  void print_table(std::ostream& os,
+                   const std::vector<std::vector<std::string>>& rows) const;
+
+  /**
+   * @brief Prints the headers of the table to the specified output stream.
+   * @param os The output stream to print the headers to.
+   */
+  void print_divider(std::ostream& os) const;
+
+  /**
+   * @brief Prints a row of the table to the specified output stream.
+   * @param os The output stream to print the row to.
+   * @param row The row to be printed.
+   */
+  void print_row(std::ostream& os, const std::vector<std::string>& row) const;
+};
+
+#endif  // RESULTTABLE_H_
+
+#ifndef __PROGRAM_ARGUMENTS_H__
+#define __PROGRAM_ARGUMENTS_H__
+
+#include <cctype>
+#include <stdexcept>
+#include <string>
+
+/**
+ * @brief Struct to hold the program options.
+ */
+struct ProgramOptions {
+  bool batch_mode = false;
+  std::string batch_directory;
+  bool single_file_mode = false;
+  std::string input_file;
+  bool help = false;
+  bool verbose = false;
+  std::string output_file = "salida.log";
+  int dimension = -1;
+};
+
+/**
+ * @brief Class to parse command-line arguments for the program.
+ */
+class ArgumentParser {
+ public:
+  /**
+   * @brief Constructor for ArgumentParser.
+   * @param argc Number of command-line arguments.
+   * @param argv Array of command-line arguments.
+   */
+  ArgumentParser(int argc, char* argv[]) : argc(argc), argv(argv) {}
+
+  /**
+   * @brief Parses the command-line arguments and populates the ProgramOptions
+   *        struct.
+   * @return ProgramOptions struct with the parsed options.
+   * @throws std::invalid_argument if any required argument is missing or
+   *         invalid.
+   */
+  ProgramOptions parse();
+
+ private:
+  int argc;
+  char** argv;
+  ProgramOptions options;
+
+  bool batch_set = false, single_set = false, dimension_set = false,
+       algorithm_set = false, output_set = false, verbose_set = false,
+       help_set = false;
+
+  /**
+   * @brief Handles the batch mode argument. (directory)
+   * @param i - The index of the current argument in argv.
+   * @throws std::invalid_argument if the batch directory is not provided.
+   */
+  void handle_batch(int& i);
+
+  /**
+   * @brief Handles the single file mode argument. (file)
+   * @param i - The index of the current argument in argv.
+   * @throws std::invalid_argument if the input file is not provided.
+   */
+  void handle_single(int& i);
+
+  /**
+   * @brief Handles the dimension argument. (dimension)
+   * @param i - The index of the current argument in argv.
+   * @throws std::invalid_argument if the dimension is not provided or is
+   *         invalid.
+   */
+  void handle_dimension(int& i);
+
+  /**
+   * @brief Handles the algorithm argument. (algorithm)
+   * @param i - The index of the current argument in argv.
+   * @throws std::invalid_argument if the algorithm is not provided or is
+   *         invalid.
+   */
+  void handle_algorithm(int& i);
+
+  /**
+   * @brief Handles the output file argument. (output)
+   * @param i - The index of the current argument in argv.
+   * @throws std::invalid_argument if the output file is not provided.
+   */
+  void handle_output(int& i);
+
+  /**
+   * @brief Handles the verbose argument. (verbose)
+   * @param i - The index of the current argument in argv.
+   */
+  void handle_verbose();
+
+  /**
+   * @brief Handles the help argument. (help)
+   * @param i - The index of the current argument in argv.
+   */
+  void handle_help();
+
+  /**
+   * @brief Handles the unknown argument.
+   * @param i - The index of the current argument in argv.
+   * @throws std::invalid_argument if an unknown argument is encountered.
+   */
+  std::string read_next_arg(int& i, const std::string& missing_message);
+
+  /**
+   * @brief Validates the parsed options.
+   * @throws std::invalid_argument if any required option is missing or
+   *         invalid.
+   */
+  void validate_options();
+
+  /**
+   * @brief Normalizes the algorithm name to lowercase or use alias.
+   * @param name - The algorithm name to normalize.
+   * @return The normalized algorithm name.
+   */
+  std::string normalize_algorithm_name(const std::string& name);
+};
+
+#endif  // __PROGRAM_ARGUMENTS_H__
+
+
+#ifndef __MAIN_FUNCTIONS_H__
+#define __MAIN_FUNCTIONS_H__
+
+#include <filesystem>
+#include <fstream>
+#include <memory>
+
+// #include "../include/distance-matrix.h"
+#include "../include/branch-bound.h"
+#include "../include/grasp.h"
+#include "../include/greedy.h"
+#include "../include/local-search.h"
+#include "../include/program-arguments.h"
+#include "../include/result-table.h"
+
+typedef std::pair<std::ostream*, std::unique_ptr<std::ofstream>> coutOrFile;
+
+const std::vector<int> LRC_SIZES = {2, 3};         // LRC sizes for GRASP
+const std::vector<int> MAX_ITERATIONS = {10, 20};  // Max iterations for GRASP
+struct ResultTables {
+  ResultTable greedy_table;
+  ResultTable grasp_table;
+  ResultTable local_search_table;
+  ResultTable branch_and_bound_table;
+};
+
+/**
+ * @brief Processes the command line arguments and returns the output stream
+ *        (cout or file).
+ * @param argc Number of command line arguments.
+ * @param argv Array of command line arguments.
+ * @return A pair containing a pointer to the output stream and a unique_ptr to
+ *         the output file stream (if applicable).
+ */
+coutOrFile process_output_stream(int argc, char* argv[]);
+
+/**
+ * @brief Converts a solution to a subset string.
+ * @param solution - The solution to convert.
+ * @param subset_str - The string representation of the subset.
+ */
+void convert_solution_to_subset(const Solution& solution,
+                                std::string& subset_str);
+
+void greedy_algorithm(const Problem& data, const std::string& filename,
+                      ResultTables& table, std::ostream& os,
+                      const bool& information);
+
+void grasp_algorithm(const Problem& data, const std::string& filename,
+                     ResultTables& table, std::ostream& os,
+                     const bool& information);
+
+void local_search_algoritm(const Problem& data, const std::string& filename,
+                           ResultTables& table, std::ostream& os,
+                           const bool& information);
+
+void bound_and_branch_algorithm(const Problem& data,
+                                const std::string& filename,
+                                ResultTables& table, std::ostream& os,
+                                const bool& information);
+
+/**
+ * @brief Processes a single instance of the problem.
+ * @param filename - The name of the file containing the problem data.
+ * @param sub_dim - The sub-dimension of the problem.
+ * @param table - The ResultTable object to store the results.
+ * @param os - The output stream to write the results to.
+ * @param information - A boolean flag to indicate whether to print
+ * additional
+ */
+void process_instance(const std::string& filename, const int& sub_dim,
+                      ResultTables& table, std::ostream& os, bool information);
+
+/**
+ * @brief Processes a batch of instances from a directory.
+ * @param options - The ProgramOptions object containing the command line
+ *                  arguments.
+ * @param table - The ResultTable object to store the results.
+ * @param os - The output stream to write the results to.
+ */
+void process_batch(const ProgramOptions& options, ResultTables& table,
+                   std::ostream& os = std::cout);
+
+/**
+ * @brief Processes a single instance of the problem.
+ * @param options - The ProgramOptions object containing the command line
+ *                  arguments.
+ * @param table - The ResultTable object to store the results.
+ * @param os - The output stream to write the results to.
+ */
+void process_single(const ProgramOptions& options, ResultTables& table,
+                    std::ostream& os = std::cout);
+
+/**
+ * @brief Muestra la ayuda del programa
+ */
+void print_help(const std::string& program_name = "program",
+                std::ostream& os = std::cout);
+
+#endif  // __MAIN_FUNCTIONS_H__
+
+#include <fstream>
+#include <iomanip>
+#include <sstream>
+#include <stdexcept>
+
+#include "../include/problem.h"
+
+Problem::Problem(const std::string& filename, int sub_dimension)
+    : sub_dimension_(sub_dimension) {
+  loadFromFile(filename);
 }
+
+void Problem::loadFromFile(const std::string& filename) {
+  std::ifstream file(filename);
+  if (!file.is_open()) {
+    throw std::runtime_error("Error: file not found.");
+  }
+
+  // Read the first line to get the size and dimension
+  file >> size_ >> dimension_;
+
+  // Read the elements from the file
+  for (int i = 0; i < size_; i++) {
+    std::stringstream point_name;
+    point_name << "Point_" << std::setw(2) << std::setfill('0') << (i + 1);
+
+    std::vector<double> coordinates;
+    for (int j = 0; j < dimension_; j++) {
+      std::string number;
+      if (!(file >> number)) {
+        throw std::runtime_error("Error reading element " + std::to_string(i) +
+                                 " dimension " + std::to_string(j));
+      }
+
+      // Replace comma with dot if necessary
+      if (number.find(',') != std::string::npos) {
+        number.replace(number.find(','), 1, ".");
+      }
+
+      coordinates.push_back(std::stod(number));
+    }
+
+    elements_.emplace_back(point_name.str(), coordinates);
+  }
+
+  file.close();
+
+  if (sub_dimension_ <= 0 || sub_dimension_ > elements_.size()) {
+    throw std::runtime_error("Invalid sub-dimension: " +
+                             std::to_string(sub_dimension_));
+  }
+}
+
+std::ostream& operator<<(std::ostream& os, const Problem& problem) {
+  os << "Problem with " << problem.getSize() << " points of dimension "
+     << problem.getDimension() << "\n";
+  for (const auto& point : problem.getElements()) {
+    os << point.getName() << ": ";
+    for (double coord : point.getCoordinates()) {
+      os << coord << " ";
+    }
+    os << "\n";
+  }
+  return os;
+}
+#include "../include/solution.h"
+
+Solution::Solution(const std::vector<Point>& selected_points)
+    : selected_points_(selected_points) {
+  for (const auto& point : selected_points_) {
+    point_names_.push_back(point.getName());
+  }
+}
+
+void Solution::addPoint(const Point& point) {
+  selected_points_.push_back(point);
+  point_names_.push_back(point.getName());
+}
+
+std::ostream& operator<<(std::ostream& os, const Solution& solution) {
+  os << "Solution with " << solution.size() << " points:\n";
+  for (const auto& point : solution.getSelectedPoints()) {
+    os << point.getName() << ": ";
+    for (double coord : point.getCoordinates()) {
+      os << coord << " ";
+    }
+    os << "\n";
+  }
+  return os;
+}
+#include "../include/algorithm.h"
+
+    void Algorithm::startTimer() {
+  start_time_ = std::chrono::high_resolution_clock::now();
+}
+
+void Algorithm::stopTimer() {
+  auto end_time = std::chrono::high_resolution_clock::now();
+  execution_time_ =
+      std::chrono::duration<double>(end_time - start_time_).count();
+}
+
+double Algorithm::CalculateTotalDistance(const Solution& solution) {
+  double total_distance = 0.0;
+  const auto& points = solution.getSelectedPoints();
+  for (size_t i = 0; i < points.size(); ++i) {
+    for (size_t j = i + 1; j < points.size(); ++j) {
+      total_distance += points[i].distanceTo(points[j]);
+    }
+  }
+  return total_distance;
+}
+
+double Algorithm::CalculateDistanceToCentroid(const Solution& solution) {
+  const auto& points = solution.getSelectedPoints();
+  if (points.empty()) return 0.0;
+
+  std::vector<double> centroid(points[0].getDimension(), 0.0);
+  for (const auto& point : points) {
+    const auto& coords = point.getCoordinates();
+    for (size_t i = 0; i < coords.size(); ++i) {
+      centroid[i] += coords[i];
+    }
+  }
+
+  for (auto& coord : centroid) {
+    coord /= points.size();
+  }
+
+  Point centroid_point("centroid", centroid);
+  double total_distance = 0.0;
+  for (const auto& point : points) {
+    total_distance += point.distanceTo(centroid_point);
+  }
+
+  return total_distance;
+}
+
+#include "../include/greedy.h"
+
+Solution Greedy::Run(const Problem& problem) {
+  startTimer();
+
+  Solution solution;
+  const auto& elements = problem.getElements();
+  size_t m = problem.getSubDimension();
+
+  if (elements.empty() || m == 0) {
+    stopTimer();
+    return solution;
+  }
+
+  // Step 1: Select the point farthest from the global centroid
+  std::vector<double> global_centroid(problem.getDimension(), 0.0);
+  for (const auto& point : elements) {
+    const auto& coords = point.getCoordinates();
+    for (size_t i = 0; i < coords.size(); ++i) {
+      global_centroid[i] += coords[i];
+    }
+  }
+  for (auto& coord : global_centroid) {
+    coord /= elements.size();
+  }
+  Point centroid("centroid", global_centroid);
+
+  size_t farthest_index = 0;
+  double max_distance = 0.0;
+  for (size_t i = 0; i < elements.size(); ++i) {
+    double distance = elements[i].distanceTo(centroid);
+    if (distance > max_distance) {
+      max_distance = distance;
+      farthest_index = i;
+    }
+  }
+  solution.addPoint(elements[farthest_index]);
+
+  // Step 2: Iteratively add the point farthest from the current solution
+  // centroid
+  while (solution.size() < m) {
+    std::vector<double> current_centroid(problem.getDimension(), 0.0);
+    const auto& selected_points = solution.getSelectedPoints();
+    for (const auto& point : selected_points) {
+      const auto& coords = point.getCoordinates();
+      for (size_t i = 0; i < coords.size(); ++i) {
+        current_centroid[i] += coords[i];
+      }
+    }
+    for (auto& coord : current_centroid) {
+      coord /= selected_points.size();
+    }
+    Point current_centroid_point("current_centroid", current_centroid);
+
+    max_distance = 0.0;
+    farthest_index = 0;
+    for (size_t i = 0; i < elements.size(); ++i) {
+      bool already_selected = false;
+      for (const auto& selected : selected_points) {
+        if (elements[i].getName() == selected.getName()) {
+          already_selected = true;
+          break;
+        }
+      }
+      if (!already_selected) {
+        double distance = elements[i].distanceTo(current_centroid_point);
+        if (distance > max_distance) {
+          max_distance = distance;
+          farthest_index = i;
+        }
+      }
+    }
+    solution.addPoint(elements[farthest_index]);
+  }
+
+  stopTimer();
+  return solution;
+}
+
+#include <algorithm>
+#include <random>
+
+#include "../include/grasp.h"
+
+Solution GRASP::ConstructivePhase(const Problem& problem) {
+  Solution solution;
+  const auto& elements = problem.getElements();
+  size_t m = problem.getSubDimension();
+
+  if (elements.empty() || m == 0) {
+    return solution;
+  }
+
+  // Create candidate list
+  std::vector<size_t> candidates;
+  for (size_t i = 0; i < elements.size(); ++i) {
+    candidates.push_back(i);
+  }
+
+  // Select first point randomly
+  std::uniform_int_distribution<size_t> dist(0, elements.size() - 1);
+  size_t first_point = dist(rng_);
+  solution.addPoint(elements[first_point]);
+  candidates.erase(
+      std::remove(candidates.begin(), candidates.end(), first_point),
+      candidates.end());
+
+  // Greedy randomized construction
+  while (solution.size() < m) {
+    // Calculate distances to current solution
+    std::vector<double> distances;
+    std::vector<double> current_centroid(problem.getDimension(), 0.0);
+    const auto& selected_points = solution.getSelectedPoints();
+    for (const auto& point : selected_points) {
+      const auto& coords = point.getCoordinates();
+      for (size_t i = 0; i < coords.size(); ++i) {
+        current_centroid[i] += coords[i];
+      }
+    }
+    for (auto& coord : current_centroid) {
+      coord /= selected_points.size();
+    }
+    Point current_centroid_point("current_centroid", current_centroid);
+
+    for (size_t i : candidates) {
+      distances.push_back(elements[i].distanceTo(current_centroid_point));
+    }
+
+    // Create Restricted Candidate List (RCL)
+    double max_dist = *std::max_element(distances.begin(), distances.end());
+    double min_dist = *std::min_element(distances.begin(), distances.end());
+    double threshold = max_dist - 0.3 * (max_dist - min_dist);  // Alpha = 0.3
+
+    std::vector<size_t> rcl_indices;
+    for (size_t i = 0; i < distances.size(); ++i) {
+      if (distances[i] >= threshold) {
+        rcl_indices.push_back(i);
+      }
+    }
+
+    // Randomly select from RCL
+    if (!rcl_indices.empty()) {
+      std::uniform_int_distribution<size_t> rcl_dist(0, rcl_indices.size() - 1);
+      size_t selected_candidate_index = rcl_indices[rcl_dist(rng_)];
+      size_t selected_element_index = candidates[selected_candidate_index];
+      solution.addPoint(elements[selected_element_index]);
+      candidates.erase(candidates.begin() + selected_candidate_index);
+    } else {
+      // Fallback: select the farthest
+      auto max_it = std::max_element(distances.begin(), distances.end());
+      size_t selected_candidate_index =
+          std::distance(distances.begin(), max_it);
+      size_t selected_element_index = candidates[selected_candidate_index];
+      solution.addPoint(elements[selected_element_index]);
+      candidates.erase(candidates.begin() + selected_candidate_index);
+    }
+  }
+
+  return solution;
+}
+
+Solution GRASP::LocalSearch(const Problem& problem, Solution solution) {
+  double current_diversity = CalculateTotalDistance(solution);
+  bool improved = true;
+
+  while (improved) {
+    improved = false;
+
+    // Try all possible swaps
+    for (size_t i = 0; i < solution.size(); ++i) {
+      for (size_t j = 0; j < problem.getSize(); ++j) {
+        // Check if point j is not already in the solution
+        bool already_in_solution = false;
+        for (const auto& point : solution.getSelectedPoints()) {
+          if (problem.getElement(j).getName() == point.getName()) {
+            already_in_solution = true;
+            break;
+          }
+        }
+
+        if (!already_in_solution) {
+          // Create neighbor solution by swapping
+          Solution neighbor = solution;
+          neighbor.getSelectedPoints()[i] = problem.getElement(j);
+
+          double neighbor_diversity = CalculateTotalDistance(neighbor);
+          if (neighbor_diversity > current_diversity) {
+            solution = neighbor;
+            current_diversity = neighbor_diversity;
+            improved = true;
+            break;  // First improvement strategy
+          }
+        }
+      }
+      if (improved) break;
+    }
+  }
+
+  return solution;
+}
+
+Solution GRASP::Run(const Problem& problem) {
+  startTimer();
+
+  Solution best_solution;
+  double best_diversity = 0.0;
+
+  for (int iter = 0; iter < max_iterations_; ++iter) {
+    Solution solution = ConstructivePhase(problem);
+    solution = LocalSearch(problem, solution);
+
+    double current_diversity = CalculateTotalDistance(solution);
+    if (current_diversity > best_diversity) {
+      best_solution = solution;
+      best_diversity = current_diversity;
+    }
+  }
+
+  stopTimer();
+  return best_solution;
+}
+
+#include <algorithm>
+#include <numeric>
+#include <random>
+
+#include "../include/local-search.h"
+
+Solution LocalSearch::Run(const Problem& problem) {
+  startTimer();
+
+  // Start with a random solution
+  std::vector<Point> selected_points;
+  std::vector<size_t> indices(problem.getSize());
+  std::iota(indices.begin(), indices.end(), 0);
+  std::shuffle(indices.begin(), indices.end(),
+               std::mt19937{std::random_device{}()});
+
+  for (size_t i = 0; i < problem.getSubDimension(); ++i) {
+    selected_points.push_back(problem.getElement(indices[i]));
+  }
+
+  Solution solution(selected_points);
+  double current_diversity = CalculateTotalDistance(solution);
+  bool improved = true;
+  int iterations = 0;
+
+  while (improved && iterations < max_iterations_) {
+    improved = false;
+    iterations++;
+
+    // Try all possible swaps
+    for (size_t i = 0; i < solution.size(); ++i) {
+      for (size_t j = 0; j < problem.getSize(); ++j) {
+        // Check if point j is not already in the solution
+        bool already_in_solution = false;
+        for (const auto& point : solution.getSelectedPoints()) {
+          if (problem.getElement(j).getName() == point.getName()) {
+            already_in_solution = true;
+            break;
+          }
+        }
+
+        if (!already_in_solution) {
+          // Create neighbor solution by swapping
+          Solution neighbor = solution;
+          neighbor.getSelectedPoints()[i] = problem.getElement(j);
+
+          double neighbor_diversity = CalculateTotalDistance(neighbor);
+          if (neighbor_diversity > current_diversity) {
+            solution = neighbor;
+            current_diversity = neighbor_diversity;
+            improved = true;
+            break;  // First improvement strategy
+          }
+        }
+      }
+      if (improved) break;
+    }
+  }
+
+  stopTimer();
+  return solution;
+}
+
+#include "../include/result-table.h"
+
+/**
+ * @brief Adds a row to the table.
+ * @param row The row to be added.
+ */
+void ResultTable::add_row(const std::vector<std::string>& row) {
+  if (row.size() != headers_.size()) {
+    throw std::invalid_argument("Row size " + std::to_string(row.size()) +
+                                " doesn't match header size " +
+                                std::to_string(headers_.size()));
+  }
+  rows_.push_back(row);
+  update_column_widths(row);
+}
+
+/**
+ * @brief Adds a new row to the table with a string representation.
+ * @param row The string representation of the row to be added.
+ */
+void ResultTable::add_row(const std::string& row) {
+  std::istringstream iss(row);
+  std::string token;
+  std::vector<std::string> row_vector;
+  while (std::getline(iss, token, ' ')) {
+    row_vector.push_back(token);
+  }
+  rows_.push_back
+
+      (row_vector);
+  update_column_widths(row_vector);
+}
+
+/**
+ * @brief Removes a row from the table.
+ * @param row The string representation of the row to be removed.
+ */
+void ResultTable::remove_row(std::string row) {
+  auto it = std::remove_if(
+      rows_.begin(), rows_.end(),
+      [&row](const std::vector<std::string>& r) { return r[0] == row; });
+  if (it != rows_.end()) {
+    rows_.erase(it, rows_.end());
+  } else {
+    throw std::invalid_argument("Row not found: " + row);
+  }
+}
+
+/**
+ * @brief Converts the table to a string representation.
+ * @return The string representation of the table.
+ */
+std::string ResultTable::to_string() const {
+  auto sorted_rows = get_sorted_rows();
+  std::stringstream ss;
+  print_table(ss, sorted_rows);
+  return ss.str();
+}
+
+/**
+ * @brief Updates the column widths based on the current rows in the table.
+ */
+void ResultTable::update_column_widths(const std::vector<std::string>& row) {
+  for (size_t i = 0; i < row.size(); ++i) {
+    column_widths_[i] = std::max(column_widths_[i], row[i].length());
+  }
+}
+
+/**
+ * @brief Sorts the rows of the table based on the first column and, if
+ * applicable, the [LRC] column.
+ * @return A vector of sorted rows.
+ */
+std::vector<std::vector<std::string>> ResultTable::get_sorted_rows() const {
+  auto sorted_rows = rows_;
+
+  // Índices relevantes
+  int m_index = -1;
+  int lrc_index = -1;
+  int iter_index = -1;
+
+  for (size_t i = 0; i < headers_.size(); ++i) {
+    std::string h = headers_[i];
+    if (h == "m" || h == "[m]") m_index = i;
+    if (h == "Iterations" || h == "[Iterations]") iter_index = i;
+    if (h == "[LRC]") lrc_index = i;
+  }
+
+  std::sort(sorted_rows.begin(), sorted_rows.end(),
+            [&](const auto& a, const auto& b) {
+              // 1. Por nombre de archivo (columna 0)
+              if (a[0] != b[0]) return a[0] < b[0];
+
+              // 2. Por subdimensión m
+              if (m_index != -1) {
+                try {
+                  int m_a = std::stoi(a[m_index]);
+                  int m_b = std::stoi(b[m_index]);
+                  if (m_a != m_b) return m_a < m_b;
+                } catch (...) {
+                  if (a[m_index] != b[m_index]) return a[m_index] < b[m_index];
+                }
+              }
+
+              // 3. Por iteraciones
+              if (iter_index != -1) {
+                try {
+                  int it_a = std::stoi(a[iter_index]);
+                  int it_b = std::stoi(b[iter_index]);
+                  if (it_a != it_b) return it_a < it_b;
+                } catch (...) {
+                  if (a[iter_index] != b[iter_index])
+                    return a[iter_index] < b[iter_index];
+                }
+              }
+
+              // 4. Por índice LRC
+              if (lrc_index != -1) {
+                try {
+                  int lrc_a = std::stoi(a[lrc_index]);
+                  int lrc_b = std::stoi(b[lrc_index]);
+                  if (lrc_a != lrc_b) return lrc_a < lrc_b;
+                } catch (...) {
+                  if (a[lrc_index] != b[lrc_index])
+                    return a[lrc_index] < b[lrc_index];
+                }
+              }
+
+              // Mantener orden original si todo es igual
+              return false;
+            });
+
+  return sorted_rows;
+}
+
+/**
+ * @brief Prints the table to the specified output stream.
+ * @param os The output stream to print the table to.
+ * @param rows The rows to be printed.
+ */
+void ResultTable::print_table(
+    std::ostream& os, const std::vector<std::vector<std::string>>& rows) const {
+  print_divider(os);
+  print_row(os, headers_);
+  print_divider(os);
+
+  for (const auto& row : rows) {
+    print_row(os, row);
+  }
+
+  print_divider(os);
+}
+
+/**
+ * @brief Prints the headers of the table to the specified output stream.
+ * @param os The output stream to print the headers to.
+ */
+void ResultTable::print_divider(std::ostream& os) const {
+  os << "+";
+  for (size_t width : column_widths_) {
+    os << std::string(width + 2, '-') << "+";
+  }
+  os << "\n";
+}
+
+/**
+ * @brief Prints a row of the table to the specified output stream.
+ * @param os The output stream to print the row to.
+ * @param row The row to be printed.
+ */
+void ResultTable::print_row(std::ostream& os,
+                            const std::vector<std::string>& row) const {
+  os << "|";
+  for (size_t i = 0; i < row.size(); ++i) {
+    os << " " << std::setw(column_widths_[i]) << row[i] << " |";
+  }
+  os << "\n";
+}
+
+#include <cmath>
+#include <iomanip>
 
 /**
  * @brief Calcula la matriz de distancias
  * @param elements - Mapa de elementos
  */
-void DistanceMatrix::calculate_distance_matrix(
-    const std::map<std::string, Element>& elements) {
+void DistanceMatrix::calculate_distance_matrix(const ElementMap& elements) {
   size_ = elements.size();
   matrix_.resize(size_, std::vector<double>(size_, 0.0));
 
@@ -59,9 +1350,9 @@ void DistanceMatrix::print_distance_matrix(std::ostream& os) const {
   os << "\n";
   print_divisor_lines(size_, os);
 
-  for (size_t i = 0; i < size_; ++i) {
+  for (int i = 0; i < size_; ++i) {
     os << "| " << std::setw(10) << point_names_[i] << " |";
-    for (size_t j = 0; j < size_; ++j) {
+    for (int j = 0; j < size_; ++j) {
       os << std::setw(10) << std::fixed << std::setprecision(4)
          << get_distance(i, j) << " |";
     }
@@ -84,206 +1375,6 @@ void DistanceMatrix::print_divisor_lines(size_t n, std::ostream& os) const {
   os << "\n";
 }
 
-
-#include "../include/problem.h"
-
-#include <fstream>
-#include <iomanip>
-#include <iostream>
-#include <sstream>
-
-Problem::Problem(const std::string& filename, const int& sub_dimension)
-    : sub_dimension_(sub_dimension) {
-  std::ifstream file(filename);
-  if (!file.is_open()) {
-    throw std::runtime_error("Error: file not found.");
-  }
-
-  int size, dim;
-  std::string number;
-  std::string line;
-
-  // Read the first line to get the size and dimension
-  file >> size >> dim;
-  size_ = size;
-  dimension_ = dim;
-
-  // Read the elements from the file
-  for (int i = 0; i < size; i++) {
-    std::stringstream point_name;
-    if (i < 9) {
-      point_name << "Point_0" << i + 1;
-    } else {
-      point_name << "Point_" << i + 1;
-    }
-
-    Element element(dim);
-    for (int j = 0; j < dim; j++) {
-      if (!(file >> number)) {
-        throw std::runtime_error("Error reading element " + std::to_string(i) +
-                                 " dimension " + std::to_string(j));
-      }
-
-      // Replace comma with dot if necessary
-      if (number.find(',') != std::string::npos) {
-        number.replace(number.find(','), 1, ".");
-      }
-
-      element[j] = std::stod(number);
-    }
-    elements_[point_name.str()] = element;
-  }
-  file.close();
-
-  // Calculate the centroid of the elements
-  Element centroid = calculate_centroid(elements_);
-  elements_["Centroid"] = centroid;
-}
-
-Element Problem::calculate_centroid(ElementMap& elements) {
-  Element centroid(elements.begin()->second.size(), 0.0);
-  for (const auto& [point_name, element] : elements) {
-    for (size_t i = 0; i < element.size(); ++i) {
-      centroid[i] += element[i];
-    }
-  }
-  for (size_t i = 0; i < centroid.size(); ++i) {
-    centroid[i] /= elements.size();
-  }
-  return centroid;
-}
-
-std::ostream& operator<<(std::ostream& os, const Problem& problem) {
-  os << "\nElements: " << std::endl;
-  for (const auto& [point_name, element] : problem.elements_) {
-    os << point_name << ": { ";
-    for (size_t j = 0; j < element.size(); ++j) {
-      
-      os << std::fixed << std::setprecision(2) << element[j];
-      if (j < element.size() - 1) {
-        os << ", ";
-      }
-    }
-    os << " }" << std::endl;
-  }
-  return os;
-}
-
-#include "../include/result-table.h"
-
-void ResultTable::add_row(const std::vector<std::string>& row) {
-  if (row.size() != headers_.size()) {
-    throw std::invalid_argument("Row size " + std::to_string(row.size()) +
-                                " doesn't match header size " +
-                                std::to_string(headers_.size()));
-  }
-  rows_.push_back(row);
-  update_column_widths(row);
-}
-
-void ResultTable::remove_row(std::string row) {
-  auto it = std::remove_if(
-      rows_.begin(), rows_.end(),
-      [&row](const std::vector<std::string>& r) { return r[0] == row; });
-  if (it != rows_.end()) {
-    rows_.erase(it, rows_.end());
-  } else {
-    throw std::invalid_argument("Row not found: " + row);
-  }
-}
-
-std::string ResultTable::to_string() const {
-  auto sorted_rows = get_sorted_rows();
-  std::stringstream ss;
-  print_table(ss, sorted_rows);
-  return ss.str();
-}
-
-void ResultTable::update_column_widths(const std::vector<std::string>& row) {
-  for (size_t i = 0; i < row.size(); ++i) {
-    column_widths_[i] = std::max(column_widths_[i], row[i].length());
-  }
-}
-
-std::vector<std::vector<std::string>> ResultTable::get_sorted_rows() const {
-  auto sorted_rows = rows_;
-
-  // Encontrar el índice de la columna [LRC] si existe
-  int lrc_index = -1;
-  for (size_t i = 0; i < headers_.size(); ++i) {
-    if (headers_[i] == "[LRC]" || headers_[i] == "sub_dim") {
-      lrc_index = i;
-      break;
-    }
-  }
-
-  std::sort(sorted_rows.begin(), sorted_rows.end(),
-            [lrc_index, this](const auto& a, const auto& b) {
-              // Primero ordenar por Instance (columna 0)
-              try {
-                int instance_a = std::stoi(a[0]);
-                int instance_b = std::stoi(b[0]);
-                if (instance_a != instance_b) {
-                  return instance_a < instance_b;
-                }
-              } catch (const std::exception&) {
-                if (a[0] != b[0]) {
-                  return a[0] < b[0];
-                }
-              }
-
-              // Si hay columna [LRC], ordenar por ella como segundo criterio
-              if (lrc_index != -1 && lrc_index < static_cast<int>(a.size())) {
-                try {
-                  int lrc_a = std::stoi(a[lrc_index]);
-                  int lrc_b = std::stoi(b[lrc_index]);
-                  if (lrc_a != lrc_b) {
-                    return lrc_a < lrc_b;
-                  }
-                } catch (const std::exception&) {
-                  if (a[lrc_index] != b[lrc_index]) {
-                    return a[lrc_index] < b[lrc_index];
-                  }
-                }
-              }
-
-              // Si todo es igual, mantener el orden original
-              return false;
-            });
-
-  return sorted_rows;
-}
-
-void ResultTable::print_table(
-    std::ostream& os, const std::vector<std::vector<std::string>>& rows) const {
-  print_divider(os);
-  print_row(os, headers_);
-  print_divider(os);
-
-  for (const auto& row : rows) {
-    print_row(os, row);
-  }
-
-  print_divider(os);
-}
-
-void ResultTable::print_divider(std::ostream& os) const {
-  os << "+";
-  for (size_t width : column_widths_) {
-    os << std::string(width + 2, '-') << "+";
-  }
-  os << "\n";
-}
-
-void ResultTable::print_row(std::ostream& os,
-                            const std::vector<std::string>& row) const {
-  os << "|";
-  for (size_t i = 0; i < row.size(); ++i) {
-    os << " " << std::setw(column_widths_[i]) << row[i] << " |";
-  }
-  os << "\n";
-}
-
 #include "../include/program-arguments.h"
 
 ProgramOptions ArgumentParser::parse() {
@@ -300,8 +1391,6 @@ ProgramOptions ArgumentParser::parse() {
       handle_single(i);
     } else if (arg == "--dimension" || arg == "-d") {
       handle_dimension(i);
-    } else if (arg == "--algorithm" || arg == "-a") {
-      handle_algorithm(i);
     } else if (arg == "--output" || arg == "-o") {
       handle_output(i);
     } else if (arg == "--verbose" || arg == "-v") {
@@ -337,21 +1426,15 @@ void ArgumentParser::handle_dimension(int& i) {
   if (dimension_set)
     throw std::runtime_error("Error: --dimension/-d specified multiple times.");
   dimension_set = true;
-  options.dimension =
-      std::stoi(read_next_arg(i, "dimension after --dimension/-d"));
-}
+  try {
+    options.dimension =
+        std::stoi(read_next_arg(i, "dimension after --dimension/-d"));
+  } catch (const std::invalid_argument&) {
+    throw std::runtime_error("Error: Invalid dimension value.");
+  }
 
-void ArgumentParser::handle_algorithm(int& i) {
-  if (algorithm_set)
-    throw std::runtime_error("Error: --algorithm/-a specified multiple times.");
-  algorithm_set = true;
-  options.algorithm = normalize_algorithm_name(
-      read_next_arg(i, "algorithm after --algorithm/-a"));
-  if (options.algorithm != "greedy" && options.algorithm != "grasp" &&
-      options.algorithm != "ls" && options.algorithm != "bnb") {
-    throw std::runtime_error(
-        "Error: Invalid algorithm. Valid options are: greedy, grasp, ls "
-        "(local-search), bnb.");
+  if (options.dimension <= 1) {  // Assuming dimension must be greater than 1
+    throw std::runtime_error("Error: Dimension must be greater than 1.");
   }
 }
 
@@ -398,10 +1481,6 @@ void ArgumentParser::validate_options() {
       throw std::runtime_error(
           "Error: Dimension (--dimension) must be specified.");
     }
-    if (options.algorithm.empty()) {
-      throw std::runtime_error(
-          "Error: Algorithm (--algorithm) must be specified.");
-    }
   }
 }
 
@@ -416,8 +1495,31 @@ std::string ArgumentParser::normalize_algorithm_name(const std::string& name) {
   return normalized;
 }
 
+/**
+ * Universidad de La Laguna
+ * Escuela Superior de Ingeniería y Tecnología
+ * Grado en Ingeniería Informática
+ * Diseño y Análisis de Algoritmos
+ * Práctica 6: Branch and Bound
+ *
+ * @file main-functions.cc
+ * @brief This file contains the implementation of the main functions for the
+ * program.
+ *
+ * @author Álvaro Pérez Ramos - alu0101574042@ull.edu.es
+ * @date 24 APR 2025
+ */
+
 #include "../include/main-functions.h"
 
+/**
+ * @brief Processes the command line arguments and returns the output stream
+ *        (cout or file).
+ * @param argc Number of command line arguments.
+ * @param argv Array of command line arguments.
+ * @return A pair containing a pointer to the output stream and a unique_ptr to
+ *         the output file stream (if applicable).
+ */
 coutOrFile process_output_stream(int argc, char* argv[]) {
   std::ostream* output_stream = &std::cout;
   std::unique_ptr<std::ofstream> file_stream;
@@ -441,28 +1543,198 @@ coutOrFile process_output_stream(int argc, char* argv[]) {
   return {output_stream, std::move(file_stream)};
 }
 
+void convert_solution_to_subset(const Solution& solution,
+                                std::string& subset_str) {
+  std::vector<int> point_numbers;
+  // Convert point names to numbers(Point_09->9) std::vector<int> point_numbers;
+  for (const auto& point_name : solution.getPointNames()) {
+    point_numbers.push_back(
+        std::stoi(point_name.substr(point_name.find('_') + 1)));
+  }
+  std::sort(point_numbers.begin(), point_numbers.end());
+
+  // Create subset string
+  for (int num : point_numbers) {
+    subset_str += std::to_string(num) + " ";
+  }
+}
+
+/**
+ * @brief Processes a single instance of the problem.
+ * @param filename - The name of the file containing the problem data.
+ * @param sub_dim - The sub-dimension of the problem.
+ * @param table - The ResultTable object to store the results.
+ * @param os - The output stream to write the results to.
+ * @param information - A boolean flag to indicate whether to print additional
+ */
 void process_instance(const std::string& filename, const int& sub_dim,
-                      ResultTable& table, std::ostream& os, bool information) {
+                      ResultTables& table, std::ostream& os, bool information) {
   os << "\n========================================\n";
 
-  for (int i = 2; i <= sub_dim; ++i) {
-    Problem data(filename, i);
-    DistanceMatrix dist_matrix(data.getElements());
+  bool frist_time = true;
+  for (int current_dim = 2; current_dim <= sub_dim; ++current_dim) {
+    Problem data(filename, current_dim);
 
-    if (information) {
+    if (information && frist_time) {
       os << "Instance information:\n";
       os << "Size: " << data.getSize() << "\n";
       os << "Dimension: " << data.getDimension() << "\n";
       os << data << "\n";
-      os << dist_matrix << "\n";
+
+      frist_time = false;
     }
-    table.add_row({filename, std::to_string(data.getSize()),
-                   std::to_string(data.getDimension()),
-                   std::to_string(data.getSubDimension()), "0.0", "0", "0.0"});
+
+    // Run the algorithm
+    greedy_algorithm(data, filename, table, os, information);
+
+    // Run the GRASP algorithm
+    grasp_algorithm(data, filename, table, os, information);
+
+    // Run the Local Search algorithm
+    local_search_algoritm(data, filename, table, os, information);
+
+    // Run the Branch and Bound algorithm
+    bound_and_branch_algorithm(data, filename, table, os, information);
   }
 }
 
-void process_batch(const ProgramOptions& options, ResultTable& table,
+void greedy_algorithm(const Problem& data, const std::string& filename,
+                      ResultTables& table, std::ostream& os,
+                      const bool& information) {
+  os << "\n========================================\n";
+  os << "Greedy Algorithm:\n";
+  os << "========================================\n";
+
+  // Run the algorithm
+  Greedy greedy_algorithm;
+  Solution solution = greedy_algorithm.Run(data);
+  double total_distance = Algorithm::CalculateTotalDistance(solution);
+  double distance_to_centroid =
+      Algorithm::CalculateDistanceToCentroid(solution);
+  double cpu_time = greedy_algorithm.getExecutionTime();
+
+  // Mostrar solución encontrada
+  os << "\nGreedy Solution (m=" << data.getSubDimension() << "):\n";
+  os << solution << "\n";
+  os << "Total distance: " << total_distance << "\n";
+  os << "Distance to centroid: " << distance_to_centroid << "\n";
+  os << "Execution time: " << cpu_time << " seconds\n";
+
+  std::string subset_str;
+  convert_solution_to_subset(solution, subset_str);
+
+  table.greedy_table.add_row({filename, std::to_string(data.getSize()),
+                              std::to_string(data.getDimension()),
+                              std::to_string(data.getSubDimension()),
+                              std::to_string(total_distance), subset_str,
+                              std::to_string(cpu_time)});
+}
+
+void grasp_algorithm(const Problem& data, const std::string& filename,
+                     ResultTables& table, std::ostream& os,
+                     const bool& information) {
+  os << "\n========================================\n";
+  os << "GRASP Algorithm:\n";
+  os << "========================================\n";
+
+  for (const auto max_iter : MAX_ITERATIONS) {
+    for (const auto lrc : LRC_SIZES) {
+      GRASP grasp_algorithm(lrc, max_iter);  // 10 iteraciones, LRC 2-5
+      Solution solution = grasp_algorithm.Run(data);
+      double total_distance = Algorithm::CalculateTotalDistance(solution);
+      double cpu_time = grasp_algorithm.getExecutionTime();
+
+      std::string subset_str;
+      convert_solution_to_subset(solution, subset_str);
+
+      if (information) {
+        os << "\nGRASP Solution (m=" << data.getSubDimension() << "):\n";
+        os << solution << "\n";
+        os << "Total distance: " << total_distance << "\n";
+        os << "Execution time: " << cpu_time << " seconds\n";
+        os << "========================================\n";
+      }
+
+      // Add to results table
+      table.grasp_table.add_row({filename, std::to_string(data.getSize()),
+                                 std::to_string(data.getDimension()),
+                                 std::to_string(data.getSubDimension()),
+                                 std::to_string(max_iter), std::to_string(lrc),
+                                 std::to_string(total_distance), subset_str,
+                                 std::to_string(cpu_time)});
+    }
+  }
+}
+
+void local_search_algoritm(const Problem& data, const std::string& filename,
+                           ResultTables& table, std::ostream& os,
+                           const bool& information) {
+  os << "\n========================================\n";
+  os << "Local Search Algorithm:\n";
+  os << "========================================\n";
+  LocalSearch local_search(100);  // 100 iterations
+  Solution local_search_solution = local_search.Run(data);
+  double local_search_distance =
+      Algorithm::CalculateTotalDistance(local_search_solution);
+  double local_search_cpu_time = local_search.getExecutionTime();
+  std::string local_search_subset_str;
+  convert_solution_to_subset(local_search_solution, local_search_subset_str);
+
+  os << "\nLocal Search Solution (m=" << data.getSubDimension() << "):\n";
+  os << local_search_solution << "\n";
+  os << "Total distance: " << local_search_distance << "\n";
+  os << "Execution time: " << local_search_cpu_time << " seconds\n";
+  os << "========================================\n";
+
+  // Add to results table
+  table.local_search_table.add_row({filename, std::to_string(data.getSize()),
+                                    std::to_string(data.getDimension()),
+                                    std::to_string(data.getSubDimension()),
+                                    std::to_string(local_search_distance),
+                                    local_search_subset_str,
+                                    std::to_string(local_search_cpu_time)});
+}
+
+void bound_and_branch_algorithm(const Problem& data,
+                                const std::string& filename,
+                                ResultTables& table, std::ostream& os,
+                                const bool& information) {
+  os << "\n========================================\n";
+  os << "Branch and Bound Algorithm:\n";
+  os << "========================================\n";
+
+  // Run the algorithm
+  BranchBound branch_and_bound;
+  Solution branch_and_bound_solution = branch_and_bound.Run(data);
+  double branch_and_bound_distance =
+      Algorithm::CalculateTotalDistance(branch_and_bound_solution);
+  double branch_and_bound_cpu_time = branch_and_bound.getExecutionTime();
+  std::string branch_and_bound_subset_str;
+  convert_solution_to_subset(branch_and_bound_solution,
+                             branch_and_bound_subset_str);
+  os << "\nBranch and Bound Solution (m=" << data.getSubDimension() << "):\n";
+  os << branch_and_bound_solution << "\n";
+  os << "Total distance: " << branch_and_bound_distance << "\n";
+  os << "Execution time: " << branch_and_bound_cpu_time << " seconds\n";
+  os << "========================================\n";
+  // Add to results table
+  table.branch_and_bound_table.add_row(
+      {filename, std::to_string(data.getSize()),
+       std::to_string(data.getDimension()),
+       std::to_string(data.getSubDimension()),
+       std::to_string(branch_and_bound_distance), branch_and_bound_subset_str,
+       std::to_string(branch_and_bound_cpu_time),
+       std::to_string(branch_and_bound.getNodesVisited())});
+}
+
+/**
+ * @brief Processes a batch of instances from a directory.
+ * @param options - The ProgramOptions object containing the command line
+ *                  arguments.
+ * @param table - The ResultTables object to store the results.
+ * @param os - The output stream to write the results to.
+ */
+void process_batch(const ProgramOptions& options, ResultTables& table,
                    std::ostream& os) {
   os << "Processing batch directory: " << options.batch_directory << "\n";
 
@@ -484,7 +1756,14 @@ void process_batch(const ProgramOptions& options, ResultTable& table,
   }
 }
 
-void process_single(const ProgramOptions& options, ResultTable& table,
+/**
+ * @brief Processes a single instance of the problem.
+ * @param options - The ProgramOptions object containing the command line
+ *                  arguments.
+ * @param table - The ResultTable object to store the results.
+ * @param os - The output stream to write the results to.
+ */
+void process_single(const ProgramOptions& options, ResultTables& table,
                     std::ostream& os) {
   os << "Processing single file: " << options.input_file << "\n";
 
@@ -510,8 +1789,6 @@ void print_help(const std::string& program_name, std::ostream& os) {
   os << "Mandatory parameters:\n";
   os << "  -d, --dimension <dimension>    Set the max dimension of the "
         "problem\n";
-  os << "  -a, --algorithm <algorithm>    Algorithm to use (see list "
-        "below)\n\n";
 
   os << "Optional parameters:\n";
   os << "  -o, --output <output_file>     Output file name (default: "
@@ -522,11 +1799,25 @@ void print_help(const std::string& program_name, std::ostream& os) {
 
   os << "Available algorithms:\n";
   os << "  greedy                         Greedy construction algorithm\n";
-  os << "  GRASP                          Greedy Randomized Adaptive "
-        "Search Procedure\n";
+  os << "  GRASP                          Greedy Randomized Adaptive Search "
+        "Procedure\n";
   os << "  LS                             Local Search\n";
   os << "  BnB                            Branch and Bound\n";
 }
+
+/**
+ * Universidad de La Laguna
+ * Escuela Superior de Ingeniería y Tecnología
+ * Grado en Ingeniería Informática
+ * Diseño y Análisis de Algoritmos
+ * Práctica 6: Branch and Bound
+ *
+ * @file main.cc
+ * @brief This file contains the main function for the program.
+ *
+ * @author Álvaro Pérez Ramos - alu0101574042@ull.edu.es
+ * @date 24 APR 2025
+ */
 
 #include "../include/main-functions.h"
 
@@ -536,26 +1827,44 @@ int main(int argc, char* argv[]) {
     ProgramOptions options = parser.parse();
 
     if (options.help) {
-      print_help(argv[0]);
+      print_help(argv[0], std::cout);
       return 0;
     }
 
     auto [output_stream, file_stream] = process_output_stream(argc, argv);
     std::ostream& os = *output_stream;
 
-    ResultTable table({"Problema", "size", "dimension", "sub_dim", "cost",
-                       "sub_constraints", "CPU_time"});
+    ResultTable greedy_table(
+        {"Problema", "n", "K", "m", "cost", "subset", "CPU_time"});
+    ResultTable grasp_table({"Problema", "n", "K", "m", "Iterations", "[LRC]",
+                             "cost", "subset", "CPU_time"});
+    ResultTable local_search_table(
+        {"Problema", "n", "K", "m", "cost", "subset", "CPU_time"});
+    ResultTable bnb_table({"Problema", "n", "K", "m", "cost", "subset",
+                           "CPU_time", "nodes_generated"});
+    ResultTables tables = {greedy_table, grasp_table, local_search_table,
+                           bnb_table};
     if (options.batch_mode) {
-      process_batch(options, table, os);
+      process_batch(options, tables, os);
     } else if (options.single_file_mode) {
-      process_single(options, table, os);
+      process_single(options, tables, os);
     } else {
       print_help(argv[0], os);
       return 1;
     }
 
     os << "\n========================================\n";
-    os << table.to_string() << "\n";
+    os << "Greedy Algorithm Results:\n";
+    os << tables.greedy_table;
+    os << "========================================\n";
+    os << "GRASP Algorithm Results:\n";
+    os << tables.grasp_table;
+    os << "========================================\n";
+    os << "Local Search Algorithm Results:\n";
+    os << tables.local_search_table;
+    os << "========================================\n";
+    os << "Branch and Bound Algorithm Results:\n";
+    os << tables.branch_and_bound_table;
     os << "========================================\n";
 
   } catch (const std::exception& e) {

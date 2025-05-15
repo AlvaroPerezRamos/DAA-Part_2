@@ -1,50 +1,37 @@
-/**
- * Universidad de La Laguna
- * Escuela Superior de Ingeniería y Tecnología
- * Grado en Ingeniería Informática
- * Diseño y Análisis de Algoritmos
- * Práctica 6: Maximum Diversity Problem
- *
- * @file branch-bound.h
- * @brief Contains the Branch and Bound algorithm for the Maximum Diversity
- * Problem
- *
- * @author Álvaro Pérez Ramos - alu0101574042@ull.edu.es
- * @date 24 APR 2025
- */
+#ifndef __BRANCH_BOUND_H__
+#define __BRANCH_BOUND_H__
 
-#ifndef BRANCH_BOUND_H_
-#define BRANCH_BOUND_H_
-
+#include <algorithm>
 #include <queue>
+#include <vector>
 
 #include "algorithm.h"
+#include "greedy.h"
 
-/**
- * @class BranchBound
- * @brief Branch and Bound algorithm for the Maximum Diversity Problem
- */
 class BranchBound : public Algorithm {
  public:
   Solution Run(const Problem& problem) override;
-
-  size_t getNodesVisited() const { return nodes_visited_; }
+  size_t getNodesGenerated() const { return nodes_generated_; }  // Nuevo método
 
  private:
+  size_t nodes_generated_ = 0;
   struct Node {
-    std::vector<bool> selected;
+    std::vector<bool> included;
+    double current_diversity;
     double upper_bound;
     int level;
-    double diversity;
+    int last_added;
 
     bool operator<(const Node& other) const {
+      // Para maximización: nodos con mayor cota tienen mayor prioridad
       return upper_bound < other.upper_bound;
     }
   };
 
   double CalculateUpperBound(const Problem& problem, const Node& node) const;
-
-  size_t nodes_visited_ = 0;  // Tracks the number of nodes visited
+  Solution BuildSolution(const Problem& problem, const Node& node) const;
+  double ComputeDiversityContribution(const Problem& problem, int point_idx,
+                                      const std::vector<bool>& included) const;
 };
 
-#endif  // BRANCH_BOUND_H_
+#endif  // __BRANCH_BOUND_H__

@@ -1,13 +1,13 @@
 #include "../include/algorithm.h"
 
 void Algorithm::startTimer() {
+  // time in ms
   start_time_ = std::chrono::high_resolution_clock::now();
 }
 
 void Algorithm::stopTimer() {
   auto end_time = std::chrono::high_resolution_clock::now();
-  execution_time_ =
-      std::chrono::duration<double>(end_time - start_time_).count();
+  execution_time_ = std::chrono::duration<double>(end_time - start_time_).count();
 }
 
 double Algorithm::CalculateTotalDistance(const Solution& solution) {

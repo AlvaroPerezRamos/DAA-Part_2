@@ -80,46 +80,6 @@ Solution GRASP::ConstructivePhase(const Problem& problem) {
   return solution;
 }
 
-Solution GRASP::LocalSearch(const Problem& problem, Solution solution) {
-  double current_diversity = CalculateTotalDistance(solution);
-  bool improved = true;
-
-  while (improved) {
-    improved = false;
-
-    // Try all possible swaps
-    for (size_t i = 0; i < solution.size(); ++i) {
-      for (size_t j = 0; j < problem.getSize(); ++j) {
-        // Check if point j is not already in the solution
-        bool already_in_solution = false;
-        for (const auto& point : solution.getSelectedPoints()) {
-          if (problem.getElement(j).getName() == point.getName()) {
-            already_in_solution = true;
-            break;
-          }
-        }
-
-        if (!already_in_solution) {
-          // Create neighbor solution by swapping
-          Solution neighbor = solution;
-          neighbor.getSelectedPoints()[i] = problem.getElement(j);
-
-          double neighbor_diversity = CalculateTotalDistance(neighbor);
-          if (neighbor_diversity > current_diversity) {
-            solution = neighbor;
-            current_diversity = neighbor_diversity;
-            improved = true;
-            break;  // First improvement strategy
-          }
-        }
-      }
-      if (improved) break;
-    }
-  }
-
-  return solution;
-}
-
 Solution GRASP::Run(const Problem& problem) {
   startTimer();
 
@@ -128,7 +88,7 @@ Solution GRASP::Run(const Problem& problem) {
 
   for (int iter = 0; iter < max_iterations_; ++iter) {
     Solution solution = ConstructivePhase(problem);
-    solution = LocalSearch(problem, solution);
+    // solution = LocalSearch(problem, solution);
 
     double current_diversity = CalculateTotalDistance(solution);
     if (current_diversity > best_diversity) {

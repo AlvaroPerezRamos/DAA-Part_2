@@ -21,10 +21,10 @@
 #include <memory>
 
 // #include "../include/distance-matrix.h"
-#include "../include/greedy.h"
-#include "../include/grasp.h"
-#include "../include/local-search.h"
 #include "../include/branch-bound.h"
+#include "../include/grasp.h"
+#include "../include/greedy.h"
+#include "../include/local-search.h"
 #include "../include/program-arguments.h"
 #include "../include/result-table.h"
 
@@ -70,9 +70,17 @@ void local_search_algoritm(const Problem& data, const std::string& filename,
                            const bool& information);
 
 void bound_and_branch_algorithm(const Problem& data,
-                                 const std::string& filename,
-                                 ResultTables& table, std::ostream& os,
-                                 const bool& information);
+                                const std::string& filename,
+                                ResultTables& table, std::ostream& os,
+                                const bool& information);
+
+void pirnt_info(const Problem& data, const std::string& algorithm,
+                const double& cpu_time, const Solution& solution,
+                std::ostream& os = std::cout);
+
+void print_solution_to_file(const std::string& filename,
+                            const std::string& algorithm,
+                            const Solution& solution, const Problem& data);
 
 /**
  * @brief Processes a single instance of the problem.
@@ -84,8 +92,7 @@ void bound_and_branch_algorithm(const Problem& data,
  * additional
  */
 void process_instance(const std::string& filename, const int& sub_dim,
-                      ResultTables& table, std::ostream& os,
-                      bool information);
+                      ResultTables& table, std::ostream& os, bool information);
 
 /**
  * @brief Processes a batch of instances from a directory.

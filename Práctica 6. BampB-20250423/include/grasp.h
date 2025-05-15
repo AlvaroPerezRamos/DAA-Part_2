@@ -32,7 +32,6 @@ class GRASP : public Algorithm {
 
  private:
   Solution ConstructivePhase(const Problem& problem);
-  Solution LocalSearch(const Problem& problem, Solution solution);
 
   int lrc_size_;
   int max_iterations_;
